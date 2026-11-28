@@ -51,11 +51,13 @@ fun CardfolioApp() {
     val collectionIds by cardfolioViewModel.collectionIds.collectAsState()
     val wishlistIds by cardfolioViewModel.wishlistIds.collectAsState()
     val catalogCards by cardfolioViewModel.catalogCards.collectAsState()
+    val dashboard by cardfolioViewModel.dashboard.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
     LaunchedEffect(authState.authenticated) {
         if (authState.authenticated) {
             cardfolioViewModel.syncFromServer()
             cardfolioViewModel.syncCatalog()
+            cardfolioViewModel.syncDashboard()
         }
     }
 
@@ -104,6 +106,7 @@ fun CardfolioApp() {
                 userName = authState.user?.name.orEmpty(),
                 collectionIds = collectionIds,
                 wishlistIds = wishlistIds,
+                dashboard = dashboard,
                 modifier = Modifier.padding(padding)
             )
             1 -> CatalogScreen(
@@ -136,10 +139,14 @@ fun DashboardScreen(
     userName: String,
     collectionIds: Set<String>,
     wishlistIds: Set<String>,
+    dashboard: com.example.cardfolio_beta.viewmodel.DashboardUiState,
     modifier: Modifier = Modifier
 ) {
     val collectionCards = deltaReignCards.filter { it.id in collectionIds }
-    val expansionCount = collectionCards.map { it.expansionCode }.distinct().size
+    val expansionCount = if (dashboard.isAvailable) dashboard.expansionCount else collectionCards.map { it.expansionCode }.distinct().size
+    val collectionCount = if (dashboard.isAvailable) dashboard.collectionCount else collectionIds.size
+    val wishlistCount = if (dashboard.isAvailable) dashboard.wishlistCount else wishlistIds.size
+    val recentCards = if (dashboard.isAvailable) dashboard.recentCards else collectionCards.takeLast(5).reversed()
     LazyColumn(
         modifier = modifier.fillMaxSize().padding(horizontal = 20.dp),
         contentPadding = PaddingValues(vertical = 24.dp),
@@ -164,7 +171,7 @@ fun DashboardScreen(
                 Column(Modifier.padding(20.dp)) {
                     Text("YOUR COLLECTION", color = MutedText, fontSize = 12.sp, letterSpacing = 2.sp)
                     Spacer(Modifier.height(12.dp))
-                    Text("${collectionIds.size} Cards", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                    Text("$collectionCount Cards", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
                     Text("Every card has a story. Keep yours organized.", color = MutedText, fontSize = 13.sp)
                 }
@@ -172,19 +179,19 @@ fun DashboardScreen(
         }
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard("Wishlist", wishlistIds.size.toString(), Modifier.weight(1f))
+                StatCard("Wishlist", wishlistCount.toString(), Modifier.weight(1f))
                 StatCard("Expansion Sets", expansionCount.toString(), Modifier.weight(1f))
             }
         }
         item {
             Text("Recently Added", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         }
-        if (collectionCards.isEmpty()) {
+        if (recentCards.isEmpty()) {
             item {
                 Text("Your collection is waiting for its first card. Explore the catalog to get started.", color = MutedText, fontSize = 13.sp)
             }
         } else {
-            items(collectionCards.takeLast(5).reversed(), key = { it.id }) { card ->
+            items(recentCards, key = { it.id }) { card ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
