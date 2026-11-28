@@ -25,6 +25,9 @@ interface CardfolioApi {
     @GET("api/auth/me")
     suspend fun me(): UserResponse
 
+    @GET("api/dashboard")
+    suspend fun dashboard(): DashboardResponse
+
     @GET("api/cards")
     suspend fun cards(
         @Query("search") search: String? = null,
