@@ -34,3 +34,10 @@ data class ApiCard(
     @SerializedName("image_url") val imageUrl: String?
 )
 data class ApiMessage(val message: String)
+
+data class DashboardResponse(
+    val collectionCount: Int,
+    val wishlistCount: Int,
+    val expansionCount: Int,
+    val recentCards: List<ApiCard>
+)
