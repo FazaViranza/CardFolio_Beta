@@ -2,17 +2,20 @@ package com.example.cardfolio_beta.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.cardfolio_beta.data.remote.ApiClient
+import com.example.cardfolio_beta.data.remote.TokenStore
 import com.example.cardfolio_beta.data.repository.CardListRepository
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class CardfolioViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = CardListRepository(application)
+    private val api = ApiClient.create(TokenStore(application))
 
     private val _collectionIds = MutableStateFlow<Set<String>>(emptySet())
     val collectionIds: StateFlow<Set<String>> = _collectionIds.asStateFlow()
@@ -30,6 +33,25 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun syncFromServer() {
+        viewModelScope.launch {
+            try {
+                val collection = api.collection().cards.map { it.id }.toSet()
+                val wishlist = api.wishlist().cards.map { it.id }.toSet()
+                withContext(Dispatchers.IO) {
+                    collection.forEach { repository.addToCollection(it) }
+                    repository.loadCollection().filterNot { it in collection }.forEach { repository.removeFromCollection(it) }
+                    wishlist.forEach { repository.addToWishlist(it) }
+                    repository.loadWishlist().filterNot { it in wishlist }.forEach { repository.removeFromWishlist(it) }
+                }
+                _collectionIds.value = collection
+                _wishlistIds.value = wishlist
+            } catch (_: Exception) {
+                // Keep the last locally cached state when the API is temporarily unavailable.
+            }
+        }
+    }
+
     fun addToCollection(cardId: String) = updateCollection(cardId, true)
     fun removeFromCollection(cardId: String) = updateCollection(cardId, false)
     fun addToWishlist(cardId: String) = updateWishlist(cardId, true)
@@ -37,6 +59,9 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
 
     private fun updateCollection(cardId: String, add: Boolean) {
         viewModelScope.launch {
+            try {
+                if (add) api.addToCollection(cardId) else api.removeFromCollection(cardId)
+            } catch (_: Exception) { }
             val updated = withContext(Dispatchers.IO) {
                 if (add) repository.addToCollection(cardId)
                 else repository.removeFromCollection(cardId)
@@ -47,6 +72,9 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
 
     private fun updateWishlist(cardId: String, add: Boolean) {
         viewModelScope.launch {
+            try {
+                if (add) api.addToWishlist(cardId) else api.removeFromWishlist(cardId)
+            } catch (_: Exception) { }
             val updated = withContext(Dispatchers.IO) {
                 if (add) repository.addToWishlist(cardId)
                 else repository.removeFromWishlist(cardId)
