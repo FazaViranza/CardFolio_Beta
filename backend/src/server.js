@@ -8,6 +8,7 @@ import cardRoutes from "./routes/cards.js";
 import listRoutes from "./routes/lists.js";
 import profileRoutes from "./routes/profile.js";
 import adminRoutes from "./routes/admin.js";
+import dashboardRoutes from "./routes/dashboard.js";
 
 const app = express();
 app.use(helmet());
@@ -23,6 +24,7 @@ app.use("/api/cards", cardRoutes);
 app.use("/api", listRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
