@@ -51,6 +51,9 @@ fun CardfolioApp() {
     val collectionIds by cardfolioViewModel.collectionIds.collectAsState()
     val wishlistIds by cardfolioViewModel.wishlistIds.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
+    LaunchedEffect(authState.authenticated) {
+        if (authState.authenticated) cardfolioViewModel.syncFromServer()
+    }
 
     if (authState.loading && !authState.authenticated && authState.user == null) {
         Box(Modifier.fillMaxSize().background(Navy), contentAlignment = Alignment.Center) {
