@@ -124,6 +124,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
                 else repository.removeFromCollection(cardId)
             }
             _collectionIds.value = updated
+            syncDashboard()
         }
     }
 
@@ -137,6 +138,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
                 else repository.removeFromWishlist(cardId)
             }
             _wishlistIds.value = updated
+            syncDashboard()
         }
     }
 }
