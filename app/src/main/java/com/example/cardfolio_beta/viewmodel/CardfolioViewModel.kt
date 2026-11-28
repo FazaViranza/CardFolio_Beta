@@ -5,6 +5,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cardfolio_beta.data.remote.ApiClient
 import com.example.cardfolio_beta.data.remote.TokenStore
+import com.example.cardfolio_beta.data.model.PokemonCard
+import com.example.cardfolio_beta.data.catalog.deltaReignCards
 import com.example.cardfolio_beta.data.repository.CardListRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,6 +18,9 @@ import kotlinx.coroutines.withContext
 class CardfolioViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = CardListRepository(application)
     private val api = ApiClient.create(TokenStore(application))
+
+    private val _catalogCards = MutableStateFlow(deltaReignCards)
+    val catalogCards: StateFlow<List<PokemonCard>> = _catalogCards.asStateFlow()
 
     private val _collectionIds = MutableStateFlow<Set<String>>(emptySet())
     val collectionIds: StateFlow<Set<String>> = _collectionIds.asStateFlow()
@@ -30,6 +35,28 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
             }
             _collectionIds.value = saved.first
             _wishlistIds.value = saved.second
+        }
+    }
+
+    fun syncCatalog() {
+        viewModelScope.launch {
+            try {
+                _catalogCards.value = api.cards().cards.map { card ->
+                    PokemonCard(
+                        id = card.id,
+                        name = card.name,
+                        expansionCode = card.expansionCode,
+                        expansionName = card.expansionName,
+                        cardNumber = card.cardNumber,
+                        category = card.category,
+                        types = card.types,
+                        rarity = card.rarity,
+                        imageUrl = card.imageUrl
+                    )
+                }
+            } catch (_: Exception) {
+                // Keep bundled catalog available offline.
+            }
         }
     }
 
