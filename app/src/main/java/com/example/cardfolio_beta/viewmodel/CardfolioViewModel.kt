@@ -15,9 +15,19 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+data class DashboardUiState(
+    val collectionCount: Int = 0,
+    val wishlistCount: Int = 0,
+    val expansionCount: Int = 0,
+    val recentCards: List<PokemonCard> = emptyList()
+)
+
 class CardfolioViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = CardListRepository(application)
     private val api = ApiClient.create(TokenStore(application))
+
+    private val _dashboard = MutableStateFlow(DashboardUiState())
+    val dashboard: StateFlow<DashboardUiState> = _dashboard.asStateFlow()
 
     private val _catalogCards = MutableStateFlow(deltaReignCards)
     val catalogCards: StateFlow<List<PokemonCard>> = _catalogCards.asStateFlow()
@@ -35,6 +45,24 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
             }
             _collectionIds.value = saved.first
             _wishlistIds.value = saved.second
+        }
+    }
+
+    fun syncDashboard() {
+        viewModelScope.launch {
+            try {
+                val result = api.dashboard()
+                _dashboard.value = DashboardUiState(
+                    collectionCount = result.collectionCount,
+                    wishlistCount = result.wishlistCount,
+                    expansionCount = result.expansionCount,
+                    recentCards = result.recentCards.map { card ->
+                        PokemonCard(card.id, card.name, card.expansionCode, card.expansionName, card.cardNumber, card.category, card.types, card.rarity, card.imageUrl)
+                    }
+                )
+            } catch (_: Exception) {
+                // Dashboard uses local counts when the API cannot be reached.
+            }
         }
     }
 
