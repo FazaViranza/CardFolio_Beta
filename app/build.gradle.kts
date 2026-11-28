@@ -32,7 +32,12 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
+
+    val cardfolioApiUrl = providers.gradleProperty("CARDFOLIO_API_BASE_URL")
+        .orElse("https://YOUR-CARDFOLIO-API-DOMAIN/")
+    defaultConfig.buildConfigField("String", "CARDFOLIO_API_BASE_URL", "\"${cardfolioApiUrl.get()}\"")
 }
 
 
