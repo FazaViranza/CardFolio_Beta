@@ -1,5 +1,6 @@
 package com.example.cardfolio_beta.data.remote
 
+import com.example.cardfolio_beta.BuildConfig
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -10,7 +11,7 @@ import java.util.concurrent.TimeUnit
 
 object ApiClient {
     // Replace with the HTTPS URL of the deployed Cardfolio API.
-    const val BASE_URL = "https://YOUR-CARDFOLIO-API-DOMAIN/"
+    val BASE_URL: String = BuildConfig.CARDFOLIO_API_BASE_URL
 
     fun create(tokenStore: TokenStore): CardfolioApi {
         val authInterceptor = Interceptor { chain ->
