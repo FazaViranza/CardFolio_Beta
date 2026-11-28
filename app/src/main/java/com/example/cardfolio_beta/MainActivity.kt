@@ -50,9 +50,13 @@ fun CardfolioApp() {
     val cardfolioViewModel: CardfolioViewModel = viewModel()
     val collectionIds by cardfolioViewModel.collectionIds.collectAsState()
     val wishlistIds by cardfolioViewModel.wishlistIds.collectAsState()
+    val catalogCards by cardfolioViewModel.catalogCards.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
     LaunchedEffect(authState.authenticated) {
-        if (authState.authenticated) cardfolioViewModel.syncFromServer()
+        if (authState.authenticated) {
+            cardfolioViewModel.syncFromServer()
+            cardfolioViewModel.syncCatalog()
+        }
     }
 
     if (authState.loading && !authState.authenticated && authState.user == null) {
@@ -104,6 +108,7 @@ fun CardfolioApp() {
             )
             1 -> CatalogScreen(
                 modifier = Modifier.padding(padding),
+                cards = catalogCards,
                 collectionIds = collectionIds,
                 wishlistIds = wishlistIds,
                 onAddToCollection = cardfolioViewModel::addToCollection,
