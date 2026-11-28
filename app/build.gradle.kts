@@ -32,7 +32,12 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
+
+    val cardfolioApiUrl = providers.gradleProperty("CARDFOLIO_API_BASE_URL")
+        .orElse("https://YOUR-CARDFOLIO-API-DOMAIN/")
+    defaultConfig.buildConfigField("String", "CARDFOLIO_API_BASE_URL", "\"${cardfolioApiUrl.get()}\"")
 }
 
 
@@ -60,6 +65,12 @@ dependencies {
 
     // Card image loading
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // REST API and secure token storage
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
 
     // Unit Testing
     testImplementation(libs.junit)

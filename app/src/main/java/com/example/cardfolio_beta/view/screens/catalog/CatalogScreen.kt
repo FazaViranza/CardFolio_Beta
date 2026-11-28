@@ -29,6 +29,7 @@ private val catalogCards = deltaReignCards
 @Composable
 fun CatalogScreen(
     modifier: Modifier = Modifier,
+    cards: List<PokemonCard> = catalogCards,
     collectionIds: Set<String> = emptySet(),
     wishlistIds: Set<String> = emptySet(),
     onAddToCollection: (String) -> Unit = {},
@@ -55,11 +56,11 @@ fun CatalogScreen(
         return
     }
 
-    val expansionOptions = listOf("All") + catalogCards.map { it.expansionName }.distinct()
+    val expansionOptions = listOf("All") + cards.map { it.expansionName }.distinct()
     val typeOptions = listOf("All", "Grass", "Fire", "Water", "Lightning", "Psychic", "Fighting", "Darkness", "Metal", "Dragon", "Colorless")
-    val rarityOptions = listOf("All") + catalogCards.map { it.rarity }.distinct()
+    val rarityOptions = listOf("All") + cards.map { it.rarity }.distinct()
 
-    val filteredCards = catalogCards.filter { card ->
+    val filteredCards = cards.filter { card ->
         val matchesSearch = card.name.contains(searchQuery, ignoreCase = true)
         val matchesExpansion = selectedExpansion == "All" || card.expansionName == selectedExpansion
         val matchesType = selectedType == "All" || selectedType in card.types
