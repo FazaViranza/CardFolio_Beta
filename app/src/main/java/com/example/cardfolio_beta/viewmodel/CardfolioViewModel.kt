@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 data class DashboardUiState(
+    val isAvailable: Boolean = false,
     val collectionCount: Int = 0,
     val wishlistCount: Int = 0,
     val expansionCount: Int = 0,
@@ -53,6 +54,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
             try {
                 val result = api.dashboard()
                 _dashboard.value = DashboardUiState(
+                    isAvailable = true,
                     collectionCount = result.collectionCount,
                     wishlistCount = result.wishlistCount,
                     expansionCount = result.expansionCount,
