@@ -3,142 +3,94 @@ package com.example.cardfolio_beta.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.cardfolio_beta.data.remote.ApiClient
-import com.example.cardfolio_beta.data.remote.TokenStore
-import com.example.cardfolio_beta.data.model.PokemonCard
 import com.example.cardfolio_beta.data.catalog.deltaReignCards
+import com.example.cardfolio_beta.data.model.PokemonCard
+import com.example.cardfolio_beta.data.remote.*
 import com.example.cardfolio_beta.data.repository.CardListRepository
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
 
-data class DashboardUiState(
-    val isAvailable: Boolean = false,
-    val collectionCount: Int = 0,
-    val wishlistCount: Int = 0,
-    val expansionCount: Int = 0,
-    val recentCards: List<PokemonCard> = emptyList()
+data class BinderState(
+    val cards: List<PokemonCard> = deltaReignCards,
+    val owned: Set<String> = emptySet(),
+    val wanted: Set<String> = emptySet(),
+    val busy: Boolean = false,
+    val error: String? = null
 )
 
+private fun ApiCard.model() = PokemonCard(id, name, expansionCode, expansionName,
+    cardNumber, category, types, rarity, imageUrl)
+
 class CardfolioViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = CardListRepository(application)
     private val api = ApiClient.create(TokenStore(application))
+    private val current = MutableStateFlow(BinderState())
+    val state = current.asStateFlow()
+    private var task: Job? = null
+    private var account: Long? = null
+    private lateinit var cache: CardListRepository
 
-    private val _dashboard = MutableStateFlow(DashboardUiState())
-    val dashboard: StateFlow<DashboardUiState> = _dashboard.asStateFlow()
+    fun open(id: Long) {
+        if (account == id) return
+        close()
+        account = id
+        cache = CardListRepository(getApplication<Application>(), id)
+        current.value = BinderState(owned = cache.collection(), wanted = cache.wishlist())
+        if (id != 0L) sync()
+    }
 
-    private val _catalogCards = MutableStateFlow(deltaReignCards)
-    val catalogCards: StateFlow<List<PokemonCard>> = _catalogCards.asStateFlow()
+    fun close() {
+        task?.cancel()
+        account = null
+        current.value = BinderState()
+    }
 
-    private val _collectionIds = MutableStateFlow<Set<String>>(emptySet())
-    val collectionIds: StateFlow<Set<String>> = _collectionIds.asStateFlow()
-
-    private val _wishlistIds = MutableStateFlow<Set<String>>(emptySet())
-    val wishlistIds: StateFlow<Set<String>> = _wishlistIds.asStateFlow()
-
-    init {
-        viewModelScope.launch {
-            val saved = withContext(Dispatchers.IO) {
-                repository.loadCollection() to repository.loadWishlist()
-            }
-            _collectionIds.value = saved.first
-            _wishlistIds.value = saved.second
+    fun sync() {
+        runOperation("Could not sync. Showing saved data.") {
+            val cards = api.cards().cards.map { it.model() }
+            val owned = api.collection().cards.map { it.id }.toSet()
+            val wanted = api.wishlist().cards.map { it.id }.toSet()
+            BinderState(cards, owned, wanted)
         }
     }
 
-    fun syncDashboard() {
-        viewModelScope.launch {
+    private fun runOperation(message: String, action: suspend () -> BinderState) {
+        if (account == null || current.value.busy) return
+        current.value = current.value.copy(busy = true, error = null)
+        task = viewModelScope.launch {
             try {
-                val result = api.dashboard()
-                _dashboard.value = DashboardUiState(
-                    isAvailable = true,
-                    collectionCount = result.collectionCount,
-                    wishlistCount = result.wishlistCount,
-                    expansionCount = result.expansionCount,
-                    recentCards = result.recentCards.map { card ->
-                        PokemonCard(card.id, card.name, card.expansionCode, card.expansionName, card.cardNumber, card.category, card.types, card.rarity, card.imageUrl)
-                    }
-                )
-            } catch (_: Exception) {
-                // Dashboard uses local counts when the API cannot be reached.
+                val result = action()
+                ensureActive()
+                cache.save(result.owned, result.wanted)
+                current.value = result.copy(busy = false)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                ensureActive()
+                val expired = (e as? retrofit2.HttpException)?.code() == 401
+                current.value = current.value.copy(busy = false,
+                    error = if (expired) "Session expired. Sign out and log in again." else message)
             }
         }
     }
 
-    fun syncCatalog() {
-        viewModelScope.launch {
-            try {
-                _catalogCards.value = api.cards().cards.map { card ->
-                    PokemonCard(
-                        id = card.id,
-                        name = card.name,
-                        expansionCode = card.expansionCode,
-                        expansionName = card.expansionName,
-                        cardNumber = card.cardNumber,
-                        category = card.category,
-                        types = card.types,
-                        rarity = card.rarity,
-                        imageUrl = card.imageUrl
-                    )
+    private fun change(id: String, owned: Boolean, add: Boolean) {
+        runOperation("Change not saved. Check your connection, sync and try again.") {
+            if (account != 0L) {
+                if (owned) {
+                    if (add) api.addToCollection(id) else api.removeFromCollection(id)
+                } else {
+                    if (add) api.addToWishlist(id) else api.removeFromWishlist(id)
                 }
-            } catch (_: Exception) {
-                // Keep bundled catalog available offline.
             }
+            val before = current.value
+            val ids = if (owned) before.owned else before.wanted
+            val after = if (add) setOf(id) + ids else ids - id
+            if (owned) before.copy(owned = after) else before.copy(wanted = after)
         }
     }
 
-    fun syncFromServer() {
-        viewModelScope.launch {
-            try {
-                val collection = api.collection().cards.map { it.id }.toSet()
-                val wishlist = api.wishlist().cards.map { it.id }.toSet()
-                withContext(Dispatchers.IO) {
-                    collection.forEach { repository.addToCollection(it) }
-                    repository.loadCollection().filterNot { it in collection }.forEach { repository.removeFromCollection(it) }
-                    wishlist.forEach { repository.addToWishlist(it) }
-                    repository.loadWishlist().filterNot { it in wishlist }.forEach { repository.removeFromWishlist(it) }
-                }
-                _collectionIds.value = collection
-                _wishlistIds.value = wishlist
-            } catch (_: Exception) {
-                // Keep the last locally cached state when the API is temporarily unavailable.
-            }
-        }
-    }
-
-    fun addToCollection(cardId: String) = updateCollection(cardId, true)
-    fun removeFromCollection(cardId: String) = updateCollection(cardId, false)
-    fun addToWishlist(cardId: String) = updateWishlist(cardId, true)
-    fun removeFromWishlist(cardId: String) = updateWishlist(cardId, false)
-
-    private fun updateCollection(cardId: String, add: Boolean) {
-        viewModelScope.launch {
-            try {
-                if (add) api.addToCollection(cardId) else api.removeFromCollection(cardId)
-            } catch (_: Exception) { }
-            val updated = withContext(Dispatchers.IO) {
-                if (add) repository.addToCollection(cardId)
-                else repository.removeFromCollection(cardId)
-            }
-            _collectionIds.value = updated
-            syncDashboard()
-        }
-    }
-
-    private fun updateWishlist(cardId: String, add: Boolean) {
-        viewModelScope.launch {
-            try {
-                if (add) api.addToWishlist(cardId) else api.removeFromWishlist(cardId)
-            } catch (_: Exception) { }
-            val updated = withContext(Dispatchers.IO) {
-                if (add) repository.addToWishlist(cardId)
-                else repository.removeFromWishlist(cardId)
-            }
-            _wishlistIds.value = updated
-            syncDashboard()
-        }
-    }
+    fun addToCollection(id: String) = change(id, true, true)
+    fun removeFromCollection(id: String) = change(id, true, false)
+    fun addToWishlist(id: String) = change(id, false, true)
+    fun removeFromWishlist(id: String) = change(id, false, false)
 }

@@ -21,7 +21,7 @@ function listRoutes(table, prefix) {
   r.post("/:cardId", async (req, res, next) => {
     try {
       const result = await query(
-        `INSERT INTO ${table} (user_id, card_id) VALUES ($1, $2)
+        `INSERT INTO ${table} (user_id, card_id) SELECT $1, id FROM pokemon_cards WHERE id = $2
          ON CONFLICT (user_id, card_id) DO NOTHING RETURNING card_id`,
         [req.user.sub, req.params.cardId]
       );

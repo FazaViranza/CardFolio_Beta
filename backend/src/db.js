@@ -7,7 +7,7 @@ if (!process.env.DATABASE_URL) {
 
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : false
+  ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : false
 });
 
 export async function query(text, params = []) {

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
-import { query } from "../db.js";
+import { pool, query } from "../db.js";
 import { authenticate } from "../middleware/auth.js";
 import { createAccessToken, createRefreshToken, hashToken, verifyRefreshToken } from "../security.js";
 
@@ -16,8 +16,8 @@ router.post("/register", async (req, res, next) => {
     const name = String(req.body.name || "").trim();
     const email = String(req.body.email || "").trim().toLowerCase();
     const password = String(req.body.password || "");
-    if (!name || !emailPattern.test(email) || password.length < 8) {
-      return res.status(400).json({ message: "Name, valid email, and password (min. 8 characters) are required" });
+    if (name.length < 2 || name.length > 60 || email.length > 255 || !emailPattern.test(email) || password.length < 8 || Buffer.byteLength(password) > 72) {
+      return res.status(400).json({ message: "Name (2–60 characters), valid email and password (8+ characters, max 72 bytes) are required" });
     }
     const passwordHash = await bcrypt.hash(password, 12);
     const result = await query(
@@ -53,11 +53,14 @@ router.post("/login", async (req, res, next) => {
 });
 
 router.post("/refresh", async (req, res, next) => {
-  const client = await (await import("../db.js")).pool.connect();
+  let client;
   try {
     const token = String(req.body.refreshToken || "");
     if (!token) return res.status(400).json({ message: "Refresh token is required" });
-    const payload = verifyRefreshToken(token);
+    let payload;
+    try { payload = verifyRefreshToken(token); }
+    catch { return res.status(401).json({ message: "Invalid or expired session" }); }
+    client = await pool.connect();
     await client.query("BEGIN");
     const old = await client.query(
       "SELECT id, user_id FROM refresh_tokens WHERE token_hash = $1 AND revoked_at IS NULL AND expires_at > NOW() FOR UPDATE",
@@ -80,9 +83,9 @@ router.post("/refresh", async (req, res, next) => {
     await client.query("COMMIT");
     return res.json({ user, ...tokens });
   } catch (error) {
-    await client.query("ROLLBACK").catch(() => {});
-    return res.status(401).json({ message: "Refresh token is invalid or expired" });
-  } finally { client.release(); }
+    await client?.query("ROLLBACK").catch(() => {});
+    return next(error);
+  } finally { client?.release(); }
 });
 
 router.post("/logout", async (req, res, next) => {

@@ -3,43 +3,24 @@ package com.example.cardfolio_beta.data.repository
 import android.content.Context
 import org.json.JSONArray
 
-class CardListRepository(context: Context) {
-    private val appContext = context.applicationContext
-    private val collectionFile = "cardfolio_collection.json"
-    private val wishlistFile = "cardfolio_wishlist.json"
-
-    fun loadCollection(): Set<String> = readIds(collectionFile)
-    fun loadWishlist(): Set<String> = readIds(wishlistFile)
-
-    fun addToCollection(cardId: String): Set<String> =
-        loadCollection().toMutableSet().apply { add(cardId) }.also { writeIds(collectionFile, it) }
-
-    fun removeFromCollection(cardId: String): Set<String> =
-        loadCollection().toMutableSet().apply { remove(cardId) }.also { writeIds(collectionFile, it) }
-
-    fun addToWishlist(cardId: String): Set<String> =
-        loadWishlist().toMutableSet().apply { add(cardId) }.also { writeIds(wishlistFile, it) }
-
-    fun removeFromWishlist(cardId: String): Set<String> =
-        loadWishlist().toMutableSet().apply { remove(cardId) }.also { writeIds(wishlistFile, it) }
-
-    private fun readIds(fileName: String): Set<String> {
-        return try {
-            val json = appContext.openFileInput(fileName).bufferedReader().use { it.readText() }
-            val array = JSONArray(json)
-            buildSet {
-                for (index in 0 until array.length()) add(array.getString(index))
-            }
-        } catch (_: Exception) {
-            emptySet()
+/** Order is newest first. Never reuse another collector's cache. */
+class CardListRepository(context: Context, accountId: Long) {
+    private val prefs = context.getSharedPreferences("binder_$accountId", Context.MODE_PRIVATE)
+    init {
+        if (accountId == 0L && !prefs.contains("owned")) {
+            save(setOf("DLR-120", "DLR-001", "DLR-012"), setOf("DLR-140", "DLR-025"))
         }
     }
 
-    private fun writeIds(fileName: String, ids: Set<String>) {
-        val array = JSONArray()
-        ids.sorted().forEach(array::put)
-        appContext.openFileOutput(fileName, Context.MODE_PRIVATE).bufferedWriter().use {
-            it.write(array.toString())
-        }
+    private fun read(key: String): Set<String> {
+        val rows = JSONArray(prefs.getString(key, "[]") ?: "[]")
+        return (0 until rows.length()).map { rows.getString(it) }.toSet()
+    }
+
+    fun collection() = read("owned")
+    fun wishlist() = read("wanted")
+    fun save(owned: Set<String>, wanted: Set<String>) {
+        prefs.edit().putString("owned", JSONArray(owned).toString())
+            .putString("wanted", JSONArray(wanted).toString()).apply()
     }
 }

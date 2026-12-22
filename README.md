@@ -1,39 +1,35 @@
-# Cardfolio
+# CardFolio
 
-Cardfolio is an Android application for organizing a personal collection of physical Pokémon Trading Card Game cards.
+An Android binder for physical Pokémon TCG cards, built with Kotlin, Jetpack Compose and an Express + PostgreSQL API.
 
-## Android app
-- Kotlin + Jetpack Compose
-- MVVM
-- Catalog with search and expansion/type/rarity filters
-- Card detail, collection, wishlist
-- Login/register, editable profile, logout
-- Encrypted local storage for access and refresh tokens
-- Local cached collection/wishlist for offline fallback
-- Retrofit REST API integration
+## Try the app
 
-## Backend
-The `backend/` directory contains the Express + PostgreSQL API, SQL schema, catalog seed data, Docker configuration, and deployment notes.
+Open the project in Android Studio with JDK 25 and Android SDK 37.0. Run the app on Android 7.0 or later and tap **Try demo**. Three collected cards and two wishlist entries are included on first use. Changes to the demo name, collection and wishlist stay on that device. Sign out to return to the login screen. Demo data stays separate from API accounts.
 
-See [backend/README.md](backend/README.md) and [backend/DEPLOYMENT.md](backend/DEPLOYMENT.md).
+- Home shows catalog progress, recently collected cards and wishlist totals.
+- Catalog supports name, number, ID, expansion, type, category and rarity filters.
+- Open a card from Home, Catalog, Collection or Wishlist. Use the buttons to add or remove it. Each list tracks distinct cards.
+- Profile shows account details and counts. The display name is editable.
 
-## Configure Android API URL
-The Android app reads its backend URL from the Gradle property `CARDFOLIO_API_BASE_URL`.
+The bundled English Delta Reign checklist includes 141 cards. Elemental types are matched by number against the [Limitless set list](https://limitlesstcg.com/cards/DLR?display=list). Coil loads artwork over HTTPS from the Limitless CDN. Uncached art requires internet. An initials tile appears if a download fails.
 
-For a local Android emulator, add this to your user-level Gradle properties or project `gradle.properties` (do not commit production secrets):
-```properties
-CARDFOLIO_API_BASE_URL=http://10.0.2.2:4000/
+## Run with accounts on an Android Studio emulator
+
+Install Docker Desktop and Node.js 20+ on the host. From the project root run
+
+```sh
+cd backend
+node setup.mjs
+docker compose up --build -d
+docker compose logs -f api
 ```
 
-For a deployed server, use its HTTPS base URL ending with a slash:
-```properties
-CARDFOLIO_API_BASE_URL=https://your-api-host.example/
-```
+Once the server is listening, open [health](http://localhost:4000/health) on the host and expect status ok. Start the app, choose **Create account** and register. The default API address is http://10.0.2.2:4000/ on the emulator. No shared password or pre-created online user is included.
 
-The default value is intentionally a placeholder until the backend is deployed/configured.
+The app stores tokens in encrypted preferences. A valid session is required for server accounts. While signed in, a failed sync shows saved lists for that user and a Sync button. Failed online writes show an error and leave the local list unchanged. Sync before retrying after a timeout.
 
-## Important implementation notes
-- The bundled Delta Reign catalog is retained as an offline fallback.
-- Collection and wishlist are cached locally and synchronized with the API after authentication.
-- User accounts, profile data, and server-side lists require a running PostgreSQL-backed API.
-- Never commit `.env`, JWT secrets, or production credentials.
+For a physical phone, use a reachable HTTPS API and set `CARDFOLIO_API_BASE_URL=https://your-host.example/` in the user Gradle properties before rebuilding. Include the trailing slash. See [deployment](backend/DEPLOYMENT.md) and [API routes](backend/README.md).
+
+## Checks
+
+Run `gradlew.bat :app:assembleDebug :app:testDebugUnitTest` on Windows or `bash gradlew :app:assembleDebug :app:testDebugUnitTest` on Linux. The APK is in app/build/outputs/apk/debug. For API integration checks use a disposable database as described in the backend guide.

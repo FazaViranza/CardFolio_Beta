@@ -7,7 +7,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 1,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_001_R_EN.png"
   },
   {
@@ -18,7 +20,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 2,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_002_R_EN.png"
   },
   {
@@ -29,7 +33,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 3,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_003_R_EN.png"
   },
   {
@@ -40,7 +46,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 4,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_004_R_EN.png"
   },
   {
@@ -51,7 +59,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 5,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_005_R_EN.png"
   },
   {
@@ -62,7 +72,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 6,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_006_R_EN.png"
   },
   {
@@ -73,7 +85,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 7,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_007_R_EN.png"
   },
   {
@@ -84,7 +98,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 8,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_008_R_EN.png"
   },
   {
@@ -95,7 +111,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 9,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_009_R_EN.png"
   },
   {
@@ -106,7 +124,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 10,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_010_R_EN.png"
   },
   {
@@ -117,7 +137,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 11,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_011_R_EN.png"
   },
   {
@@ -128,7 +150,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 12,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_012_R_EN.png"
   },
   {
@@ -139,7 +163,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 13,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_013_R_EN.png"
   },
   {
@@ -150,7 +176,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 14,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_014_R_EN.png"
   },
   {
@@ -161,7 +189,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 15,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_015_R_EN.png"
   },
   {
@@ -172,7 +202,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 16,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_016_R_EN.png"
   },
   {
@@ -183,7 +215,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 17,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_017_R_EN.png"
   },
   {
@@ -194,7 +228,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 18,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_018_R_EN.png"
   },
   {
@@ -205,7 +241,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 19,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_019_R_EN.png"
   },
   {
@@ -216,7 +254,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 20,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_020_R_EN.png"
   },
   {
@@ -227,7 +267,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 21,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_021_R_EN.png"
   },
   {
@@ -238,7 +280,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 22,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_022_R_EN.png"
   },
   {
@@ -249,7 +293,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 23,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_023_R_EN.png"
   },
   {
@@ -260,7 +306,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 24,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_024_R_EN.png"
   },
   {
@@ -271,7 +319,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 25,
-    "types": [],
+    "types": [
+      "Water"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_025_R_EN.png"
   },
   {
@@ -282,7 +332,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 26,
-    "types": [],
+    "types": [
+      "Water"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_026_R_EN.png"
   },
   {
@@ -293,7 +345,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 27,
-    "types": [],
+    "types": [
+      "Water"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_027_R_EN.png"
   },
   {
@@ -304,7 +358,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 28,
-    "types": [],
+    "types": [
+      "Water"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_028_R_EN.png"
   },
   {
@@ -315,7 +371,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 29,
-    "types": [],
+    "types": [
+      "Water"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_029_R_EN.png"
   },
   {
@@ -326,7 +384,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 30,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_030_R_EN.png"
   },
   {
@@ -337,7 +397,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 31,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_031_R_EN.png"
   },
   {
@@ -348,7 +410,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 32,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_032_R_EN.png"
   },
   {
@@ -359,7 +423,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 33,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_033_R_EN.png"
   },
   {
@@ -370,7 +436,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 34,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_034_R_EN.png"
   },
   {
@@ -381,7 +449,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 35,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_035_R_EN.png"
   },
   {
@@ -392,7 +462,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 36,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_036_R_EN.png"
   },
   {
@@ -403,7 +475,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 37,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_037_R_EN.png"
   },
   {
@@ -414,7 +488,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 38,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_038_R_EN.png"
   },
   {
@@ -425,7 +501,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 39,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_039_R_EN.png"
   },
   {
@@ -436,7 +514,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 40,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_040_R_EN.png"
   },
   {
@@ -447,7 +527,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 41,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_041_R_EN.png"
   },
   {
@@ -458,7 +540,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 42,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_042_R_EN.png"
   },
   {
@@ -469,7 +553,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 43,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_043_R_EN.png"
   },
   {
@@ -480,7 +566,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 44,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_044_R_EN.png"
   },
   {
@@ -491,7 +579,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 45,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_045_R_EN.png"
   },
   {
@@ -502,7 +592,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 46,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_046_R_EN.png"
   },
   {
@@ -513,7 +605,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 47,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_047_R_EN.png"
   },
   {
@@ -524,7 +618,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 48,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_048_R_EN.png"
   },
   {
@@ -535,7 +631,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 49,
-    "types": [],
+    "types": [
+      "Fighting"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_049_R_EN.png"
   },
   {
@@ -546,7 +644,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 50,
-    "types": [],
+    "types": [
+      "Fighting"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_050_R_EN.png"
   },
   {
@@ -557,7 +657,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 51,
-    "types": [],
+    "types": [
+      "Fighting"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_051_R_EN.png"
   },
   {
@@ -568,7 +670,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 52,
-    "types": [],
+    "types": [
+      "Fighting"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_052_R_EN.png"
   },
   {
@@ -579,7 +683,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 53,
-    "types": [],
+    "types": [
+      "Fighting"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_053_R_EN.png"
   },
   {
@@ -590,7 +696,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 54,
-    "types": [],
+    "types": [
+      "Fighting"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_054_R_EN.png"
   },
   {
@@ -601,7 +709,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 55,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_055_R_EN.png"
   },
   {
@@ -612,7 +722,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 56,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_056_R_EN.png"
   },
   {
@@ -623,7 +735,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 57,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_057_R_EN.png"
   },
   {
@@ -634,7 +748,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 58,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_058_R_EN.png"
   },
   {
@@ -645,7 +761,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 59,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_059_R_EN.png"
   },
   {
@@ -656,7 +774,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 60,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_060_R_EN.png"
   },
   {
@@ -667,7 +787,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 61,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_061_R_EN.png"
   },
   {
@@ -678,7 +800,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 62,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_062_R_EN.png"
   },
   {
@@ -689,7 +813,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 63,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_063_R_EN.png"
   },
   {
@@ -700,7 +826,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 64,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_064_R_EN.png"
   },
   {
@@ -711,7 +839,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 65,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_065_R_EN.png"
   },
   {
@@ -722,7 +852,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 66,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_066_R_EN.png"
   },
   {
@@ -733,7 +865,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 67,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_067_R_EN.png"
   },
   {
@@ -744,7 +878,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 68,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_068_R_EN.png"
   },
   {
@@ -755,7 +891,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 69,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_069_R_EN.png"
   },
   {
@@ -766,7 +904,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 70,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_070_R_EN.png"
   },
   {
@@ -777,7 +917,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 71,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_071_R_EN.png"
   },
   {
@@ -788,7 +930,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 72,
-    "types": [],
+    "types": [
+      "Dragon"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_072_R_EN.png"
   },
   {
@@ -799,7 +943,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 73,
-    "types": [],
+    "types": [
+      "Dragon"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_073_R_EN.png"
   },
   {
@@ -810,7 +956,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 74,
-    "types": [],
+    "types": [
+      "Dragon"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_074_R_EN.png"
   },
   {
@@ -821,7 +969,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 75,
-    "types": [],
+    "types": [
+      "Dragon"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_075_R_EN.png"
   },
   {
@@ -832,7 +982,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 76,
-    "types": [],
+    "types": [
+      "Dragon"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_076_R_EN.png"
   },
   {
@@ -843,7 +995,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 77,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_077_R_EN.png"
   },
   {
@@ -854,7 +1008,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 78,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_078_R_EN.png"
   },
   {
@@ -865,7 +1021,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 79,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_079_R_EN.png"
   },
   {
@@ -876,7 +1034,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 80,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_080_R_EN.png"
   },
   {
@@ -887,7 +1047,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 81,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_081_R_EN.png"
   },
   {
@@ -898,7 +1060,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 82,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_082_R_EN.png"
   },
   {
@@ -909,7 +1073,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 83,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_083_R_EN.png"
   },
   {
@@ -920,7 +1086,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 84,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_084_R_EN.png"
   },
   {
@@ -931,7 +1099,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 85,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_085_R_EN.png"
   },
   {
@@ -942,7 +1112,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 86,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_086_R_EN.png"
   },
   {
@@ -953,7 +1125,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 87,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_087_R_EN.png"
   },
   {
@@ -964,7 +1138,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 88,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_088_R_EN.png"
   },
   {
@@ -1140,7 +1316,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 104,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_104_R_EN.png"
   },
   {
@@ -1151,7 +1329,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 105,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_105_R_EN.png"
   },
   {
@@ -1162,7 +1342,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 106,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_106_R_EN.png"
   },
   {
@@ -1173,7 +1355,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 107,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_107_R_EN.png"
   },
   {
@@ -1184,7 +1368,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 108,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_108_R_EN.png"
   },
   {
@@ -1195,7 +1381,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 109,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_109_R_EN.png"
   },
   {
@@ -1206,7 +1394,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 110,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_110_R_EN.png"
   },
   {
@@ -1217,7 +1407,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 111,
-    "types": [],
+    "types": [
+      "Fighting"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_111_R_EN.png"
   },
   {
@@ -1228,7 +1420,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 112,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_112_R_EN.png"
   },
   {
@@ -1239,7 +1433,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 113,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_113_R_EN.png"
   },
   {
@@ -1250,7 +1446,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 114,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_114_R_EN.png"
   },
   {
@@ -1261,7 +1459,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 115,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_115_R_EN.png"
   },
   {
@@ -1272,7 +1472,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 116,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_116_R_EN.png"
   },
   {
@@ -1283,7 +1485,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 117,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_117_R_EN.png"
   },
   {
@@ -1294,7 +1498,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 118,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_118_R_EN.png"
   },
   {
@@ -1305,7 +1511,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 119,
-    "types": [],
+    "types": [
+      "Fire"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_119_R_EN.png"
   },
   {
@@ -1316,7 +1524,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 120,
-    "types": [],
+    "types": [
+      "Water"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_120_R_EN.png"
   },
   {
@@ -1327,7 +1537,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 121,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_121_R_EN.png"
   },
   {
@@ -1338,7 +1550,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 122,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_122_R_EN.png"
   },
   {
@@ -1349,7 +1563,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 123,
-    "types": [],
+    "types": [
+      "Darkness"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_123_R_EN.png"
   },
   {
@@ -1360,7 +1576,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 124,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_124_R_EN.png"
   },
   {
@@ -1481,7 +1699,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 135,
-    "types": [],
+    "types": [
+      "Grass"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_135_R_EN.png"
   },
   {
@@ -1492,7 +1712,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 136,
-    "types": [],
+    "types": [
+      "Lightning"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_136_R_EN.png"
   },
   {
@@ -1503,7 +1725,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 137,
-    "types": [],
+    "types": [
+      "Psychic"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_137_R_EN.png"
   },
   {
@@ -1514,7 +1738,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 138,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_138_R_EN.png"
   },
   {
@@ -1547,7 +1773,9 @@
     "expansionCode": "DLR",
     "expansionName": "Delta Reign",
     "cardNumber": 141,
-    "types": [],
+    "types": [
+      "Colorless"
+    ],
     "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_141_R_EN.png"
   }
 ]

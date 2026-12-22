@@ -1,5 +1,7 @@
 package com.example.cardfolio_beta.view.screens.catalog
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,8 +17,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import com.example.cardfolio_beta.view.components.CardArt
 import com.example.cardfolio_beta.data.catalog.deltaReignCards
+import com.example.cardfolio_beta.data.catalog.matchingCards
 import com.example.cardfolio_beta.data.model.PokemonCard
 
 private val Navy = Color(0xFF101827)
@@ -30,43 +33,17 @@ private val catalogCards = deltaReignCards
 fun CatalogScreen(
     modifier: Modifier = Modifier,
     cards: List<PokemonCard> = catalogCards,
-    collectionIds: Set<String> = emptySet(),
-    wishlistIds: Set<String> = emptySet(),
-    onAddToCollection: (String) -> Unit = {},
-    onRemoveFromCollection: (String) -> Unit = {},
-    onAddToWishlist: (String) -> Unit = {},
-    onRemoveFromWishlist: (String) -> Unit = {}
+    onOpen: (String) -> Unit
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedExpansion by remember { mutableStateOf("All") }
-    var selectedType by remember { mutableStateOf("All") }
-    var selectedRarity by remember { mutableStateOf("All") }
-    var selectedCard by remember { mutableStateOf<PokemonCard?>(null) }
-
-    if (selectedCard != null) {
-        CardDetailScreen(
-            card = selectedCard!!,
-            onBack = { selectedCard = null },
-            isInCollection = selectedCard!!.id in collectionIds,
-            isInWishlist = selectedCard!!.id in wishlistIds,
-            onCollectionClick = { if (selectedCard!!.id in collectionIds) onRemoveFromCollection(selectedCard!!.id) else onAddToCollection(selectedCard!!.id) },
-            onWishlistClick = { if (selectedCard!!.id in wishlistIds) onRemoveFromWishlist(selectedCard!!.id) else onAddToWishlist(selectedCard!!.id) },
-            modifier = modifier
-        )
-        return
-    }
-
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var selectedExpansion by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("All") }
+    var selectedType by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("All") }
+    var selectedRarity by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("All") }
     val expansionOptions = listOf("All") + cards.map { it.expansionName }.distinct()
-    val typeOptions = listOf("All", "Grass", "Fire", "Water", "Lightning", "Psychic", "Fighting", "Darkness", "Metal", "Dragon", "Colorless")
+    val typeOptions = listOf("All") + cards.flatMap { it.types }.distinct() + cards.map { it.category }.distinct()
     val rarityOptions = listOf("All") + cards.map { it.rarity }.distinct()
 
-    val filteredCards = cards.filter { card ->
-        val matchesSearch = card.name.contains(searchQuery, ignoreCase = true)
-        val matchesExpansion = selectedExpansion == "All" || card.expansionName == selectedExpansion
-        val matchesType = selectedType == "All" || selectedType in card.types
-        val matchesRarity = selectedRarity == "All" || card.rarity == selectedRarity
-        matchesSearch && matchesExpansion && matchesType && matchesRarity
-    }
+    val filteredCards = cards.matchingCards(searchQuery, selectedExpansion, selectedType, selectedRarity)
 
     Column(
         modifier = modifier.fillMaxSize().background(Navy).padding(horizontal = 20.dp)
@@ -108,12 +85,20 @@ fun CatalogScreen(
         Text("${filteredCards.size} cards found", color = MutedText, fontSize = 13.sp)
         Spacer(Modifier.height(12.dp))
 
+        if (filteredCards.isEmpty()) {
+            TextButton(onClick = {
+                searchQuery = ""
+                selectedExpansion = "All"
+                selectedType = "All"
+                selectedRarity = "All"
+            }) { Text("No matches · Clear all filters", color = Gold) }
+        }
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(bottom = 24.dp)
         ) {
             items(filteredCards, key = { it.id }) { card ->
-                CatalogCardItem(card = card, onClick = { selectedCard = card })
+                CatalogCardItem(card = card, onClick = { onOpen(card.id) })
             }
         }
     }
@@ -127,7 +112,7 @@ private fun CatalogFilter(
     onSelected: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Box(modifier = modifier) {
         OutlinedButton(
             onClick = { expanded = true },
@@ -162,7 +147,7 @@ private fun CatalogCardItem(card: PokemonCard, onClick: () -> Unit) {
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AsyncImage(
+            CardArt(
                 model = card.imageUrl,
                 contentDescription = card.name,
                 modifier = Modifier.size(width = 76.dp, height = 106.dp).background(Navy, RoundedCornerShape(8.dp)),
@@ -181,7 +166,8 @@ private fun CatalogCardItem(card: PokemonCard, onClick: () -> Unit) {
 }
 
 @Composable
-private fun CardDetailScreen(
+fun CardDetailScreen(
+    busy: Boolean,
     card: PokemonCard,
     onBack: () -> Unit,
     isInCollection: Boolean,
@@ -191,17 +177,17 @@ private fun CardDetailScreen(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.fillMaxSize().background(Navy).padding(20.dp),
+        modifier = modifier.fillMaxSize().background(Navy).verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text("← Back to Catalog", color = Gold) }
+            TextButton(onClick = onBack) { Text("← Back", color = Gold) }
         }
         Spacer(Modifier.height(12.dp))
-        AsyncImage(
+        CardArt(
             model = card.imageUrl,
             contentDescription = card.name,
-            modifier = Modifier.fillMaxWidth().weight(1f),
+            modifier = Modifier.fillMaxWidth().height(310.dp),
             contentScale = ContentScale.Fit
         )
         Spacer(Modifier.height(16.dp))
@@ -209,13 +195,13 @@ private fun CardDetailScreen(
         Text("${card.expansionName} • ${card.expansionCode} #${card.cardNumber}", color = MutedText)
         Spacer(Modifier.height(8.dp))
         Text(card.category, color = MutedText)
-        Text(card.types.joinToString().ifBlank { "Elemental type not verified" }, color = Gold)
+        if (card.types.isNotEmpty()) Text(card.types.joinToString(), color = Gold)
         Text(card.rarity, color = Gold, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(20.dp))
-        Button(onClick = onCollectionClick, modifier = Modifier.fillMaxWidth()) {
+        Button(enabled = !busy, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy), onClick = onCollectionClick, modifier = Modifier.fillMaxWidth()) {
             Text(if (isInCollection) "Remove from Collection" else "Add to Collection")
         }
-        OutlinedButton(onClick = onWishlistClick, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(enabled = !busy, colors = ButtonDefaults.outlinedButtonColors(contentColor = Gold), onClick = onWishlistClick, modifier = Modifier.fillMaxWidth()) {
             Text(if (isInWishlist) "Remove from Wishlist" else "Add to Wishlist")
         }
         Spacer(Modifier.height(24.dp))

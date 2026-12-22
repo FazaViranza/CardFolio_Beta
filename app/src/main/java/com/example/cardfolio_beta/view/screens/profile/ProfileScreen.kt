@@ -1,5 +1,7 @@
 package com.example.cardfolio_beta.view.screens.profile
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -22,6 +24,7 @@ private val Muted = Color(0xFF9CA8B8)
 @Composable
 fun ProfileScreen(
     state: AuthUiState,
+    owned: Int, wanted: Int,
     onSave: (String) -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
@@ -30,7 +33,7 @@ fun ProfileScreen(
     var name by remember(user?.name) { mutableStateOf(user?.name.orEmpty()) }
 
     Column(
-        modifier.fillMaxSize().background(Navy).padding(20.dp),
+        modifier.fillMaxSize().background(Navy).imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         Text("MY ACCOUNT", color = Gold, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
@@ -53,6 +56,9 @@ fun ProfileScreen(
                 }
             }
         }
+        Text("$owned collected   ·   $wanted on wishlist", color = Gold)
+        user?.createdAt?.let { Text("Member since ${it.take(10)}", color = Muted) }
+        if (user?.id == 0L) Text("Demo profile · Local changes only", color = Muted)
         Text("PERSONAL INFORMATION", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
         OutlinedTextField(
             value = name,
@@ -78,16 +84,16 @@ fun ProfileScreen(
         )
         Button(
             onClick = { onSave(name) },
-            enabled = !state.loading && name.trim().length >= 2 && name.trim() != user?.name,
+            enabled = !state.loading && name.trim().length in 2..60 && name.trim() != user?.name,
             modifier = Modifier.fillMaxWidth().height(48.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy),
             shape = RoundedCornerShape(12.dp)
         ) { Text(if (state.loading) "Saving..." else "Save Changes", fontWeight = FontWeight.Bold) }
         state.message?.let { Text(it, color = Gold, fontSize = 12.sp) }
         state.error?.let { Text(it, color = Color(0xFFFF8A80), fontSize = 12.sp) }
-        Spacer(Modifier.weight(1f))
+
         OutlinedButton(
-            onClick = onLogout,
+            onClick = onLogout, enabled = !state.loading,
             modifier = Modifier.fillMaxWidth().height(48.dp),
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFFF8A80))

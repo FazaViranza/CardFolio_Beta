@@ -18,7 +18,7 @@ object ApiClient {
     fun create(tokenStore: TokenStore): CardfolioApi {
         val authInterceptor = Interceptor { chain ->
             val original = chain.request()
-            val token = tokenStore.accessToken()
+            val token = tokenStore.accessToken()?.takeUnless { original.url.encodedPath.substringAfterLast("/") in setOf("login", "register", "refresh", "logout") }
             val request = if (!token.isNullOrBlank()) {
                 original.newBuilder().header("Authorization", "Bearer $token").build()
             } else original
@@ -31,7 +31,10 @@ object ApiClient {
             .build()
 
         val refreshAuthenticator = okhttp3.Authenticator { _, response ->
-            synchronized(tokenStore) {
+            if (response.priorResponse != null || response.request.header("Authorization") == null ||
+                response.request.url.encodedPath.substringAfterLast("/") in setOf("login", "register", "refresh", "logout")
+            ) return@Authenticator null
+            synchronized(ApiClient) {
                 val failedToken = response.request.header("Authorization")?.removePrefix("Bearer ")
                 val currentToken = tokenStore.accessToken()
 
@@ -54,7 +57,7 @@ object ApiClient {
                                 .build()
                             refreshClient.newCall(request).execute().use { refreshResponse ->
                                 if (!refreshResponse.isSuccessful) {
-                                    tokenStore.clear()
+                                    if (refreshResponse.code == 401) tokenStore.clear()
                                     null
                                 } else {
                                     val payload = Gson().fromJson(
@@ -68,7 +71,6 @@ object ApiClient {
                                 }
                             }
                         }.getOrElse {
-                            tokenStore.clear()
                             null
                         }
                     }

@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import com.example.cardfolio_beta.view.screens.catalog.CardDetailScreen
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -17,7 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.cardfolio_beta.data.catalog.deltaReignCards
+import com.example.cardfolio_beta.data.model.PokemonCard
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.example.cardfolio_beta.ui.theme.CardFolio_BetaTheme
 import com.example.cardfolio_beta.view.screens.auth.AuthScreen
 import com.example.cardfolio_beta.view.screens.catalog.CatalogScreen
@@ -48,20 +51,18 @@ fun CardfolioApp() {
     val authViewModel: AuthViewModel = viewModel()
     val authState by authViewModel.state.collectAsState()
     val cardfolioViewModel: CardfolioViewModel = viewModel()
-    val collectionIds by cardfolioViewModel.collectionIds.collectAsState()
-    val wishlistIds by cardfolioViewModel.wishlistIds.collectAsState()
-    val catalogCards by cardfolioViewModel.catalogCards.collectAsState()
-    val dashboard by cardfolioViewModel.dashboard.collectAsState()
-    var selectedTab by remember { mutableIntStateOf(0) }
-    LaunchedEffect(authState.authenticated) {
-        if (authState.authenticated) {
-            cardfolioViewModel.syncFromServer()
-            cardfolioViewModel.syncCatalog()
-            cardfolioViewModel.syncDashboard()
-        }
+    val binder by cardfolioViewModel.state.collectAsState()
+    val collectionIds = binder.owned
+    val wishlistIds = binder.wanted
+    val catalogCards = binder.cards
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+    val userId = authState.user?.id
+    LaunchedEffect(userId) {
+        if (userId != null) cardfolioViewModel.open(userId)
+        else cardfolioViewModel.close()
     }
-
-    if (authState.loading && !authState.authenticated && authState.user == null) {
+    androidx.activity.compose.BackHandler(enabled = selectedTab != 0) { selectedTab = 0 }
+    if (authState.initializing) {
         Box(Modifier.fillMaxSize().background(Navy), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(color = Gold)
         }
@@ -71,24 +72,43 @@ fun CardfolioApp() {
     if (!authState.authenticated) {
         AuthScreen(
             state = authState,
+            onDemo = authViewModel::enterDemo,
             onLogin = authViewModel::login,
             onRegister = authViewModel::register
         )
         return
     }
 
+    var detailId by rememberSaveable(userId) { mutableStateOf<String?>(null) }
+    val openCard: (String) -> Unit = { detailId = it }
+    val screenState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    val detail = catalogCards.firstOrNull { it.id == detailId }
+    androidx.activity.compose.BackHandler(enabled = detail != null) { detailId = null }
     Scaffold(
         containerColor = Navy,
+        topBar = {
+            Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+                if (userId == 0L) Text("DEMO   /   Saved on this device", color = Gold,
+                    fontSize = 11.sp, modifier = Modifier.padding(start = 20.dp, top = 6.dp))
+                if (binder.busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color = Gold)
+                binder.error?.let { message ->
+                    Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(message, color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                        TextButton(onClick = cardfolioViewModel::sync) { Text("Sync", color = Gold) }
+                    }
+                }
+            }
+        },
         bottomBar = {
             NavigationBar(containerColor = CardBackground, contentColor = Gold) {
                 val tabs = listOf("Home", "Catalog", "Collection", "Wishlist", "Profile")
-                val icons = listOf("⌂", "⌕", "▣", "♡", "●")
+                val icons = listOf(R.drawable.nav_home, R.drawable.nav_catalog, R.drawable.nav_collection, R.drawable.nav_wishlist, R.drawable.nav_profile)
                 tabs.forEachIndexed { index, title ->
                     NavigationBarItem(
                         selected = selectedTab == index,
-                        onClick = { selectedTab = index },
-                        icon = { Text(icons[index], fontSize = 20.sp) },
-                        label = { Text(title) },
+                        onClick = { detailId = null; selectedTab = index },
+                        icon = { Icon(androidx.compose.ui.res.painterResource(icons[index]), contentDescription = null) },
+                        label = { Text(title, fontSize = 10.sp, maxLines = 1) },
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = Gold,
                             selectedTextColor = Gold,
@@ -101,35 +121,50 @@ fun CardfolioApp() {
             }
         }
     ) { padding ->
-        when (selectedTab) {
-            0 -> DashboardScreen(
-                userName = authState.user?.name.orEmpty(),
-                collectionIds = collectionIds,
-                wishlistIds = wishlistIds,
-                dashboard = dashboard,
-                modifier = Modifier.padding(padding)
-            )
-            1 -> CatalogScreen(
-                modifier = Modifier.padding(padding),
-                cards = catalogCards,
-                collectionIds = collectionIds,
-                wishlistIds = wishlistIds,
-                onAddToCollection = cardfolioViewModel::addToCollection,
-                onRemoveFromCollection = cardfolioViewModel::removeFromCollection,
-                onAddToWishlist = cardfolioViewModel::addToWishlist,
-                onRemoveFromWishlist = cardfolioViewModel::removeFromWishlist
-            )
-            2 -> CollectionScreen(collectionIds, cardfolioViewModel::removeFromCollection, Modifier.padding(padding))
-            3 -> WishlistScreen(wishlistIds, cardfolioViewModel::removeFromWishlist, Modifier.padding(padding))
-            4 -> ProfileScreen(
-                state = authState,
-                onSave = authViewModel::updateName,
-                onLogout = {
-                    authViewModel.logout()
-                    selectedTab = 0
+        if (detail != null) {
+            val id = detail.id
+            CardDetailScreen(
+                busy = binder.busy,
+                card = detail,
+                onBack = { detailId = null },
+                isInCollection = id in collectionIds,
+                isInWishlist = id in wishlistIds,
+                onCollectionClick = {
+                    if (id in collectionIds) cardfolioViewModel.removeFromCollection(id)
+                    else cardfolioViewModel.addToCollection(id)
+                },
+                onWishlistClick = {
+                    if (id in wishlistIds) cardfolioViewModel.removeFromWishlist(id)
+                    else cardfolioViewModel.addToWishlist(id)
                 },
                 modifier = Modifier.padding(padding)
             )
+        } else screenState.SaveableStateProvider(selectedTab) {
+            when (selectedTab) {
+                0 -> DashboardScreen(
+                    userName = authState.user?.name.orEmpty(),
+                    collectionIds = collectionIds,
+                    wishlistIds = wishlistIds,
+                    cards = catalogCards,
+                    onOpen = openCard,
+                    explore = { selectedTab = 1 },
+                    modifier = Modifier.padding(padding)
+                )
+                1 -> CatalogScreen(Modifier.padding(padding), catalogCards, openCard)
+                2 -> CollectionScreen(collectionIds, cardfolioViewModel::removeFromCollection, Modifier.padding(padding), openCard, binder.busy, catalogCards)
+                3 -> WishlistScreen(wishlistIds, cardfolioViewModel::removeFromWishlist, Modifier.padding(padding), openCard, binder.busy, catalogCards)
+                4 -> ProfileScreen(
+                    state = authState,
+                    owned = collectionIds.size, wanted = wishlistIds.size,
+                    onSave = authViewModel::updateName,
+                    onLogout = {
+                        cardfolioViewModel.close()
+                        authViewModel.logout()
+                        selectedTab = 0
+                    },
+                    modifier = Modifier.padding(padding)
+                )
+            }
         }
     }
 }
@@ -139,14 +174,17 @@ fun DashboardScreen(
     userName: String,
     collectionIds: Set<String>,
     wishlistIds: Set<String>,
-    dashboard: com.example.cardfolio_beta.viewmodel.DashboardUiState,
+    cards: List<PokemonCard>,
+    onOpen: (String) -> Unit,
+    explore: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val collectionCards = deltaReignCards.filter { it.id in collectionIds }
-    val expansionCount = if (dashboard.isAvailable) dashboard.expansionCount else collectionCards.map { it.expansionCode }.distinct().size
-    val collectionCount = if (dashboard.isAvailable) dashboard.collectionCount else collectionIds.size
-    val wishlistCount = if (dashboard.isAvailable) dashboard.wishlistCount else wishlistIds.size
-    val recentCards = if (dashboard.isAvailable) dashboard.recentCards else collectionCards.takeLast(5).reversed()
+    val byId = cards.associateBy { it.id }
+    val collectionCards = collectionIds.mapNotNull { byId[it] }
+    val expansionCount = collectionCards.map { it.expansionCode }.distinct().size
+    val collectionCount = collectionIds.size
+    val wishlistCount = wishlistIds.size
+    val recentCards = collectionCards.take(5)
     LazyColumn(
         modifier = modifier.fillMaxSize().padding(horizontal = 20.dp),
         contentPadding = PaddingValues(vertical = 24.dp),
@@ -173,7 +211,17 @@ fun DashboardScreen(
                     Spacer(Modifier.height(12.dp))
                     Text("$collectionCount Cards", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
-                    Text("Every card has a story. Keep yours organized.", color = MutedText, fontSize = 13.sp)
+                    val total = cards.size
+                    LinearProgressIndicator(
+                        progress = { (collectionCards.size.toFloat() / total.coerceAtLeast(1)).coerceIn(0f, 1f) },
+                        color = Gold, trackColor = Navy, modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text("${collectionCards.size} of $total catalog cards collected", color = MutedText, fontSize = 13.sp)
+                    Spacer(Modifier.height(14.dp))
+                    Button(onClick = explore, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
+                        Text("Explore catalog  →")
+                    }
                 }
             }
         }
@@ -193,11 +241,13 @@ fun DashboardScreen(
         } else {
             items(recentCards, key = { it.id }) { card ->
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().clickable { onOpen(card.id) },
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = CardBackground)
                 ) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        com.example.cardfolio_beta.view.components.CardArt(card.imageUrl, card.name, Modifier.size(50.dp, 70.dp))
+                        Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(card.name, color = Color.White, fontWeight = FontWeight.Bold)
                             Text("${card.expansionCode} #${card.cardNumber}", color = MutedText, fontSize = 12.sp)

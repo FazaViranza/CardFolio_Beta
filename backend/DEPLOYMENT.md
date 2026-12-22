@@ -1,20 +1,14 @@
-# Cardfolio backend deployment
+# CardFolio API
 
-## Local run with Docker
-1. Install Docker Desktop.
-2. In this directory, create a local `.env` with:
-   - `POSTGRES_PASSWORD` (strong database password)
-   - `JWT_ACCESS_SECRET` (random secret, at least 32 bytes)
-   - `JWT_REFRESH_SECRET` (a different random secret)
-3. Run `docker compose up --build -d`.
-4. Seed the catalog from the host:
-   - `npm install`
-   - Set `DATABASE_URL=postgres://cardfolio:YOUR_PASSWORD@localhost:5432/cardfolio`
-   - Run `npm run seed`
-5. Check `http://localhost:4000/health`.
+## Docker Desktop for local development
 
-## Deploy
-Deploy the API container to a Node/Docker host and PostgreSQL to a managed database. Configure the same environment variables and use HTTPS. Then replace `ApiClient.BASE_URL` in Android with the deployed HTTPS URL. Never use the sample secrets in production.
+Run `node setup.mjs` inside backend to generate a private .env once. Existing settings are preserved. Use a URL-safe database password and two distinct JWT secrets. Run `docker compose up --build -d`. PostgreSQL initializes the schema on first start. The API seeds missing cards and fills missing elemental types before listening on port 4000. The database is internal to Compose. Only the API is published to the host loopback interface.
+
+Check [health](http://localhost:4000/health). Run `docker compose down` to stop while keeping the named database volume. Keep the original .env for that volume.
+
+## Hosted API
+
+Provision PostgreSQL, apply sql/schema.sql, and set DATABASE_URL, JWT_ACCESS_SECRET and JWT_REFRESH_SECRET on the API host. Set DATABASE_SSL=true for a TLS-enabled PostgreSQL connection and configure the provider CA when required. Run npm ci and npm run seed before npm start. Use HTTPS for the public endpoint. Set CARDFOLIO_API_BASE_URL in Gradle properties before building Android. Never commit credentials.
 
 ## Create the first administrator
 Register a normal account, then run this SQL against the production database:

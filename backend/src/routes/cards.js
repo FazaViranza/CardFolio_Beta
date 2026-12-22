@@ -16,7 +16,7 @@ router.get("/", async (req, res, next) => {
          AND ($2 = '' OR expansion_code = $2)
          AND ($3 = '' OR rarity = $3)
          AND ($4 = '' OR category = $4)
-       ORDER BY expansion_code, card_number LIMIT 250`,
+       ORDER BY expansion_code, card_number`,
       [search, expansion, rarity, category]
     );
     return res.json({ cards: result.rows });

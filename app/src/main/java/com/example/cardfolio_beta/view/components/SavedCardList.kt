@@ -14,7 +14,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import androidx.compose.foundation.clickable
 import com.example.cardfolio_beta.data.catalog.deltaReignCards
 
 private val Navy = Color(0xFF101827)
@@ -29,10 +29,14 @@ fun SavedCardList(
     emptyMessage: String,
     removeLabel: String,
     onRemove: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpen: (String) -> Unit,
+    busy: Boolean,
+    catalog: List<com.example.cardfolio_beta.data.model.PokemonCard> = deltaReignCards
 ) {
     var search by remember { mutableStateOf("") }
-    val cards = deltaReignCards.filter { it.id in cardIds }
+    val byId = catalog.associateBy { it.id }
+    val cards = cardIds.mapNotNull { byId[it] }
     val filteredCards = cards.filter {
         it.name.contains(search, ignoreCase = true) ||
             it.expansionName.contains(search, ignoreCase = true) ||
@@ -73,12 +77,12 @@ fun SavedCardList(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
                 items(filteredCards, key = { it.id }) { card ->
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().clickable { onOpen(card.id) },
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = CardBackground)
                     ) {
                         Row(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            AsyncImage(
+                            CardArt(
                                 model = card.imageUrl,
                                 contentDescription = card.name,
                                 modifier = Modifier.size(width = 64.dp, height = 90.dp).background(Navy, RoundedCornerShape(8.dp)),
@@ -90,7 +94,7 @@ fun SavedCardList(
                                 Text("${card.expansionCode} #${card.cardNumber}", color = MutedText, fontSize = 12.sp)
                                 Text(card.rarity, color = Gold, fontSize = 11.sp)
                             }
-                            TextButton(onClick = { onRemove(card.id) }) {
+                            TextButton(enabled = !busy, onClick = { onRemove(card.id) }) {
                                 Text(removeLabel, color = Gold, fontSize = 11.sp)
                             }
                         }
