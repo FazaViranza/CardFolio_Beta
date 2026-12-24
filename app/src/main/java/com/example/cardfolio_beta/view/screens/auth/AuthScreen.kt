@@ -147,19 +147,23 @@ fun AuthScreen(
                 )
             }
         }
-        Spacer(Modifier.height(dimensionResource(R.dimen.space_14)))
-        OutlinedButton(
-            onClick = onDemo,
-            enabled = !state.loading,
-            colors =
-                ButtonDefaults.outlinedButtonColors(containerColor = colorResource(R.color.white)),
-        ) {
-            Text(stringResource(R.string.try_demo))
+        if (com.example.cardfolio_beta.BuildConfig.DEBUG) {
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_14)))
+            OutlinedButton(
+                onClick = onDemo,
+                enabled = !state.loading,
+                colors =
+                    ButtonDefaults.outlinedButtonColors(
+                        containerColor = colorResource(R.color.panel)
+                    ),
+            ) {
+                Text(stringResource(R.string.try_demo))
+            }
+            Text(
+                stringResource(R.string.demo_hint),
+                color = Slate,
+                fontSize = textDimension(R.dimen.text_caption),
+            )
         }
-        Text(
-            stringResource(R.string.demo_hint),
-            color = Slate,
-            fontSize = textDimension(R.dimen.text_caption),
-        )
     }
 }
