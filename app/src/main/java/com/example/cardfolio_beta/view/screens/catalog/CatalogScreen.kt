@@ -15,6 +15,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.cardfolio_beta.R
 import com.example.cardfolio_beta.data.model.PokemonCard
+import com.example.cardfolio_beta.data.model.thumbnailUrl
 import com.example.cardfolio_beta.ui.theme.*
 import com.example.cardfolio_beta.view.components.*
 import com.example.cardfolio_beta.viewmodel.BinderState
@@ -40,6 +41,7 @@ fun CardDetailScreen(
     onWishlistClick: () -> Unit,
     modifier: Modifier,
 ) {
+    val image = rememberCardImage(card.imageUrl, card.thumbnailUrl)
     var enlarged by remember(card.id) { mutableStateOf(false) }
     Column(
         modifier
@@ -58,6 +60,7 @@ fun CardDetailScreen(
         }
         TiltCard(
             card,
+            image,
             Modifier.widthIn(max = dimensionResource(R.dimen.detail_art_width))
                 .fillMaxWidth()
                 .aspectRatio(layoutFraction(R.fraction.card_ratio))
@@ -118,6 +121,7 @@ fun CardDetailScreen(
             ) {
                 TiltCard(
                     card,
+                    image,
                     Modifier.align(Alignment.Center)
                         .padding(
                             horizontal = dimensionResource(R.dimen.space_20),

@@ -165,7 +165,7 @@ val PokemonCard.codeLabel: String
 @Composable
 fun Mini(card: PokemonCard, modifier: Modifier = Modifier) {
     CardArt(
-        card.thumbnailUrl,
+        rememberCardImage(card.thumbnailUrl),
         card.name,
         modifier
             .aspectRatio(layoutFraction(R.fraction.card_ratio))

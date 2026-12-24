@@ -121,4 +121,5 @@
         <item>Secret</item>
         <item>Character Super</item>
     </string-array>
+    <string name="retry_image">Retry image</string>
 </resources>

@@ -29,7 +29,7 @@ internal fun Offset.dragTilt(delta: Offset, bounds: IntSize): Offset {
 }
 
 @Composable
-fun TiltCard(card: PokemonCard, modifier: Modifier) = key(card.id) {
+internal fun TiltCard(card: PokemonCard, image: CardImageState, modifier: Modifier) = key(card.id) {
     var target by remember { mutableStateOf(Offset.Zero) }
     val tilt by animateOffsetAsState(
         targetValue = target,
@@ -61,7 +61,7 @@ fun TiltCard(card: PokemonCard, modifier: Modifier) = key(card.id) {
         }
     ) {
         CardArt(
-            card.imageUrl,
+            image,
             card.name,
             Modifier.fillMaxSize()
                 .graphicsLayer {
@@ -87,6 +87,7 @@ fun TiltCard(card: PokemonCard, modifier: Modifier) = key(card.id) {
                         )
                     }
                 },
+            allowRetry = true,
         )
     }
 }
