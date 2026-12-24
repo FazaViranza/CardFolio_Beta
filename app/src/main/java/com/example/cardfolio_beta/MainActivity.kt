@@ -96,7 +96,7 @@ fun CardfolioApp() {
                     Row(
                         Modifier.fillMaxWidth()
                             .padding(
-                                horizontal = dimensionResource(R.dimen.space_18),
+                                horizontal = dimensionResource(R.dimen.screen_margin),
                                 vertical = dimensionResource(R.dimen.space_8),
                             ),
                         verticalAlignment = Alignment.CenterVertically,
@@ -121,7 +121,7 @@ fun CardfolioApp() {
                 if (binder.busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color = Tide)
                 binder.error?.let { message ->
                     Row(
-                        Modifier.padding(horizontal = dimensionResource(R.dimen.space_16)),
+                        Modifier.padding(horizontal = dimensionResource(R.dimen.screen_margin)),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
