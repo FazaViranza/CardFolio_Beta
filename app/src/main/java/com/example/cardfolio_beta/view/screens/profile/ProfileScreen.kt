@@ -2,6 +2,7 @@ package com.example.cardfolio_beta.view.screens.profile
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -10,6 +11,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import com.example.cardfolio_beta.R
@@ -26,6 +28,8 @@ fun ProfileScreen(
     onSave: (String) -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier,
+    dark: Boolean,
+    onThemeChange: (Boolean) -> Unit,
 ) {
     val user = state.user ?: return
     var editing by rememberSaveable(user.id, user.name) { mutableStateOf(false) }
@@ -119,6 +123,34 @@ fun ProfileScreen(
                             )
                         }
                     }
+            }
+        }
+        Pearl(Modifier.fillMaxWidth()) {
+            Text(
+                stringResource(R.string.appearance),
+                fontSize = textDimension(R.dimen.text_section),
+                fontWeight = FontWeight.Bold,
+                color = Ink,
+            )
+            Row(
+                Modifier.fillMaxWidth()
+                    .toggleable(value = dark, role = Role.Switch, onValueChange = onThemeChange)
+                    .padding(vertical = dimensionResource(R.dimen.space_8)),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.dark_mode),
+                        color = Ink,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        stringResource(if (dark) R.string.dark_palette else R.string.light_palette),
+                        color = Slate,
+                        fontSize = textDimension(R.dimen.text_secondary),
+                    )
+                }
+                Switch(checked = dark, onCheckedChange = null)
             }
         }
         Pearl(Modifier.fillMaxWidth()) {
