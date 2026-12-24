@@ -58,7 +58,8 @@ fun DashboardScreen(
     ) {
         item {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = dimensionResource(R.dimen.screen_margin)),
+                Modifier.fillMaxWidth()
+                    .padding(horizontal = dimensionResource(R.dimen.screen_margin)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -108,16 +109,16 @@ fun DashboardScreen(
                             .background(
                                 Brush.linearGradient(
                                     listOf(
-                                        colorResource(R.color.white),
+                                        colorResource(R.color.panel),
                                         glow,
                                         colorResource(R.color.sky_glow),
-                                        colorResource(R.color.white),
+                                        colorResource(R.color.panel),
                                     )
                                 )
                             )
                             .border(
                                 dimensionResource(R.dimen.space_1),
-                                colorResource(R.color.white),
+                                colorResource(R.color.panel_edge),
                                 RoundedCornerShape(dimensionResource(R.dimen.radius_28)),
                             )
                             .padding(dimensionResource(R.dimen.space_16)),
@@ -188,7 +189,7 @@ fun DashboardScreen(
                         LinearProgressIndicator(
                             progress = { count.toFloat() / cards.size },
                             color = Lagoon,
-                            trackColor = colorResource(R.color.white),
+                            trackColor = colorResource(R.color.panel_edge),
                             modifier =
                                 Modifier.fillMaxWidth().height(dimensionResource(R.dimen.space_6)),
                         )
