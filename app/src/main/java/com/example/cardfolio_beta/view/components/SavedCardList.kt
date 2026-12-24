@@ -21,6 +21,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import com.example.cardfolio_beta.R
 import com.example.cardfolio_beta.data.catalog.ANY_FILTER
+import com.example.cardfolio_beta.data.catalog.Grouping
+import com.example.cardfolio_beta.data.catalog.byCardNumber
+import com.example.cardfolio_beta.data.catalog.groupedBy
 import com.example.cardfolio_beta.data.catalog.matchingCards
 import com.example.cardfolio_beta.data.model.*
 import com.example.cardfolio_beta.ui.theme.*
@@ -37,7 +40,7 @@ private enum class Option(@StringRes val label: Int) {
     Collected(R.string.collected),
     Missing(R.string.missing),
     Wanted(R.string.on_wishlist),
-    Default(R.string.sort_default),
+    Descending(R.string.sort_reverse),
     Name(R.string.sort_name),
     Number(R.string.sort_number),
 }
@@ -46,6 +49,10 @@ private enum class Option(@StringRes val label: Int) {
 private fun optionLabel(item: Any): String =
     when (item) {
         is Option -> stringResource(item.label)
+        Grouping.Rarity -> stringResource(R.string.rarity)
+        Grouping.Expansion -> stringResource(R.string.expansion)
+        Grouping.Category -> stringResource(R.string.group_category)
+        Grouping.None -> stringResource(R.string.ungrouped)
         ANY_FILTER -> stringResource(R.string.filter_all)
         else -> item.toString()
     }
@@ -76,19 +83,18 @@ fun SavedCardList(
     var type by rememberSaveable { mutableStateOf(ANY_FILTER) }
     var rarity by rememberSaveable { mutableStateOf(ANY_FILTER) }
     var status by rememberSaveable { mutableStateOf(Option.All) }
-    var sort by rememberSaveable { mutableStateOf(Option.Default) }
+    var sort by rememberSaveable { mutableStateOf(Option.Number) }
+    var grouping by rememberSaveable {
+        mutableStateOf(if (collection) Grouping.Rarity else Grouping.None)
+    }
     var filters by remember { mutableStateOf(false) }
     val active =
-        listOf(set, type, rarity).count { it != ANY_FILTER } +
-            (if (status == Option.All) 0 else 1) +
-            if (sort == Option.Default) 0 else 1
+        listOf(set, type, rarity).count { it != ANY_FILTER } + (if (status == Option.All) 0 else 1)
     val reset = {
         set = ANY_FILTER
         type = ANY_FILTER
         rarity = ANY_FILTER
         status = Option.All
-        sort = Option.Default
-        search = ""
     }
     val visible =
         remember(cards, search, set, type, rarity, status, sort, state.owned, state.wanted) {
@@ -103,28 +109,32 @@ fun SavedCardList(
                 }
             when (sort) {
                 Option.Name -> results.sortedBy { it.name }
-                Option.Number ->
-                    results.sortedWith(
-                        compareBy({ it.expansionName }, { it.expansionCode }, { it.cardNumber })
-                    )
-                else -> results
+                else -> results.byCardNumber(descending = sort == Option.Descending)
             }
         }
+    val sections = remember(visible, grouping) { visible.groupedBy(grouping) }
+    var expanded by
+        rememberSaveable(grouping, search, set, type, rarity) { mutableStateOf<String?>(null) }
     // A new query starts at the top. Coming back from detail restores the same row.
     val grid =
-        rememberSaveable(search, set, type, rarity, status, sort, saver = LazyGridState.Saver) {
+        rememberSaveable(
+            search,
+            set,
+            type,
+            rarity,
+            status,
+            sort,
+            grouping,
+            saver = LazyGridState.Saver,
+        ) {
             LazyGridState()
         }
     val cols =
         integerResource(if (collection) R.integer.collection_columns else R.integer.browse_columns)
-    Column(modifier.fillMaxSize().imePadding()) {
+    val margin = dimensionResource(R.dimen.screen_margin)
+    Column(modifier.fillMaxSize().imePadding().padding(horizontal = margin)) {
         Row(
-            Modifier.fillMaxWidth()
-                .padding(
-                    start = dimensionResource(R.dimen.space_16),
-                    end = dimensionResource(R.dimen.space_12),
-                    top = dimensionResource(R.dimen.space_12),
-                ),
+            Modifier.fillMaxWidth().padding(vertical = dimensionResource(R.dimen.space_12)),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -135,19 +145,12 @@ fun SavedCardList(
                 color = Ink,
             )
             Tag(pluralStringResource(R.plurals.card_count, visible.size, visible.size))
-            TextButton(onClick = { filters = true }) {
-                Text(
-                    if (active == 0) stringResource(R.string.filters)
-                    else stringResource(R.string.filter_count, active)
-                )
-            }
         }
         OutlinedTextField(
             value = search,
             onValueChange = { search = it },
             singleLine = true,
-            modifier =
-                Modifier.fillMaxWidth().padding(horizontal = dimensionResource(R.dimen.space_12)),
+            modifier = Modifier.fillMaxWidth(),
             shape = CircleShape,
             leadingIcon = { Icon(painterResource(R.drawable.nav_catalog), null) },
             placeholder = {
@@ -167,18 +170,48 @@ fun SavedCardList(
                     unfocusedBorderColor = colorResource(R.color.white),
                 ),
         )
-        if (active > 0)
-            Row(
-                Modifier.padding(horizontal = dimensionResource(R.dimen.space_16)),
-                verticalAlignment = Alignment.CenterVertically,
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_6)),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FilterChip(
+                selected = active > 0,
+                onClick = { filters = true },
+                label = {
+                    Text(
+                        if (active == 0) stringResource(R.string.filters)
+                        else stringResource(R.string.filter_count, active)
+                    )
+                },
+            )
+            Picker(
+                stringResource(R.string.sort_by),
+                stringResource(R.string.sort),
+                sort,
+                listOf(Option.Number, Option.Descending, Option.Name),
             ) {
+                sort = it
+            }
+            if (collection) {
+                Picker(
+                    stringResource(R.string.group_by),
+                    optionLabel(grouping),
+                    grouping,
+                    Grouping.entries,
+                ) {
+                    grouping = it
+                }
+            }
+        }
+        if (active > 0)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     listOfNotNull(
                             set.takeUnless { it == ANY_FILTER },
                             type.takeUnless { it == ANY_FILTER },
                             rarity.takeUnless { it == ANY_FILTER },
                             if (status != Option.All) optionLabel(status) else null,
-                            if (sort != Option.Default) optionLabel(sort) else null,
                         )
                         .joinToString(stringResource(R.string.separator)),
                     Modifier.weight(1f),
@@ -206,17 +239,20 @@ fun SavedCardList(
                 Spacer(Modifier.height(dimensionResource(R.dimen.space_14)))
                 if (cards.isEmpty() && !catalog)
                     Action(stringResource(R.string.explore_catalog), explore)
-                else Action(stringResource(R.string.clear_filters), reset)
+                else
+                    Action(
+                        stringResource(R.string.clear_filters),
+                        {
+                            reset()
+                            search = ""
+                        },
+                    )
             }
         } else
             LazyVerticalGrid(
                 columns = GridCells.Fixed(cols),
                 state = grid,
-                contentPadding =
-                    PaddingValues(
-                        horizontal = dimensionResource(R.dimen.space_10),
-                        vertical = dimensionResource(R.dimen.space_14),
-                    ),
+                contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.space_14)),
                 verticalArrangement =
                     Arrangement.spacedBy(
                         if (collection) dimensionResource(R.dimen.space_8)
@@ -228,54 +264,90 @@ fun SavedCardList(
                         else dimensionResource(R.dimen.space_9)
                     ),
             ) {
-                items(visible, key = { it.id }) { card ->
-                    Column(
-                        Modifier.clickable { open(card.id) },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box {
-                            Mini(card, Modifier.fillMaxWidth())
-                            if (!collection && card.id in state.owned)
+                sections.forEach { (title, cardsInGroup) ->
+                    val grouped = grouping != Grouping.None
+                    val showAll = !grouped || expanded == title
+                    if (grouped) {
+                        item(key = title, span = { GridItemSpan(maxLineSpan) }) {
+                            Row(
+                                Modifier.fillMaxWidth()
+                                    .heightIn(min = dimensionResource(R.dimen.action_min_height)),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
                                 Text(
-                                    stringResource(R.string.checkmark),
-                                    Modifier.align(Alignment.TopEnd)
-                                        .padding(dimensionResource(R.dimen.space_4))
-                                        .background(Tide, CircleShape)
-                                        .padding(horizontal = dimensionResource(R.dimen.space_6)),
-                                    color = colorResource(R.color.white),
+                                    stringResource(R.string.group_count, title, cardsInGroup.size),
+                                    Modifier.weight(1f),
+                                    color = Ink,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = textDimension(R.dimen.text_action),
+                                )
+                                if (cardsInGroup.size > cols) {
+                                    TextButton(
+                                        onClick = { expanded = if (showAll) null else title }
+                                    ) {
+                                        Text(
+                                            stringResource(
+                                                if (showAll) R.string.show_less
+                                                else R.string.view_all
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    val row = if (showAll) cardsInGroup else cardsInGroup.take(cols)
+                    items(row, key = { it.id }) { card ->
+                        Column(
+                            Modifier.clickable { open(card.id) },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Box {
+                                Mini(card, Modifier.fillMaxWidth())
+                                if (!collection && card.id in state.owned)
+                                    Text(
+                                        stringResource(R.string.checkmark),
+                                        Modifier.align(Alignment.TopEnd)
+                                            .padding(dimensionResource(R.dimen.space_4))
+                                            .background(Tide, CircleShape)
+                                            .padding(
+                                                horizontal = dimensionResource(R.dimen.space_6)
+                                            ),
+                                        color = colorResource(R.color.white),
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = textDimension(R.dimen.text_secondary),
+                                    )
+                                if (shelf != Shelf.Wishlist && card.id in state.wanted)
+                                    Icon(
+                                        painterResource(R.drawable.nav_wishlist),
+                                        stringResource(R.string.on_wishlist),
+                                        Modifier.align(Alignment.TopStart)
+                                            .padding(dimensionResource(R.dimen.space_3))
+                                            .background(colorResource(R.color.white), CircleShape)
+                                            .padding(dimensionResource(R.dimen.space_3))
+                                            .size(dimensionResource(R.dimen.space_14)),
+                                        tint = Berry,
+                                    )
+                            }
+                            if (!collection)
+                                Text(
+                                    card.name,
+                                    Modifier.padding(top = dimensionResource(R.dimen.space_6)),
+                                    color = Ink,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = textDimension(R.dimen.text_secondary),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
-                            if (shelf != Shelf.Wishlist && card.id in state.wanted)
-                                Icon(
-                                    painterResource(R.drawable.nav_wishlist),
-                                    stringResource(R.string.on_wishlist),
-                                    Modifier.align(Alignment.TopStart)
-                                        .padding(dimensionResource(R.dimen.space_3))
-                                        .background(colorResource(R.color.white), CircleShape)
-                                        .padding(dimensionResource(R.dimen.space_3))
-                                        .size(dimensionResource(R.dimen.space_14)),
-                                    tint = Berry,
-                                )
-                        }
-                        if (!collection)
                             Text(
-                                card.name,
-                                Modifier.padding(top = dimensionResource(R.dimen.space_6)),
-                                color = Ink,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = textDimension(R.dimen.text_secondary),
+                                card.codeLabel,
+                                color = Slate,
+                                fontSize =
+                                    if (collection) textDimension(R.dimen.text_card_index)
+                                    else textDimension(R.dimen.text_badge),
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
                             )
-                        Text(
-                            card.codeLabel,
-                            color = Slate,
-                            fontSize =
-                                if (collection) textDimension(R.dimen.text_card_index)
-                                else textDimension(R.dimen.text_badge),
-                            maxLines = 1,
-                        )
+                        }
                     }
                 }
             }
@@ -289,15 +361,12 @@ fun SavedCardList(
             Column(
                 Modifier.fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-                    .padding(
-                        horizontal = dimensionResource(R.dimen.space_22),
-                        vertical = dimensionResource(R.dimen.space_8),
-                    ),
+                    .padding(horizontal = margin, vertical = dimensionResource(R.dimen.space_8)),
                 verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_10)),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        stringResource(R.string.filter_sort),
+                        stringResource(R.string.filters),
                         Modifier.weight(1f),
                         fontSize = textDimension(R.dimen.text_brand),
                         fontWeight = FontWeight.Bold,
@@ -323,22 +392,14 @@ fun SavedCardList(
                 Choice(stringResource(R.string.rarity), rarity, listOf(ANY_FILTER) + rarities) {
                     rarity = it
                 }
-                Choice(
-                    stringResource(R.string.status),
-                    status,
-                    listOf(Option.All) +
-                        (if (collection) emptyList()
-                        else listOf(Option.Collected, Option.Missing)) +
-                        (if (shelf == Shelf.Wishlist) emptyList() else listOf(Option.Wanted)),
-                ) {
-                    status = it
-                }
-                Choice(
-                    stringResource(R.string.sort_by),
-                    sort,
-                    listOf(Option.Default, Option.Name, Option.Number),
-                ) {
-                    sort = it
+                if (catalog) {
+                    Choice(
+                        stringResource(R.string.status),
+                        status,
+                        listOf(Option.All, Option.Collected, Option.Missing, Option.Wanted),
+                    ) {
+                        status = it
+                    }
                 }
                 Action(
                     pluralStringResource(R.plurals.show_cards, visible.size, visible.size),
@@ -384,6 +445,46 @@ private fun <T : Any> Choice(title: String, value: T, options: List<T>, choose: 
                     onClick = {
                         choose(item)
                         expanded = false
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun <T : Any> Picker(
+    title: String,
+    label: String,
+    selected: T,
+    options: List<T>,
+    choose: (T) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        AssistChip(
+            onClick = { open = true },
+            label = { Text(label + stringResource(R.string.dropdown_indicator)) },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            Text(
+                title,
+                Modifier.padding(dimensionResource(R.dimen.space_16)),
+                color = Slate,
+                fontSize = textDimension(R.dimen.text_secondary),
+            )
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = {
+                        Text(optionLabel(option), color = if (option == selected) Tide else Ink)
+                    },
+                    trailingIcon = {
+                        if (option == selected)
+                            Text(stringResource(R.string.checkmark), color = Tide)
+                    },
+                    onClick = {
+                        choose(option)
+                        open = false
                     },
                 )
             }
