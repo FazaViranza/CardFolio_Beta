@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#F5F7FF</color>
+    <color name="slate">#BCCAE1</color>
+    <color name="tide">#F8CE76</color>
+    <color name="lagoon">#EAB95B</color>
+    <color name="ice">#101C33</color>
+    <color name="mint">#463A24</color>
+    <color name="berry">#FFA4B8</color>
+    <color name="frost">#F2192A46</color>
+    <color name="panel">#192A46</color>
+    <color name="panel_edge">#364965</color>
+    <color name="on_accent">#201A10</color>
+    <color name="outline">#869BB9</color>
+    <color name="outline_soft">#425578</color>
+    <color name="peach">#493437</color>
+    <color name="lavender">#342F54</color>
+    <color name="seafoam">#173F46</color>
+    <color name="sky_glow">#1C3454</color>
+    <color name="pink">#4D293E</color>
+    <color name="sky_top">#0A1327</color>
+    <color name="sky_middle">#11233D</color>
+    <color name="sky_bottom">#091325</color>
+    <color name="orb_left">#27316DB9</color>
+    <color name="orb_right">#1CF0B952</color>
+    <color name="logo_back">#987641</color>
+    <color name="back_start">#294565</color>
+    <color name="back_center">#1E3154</color>
+    <color name="back_end">#463F63</color>
+    <color name="prism_1">#937045</color>
+    <color name="prism_2">#E5AC53</color>
+    <color name="prism_3">#FBD886</color>
+    <color name="prism_4">#FFF2CA</color>
+    <color name="prism_5">#F7C86C</color>
+    <color name="prism_6">#BE8840</color>
+</resources>
