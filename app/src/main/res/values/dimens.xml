@@ -89,4 +89,5 @@
     <dimen name="elevation_12">12dp</dimen>
     <integer name="card_tilt_degrees">23</integer>
     <integer name="card_camera_depth">5</integer>
+    <dimen name="screen_margin">24dp</dimen>
 </resources>
