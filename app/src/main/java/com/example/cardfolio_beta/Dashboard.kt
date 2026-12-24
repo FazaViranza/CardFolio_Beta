@@ -58,7 +58,7 @@ fun DashboardScreen(
     ) {
         item {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = dimensionResource(R.dimen.space_20)),
+                Modifier.fillMaxWidth().padding(horizontal = dimensionResource(R.dimen.screen_margin)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -80,7 +80,7 @@ fun DashboardScreen(
                 HorizontalPager(
                     state = pager,
                     contentPadding =
-                        PaddingValues(horizontal = dimensionResource(R.dimen.space_18)),
+                        PaddingValues(horizontal = dimensionResource(R.dimen.screen_margin)),
                     pageSpacing = dimensionResource(R.dimen.space_12),
                     key = { sets[it].key },
                 ) { page ->
@@ -199,7 +199,7 @@ fun DashboardScreen(
             }
         item {
             Row(
-                Modifier.padding(horizontal = dimensionResource(R.dimen.space_18)),
+                Modifier.padding(horizontal = dimensionResource(R.dimen.screen_margin)),
                 horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_12)),
             ) {
                 QuickLink(
@@ -226,7 +226,7 @@ fun DashboardScreen(
         }
         item {
             Row(
-                Modifier.padding(horizontal = dimensionResource(R.dimen.space_20)),
+                Modifier.padding(horizontal = dimensionResource(R.dimen.screen_margin)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -241,14 +241,14 @@ fun DashboardScreen(
             if (recent.isEmpty())
                 Text(
                     stringResource(R.string.collection_hint),
-                    Modifier.padding(horizontal = dimensionResource(R.dimen.space_20)),
+                    Modifier.padding(horizontal = dimensionResource(R.dimen.screen_margin)),
                     color = Slate,
                 )
             else
                 LazyRow(
                     contentPadding =
                         PaddingValues(
-                            horizontal = dimensionResource(R.dimen.space_18),
+                            horizontal = dimensionResource(R.dimen.screen_margin),
                             vertical = dimensionResource(R.dimen.space_5),
                         ),
                     horizontalArrangement =
