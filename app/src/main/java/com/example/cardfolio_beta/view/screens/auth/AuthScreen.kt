@@ -8,10 +8,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.*
+import com.example.cardfolio_beta.R
 import com.example.cardfolio_beta.data.catalog.deltaReignCards
 import com.example.cardfolio_beta.ui.theme.*
 import com.example.cardfolio_beta.view.components.*
@@ -42,69 +45,91 @@ fun AuthScreen(
             .safeDrawingPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 24.dp),
+            .padding(
+                horizontal = dimensionResource(R.dimen.space_20),
+                vertical = dimensionResource(R.dimen.space_24),
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Wordmark()
         Showcase(
             remember { listOf(135, 137, 138).map { deltaReignCards[it - 1] } },
-            Modifier.height(if (register) 112.dp else 158.dp),
+            Modifier.height(
+                if (register) dimensionResource(R.dimen.signup_showcase_height)
+                else dimensionResource(R.dimen.login_showcase_height)
+            ),
         )
-        Pearl(Modifier.widthIn(max = 440.dp).fillMaxWidth()) {
+        Pearl(Modifier.widthIn(max = dimensionResource(R.dimen.auth_max_width)).fillMaxWidth()) {
             Text(
-                if (register) "Create account" else "Welcome back",
+                if (register) stringResource(R.string.create_account)
+                else stringResource(R.string.welcome_back),
                 color = Ink,
                 fontWeight = FontWeight.ExtraBold,
-                fontSize = 24.sp,
+                fontSize = textDimension(R.dimen.text_title),
             )
-            Text("Your Pokémon cards, in one place.", color = Slate, fontSize = 14.sp)
-            Spacer(Modifier.height(12.dp))
+            Text(
+                stringResource(R.string.tagline),
+                color = Slate,
+                fontSize = textDimension(R.dimen.text_body),
+            )
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_12)))
             if (register)
                 OutlinedTextField(
                     name,
                     { name = it },
                     Modifier.fillMaxWidth(),
-                    label = { Text("Display name") },
+                    label = { Text(stringResource(R.string.display_name)) },
                     singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.radius_16)),
                     isError = name.isNotEmpty() && name.trim().length !in 2..60,
                 )
             OutlinedTextField(
                 email,
                 { email = it },
                 Modifier.fillMaxWidth(),
-                label = { Text("Email address") },
+                label = { Text(stringResource(R.string.email)) },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(dimensionResource(R.dimen.radius_16)),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             )
             OutlinedTextField(
                 password,
                 { password = it },
                 Modifier.fillMaxWidth(),
-                label = { Text("Password") },
+                label = { Text(stringResource(R.string.password)) },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(dimensionResource(R.dimen.radius_16)),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 visualTransformation =
                     if (reveal) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
                     TextButton(onClick = { reveal = !reveal }) {
-                        Text(if (reveal) "Hide" else "Show")
+                        Text(
+                            if (reveal) stringResource(R.string.hide)
+                            else stringResource(R.string.show)
+                        )
                     }
                 },
             )
             if (register)
                 Text(
-                    "Name 2–60 characters. Password at least 8 characters, up to 72 bytes.",
+                    stringResource(R.string.signup_requirements),
                     color = Slate,
-                    fontSize = 12.sp,
+                    fontSize = textDimension(R.dimen.text_caption),
                 )
-            state.error?.let { Text(it, color = Berry, fontSize = 13.sp) }
-            Spacer(Modifier.height(16.dp))
+            state.error?.let {
+                Text(
+                    stringResource(it),
+                    color = Berry,
+                    fontSize = textDimension(R.dimen.text_secondary),
+                )
+            }
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_16)))
             Action(
-                if (state.loading) "Connecting…" else if (register) "Create account" else "Sign in",
+                if (state.loading) stringResource(R.string.connecting)
+                else if (register) stringResource(R.string.create_account)
+                else stringResource(R.string.sign_in),
                 { if (register) onRegister(name, email, password) else onLogin(email, password) },
                 valid && !state.loading,
             )
@@ -116,17 +141,25 @@ fun AuthScreen(
                 enabled = !state.loading,
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             ) {
-                Text(if (register) "Already registered? Sign in" else "New here? Create account")
+                Text(
+                    if (register) stringResource(R.string.already_registered)
+                    else stringResource(R.string.new_account)
+                )
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(dimensionResource(R.dimen.space_14)))
         OutlinedButton(
             onClick = onDemo,
             enabled = !state.loading,
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White),
+            colors =
+                ButtonDefaults.outlinedButtonColors(containerColor = colorResource(R.color.white)),
         ) {
-            Text("Try demo  ›")
+            Text(stringResource(R.string.try_demo))
         }
-        Text("Demo changes stay on this device.", color = Slate, fontSize = 12.sp)
+        Text(
+            stringResource(R.string.demo_hint),
+            color = Slate,
+            fontSize = textDimension(R.dimen.text_caption),
+        )
     }
 }

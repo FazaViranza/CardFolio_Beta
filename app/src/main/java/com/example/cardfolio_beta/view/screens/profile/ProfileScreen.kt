@@ -7,8 +7,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
+import com.example.cardfolio_beta.R
 import com.example.cardfolio_beta.ui.theme.*
 import com.example.cardfolio_beta.view.components.*
 import com.example.cardfolio_beta.viewmodel.*
@@ -36,54 +40,92 @@ fun ProfileScreen(
                 .sortedByDescending { it.second.toFloat() / it.third }
         }
     Column(
-        modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier
+            .fillMaxSize()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
+            .padding(dimensionResource(R.dimen.space_18)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_16)),
     ) {
         Pearl(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Avatar(user.name, Modifier.size(74.dp))
-                Spacer(Modifier.height(8.dp))
-                Text(user.name, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, color = Ink)
-                Text(user.email, color = Slate, fontSize = 14.sp)
-                Spacer(Modifier.height(8.dp))
-                Tag(if (user.id == 0L) "Demo · Saved on device" else user.role.uppercase())
+                Avatar(user.name, Modifier.size(dimensionResource(R.dimen.avatar_profile)))
+                Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
+                Text(
+                    user.name,
+                    fontSize = textDimension(R.dimen.text_detail),
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Ink,
+                )
+                Text(user.email, color = Slate, fontSize = textDimension(R.dimen.text_body))
+                Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
+                Tag(
+                    if (user.id == 0L) stringResource(R.string.demo_profile)
+                    else user.role.uppercase()
+                )
                 user.createdAt?.let {
-                    Text("Member since ${it.take(10)}", color = Slate, fontSize = 12.sp)
+                    Text(
+                        stringResource(R.string.member_since, it.take(10)),
+                        color = Slate,
+                        fontSize = textDimension(R.dimen.text_caption),
+                    )
                 }
             }
-            Spacer(Modifier.height(16.dp))
-            Box(Modifier.fillMaxWidth().height(2.dp).background(Prism))
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_16)))
+            Box(
+                Modifier.fillMaxWidth().height(dimensionResource(R.dimen.space_2)).background(Prism)
+            )
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_14)))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 listOf(
-                        "Cards" to binder.owned.size,
-                        "Sets" to progress.count { it.second > 0 },
-                        "Wishlist" to binder.wanted.size,
+                        stringResource(R.string.cards) to binder.owned.size,
+                        stringResource(R.string.sets) to progress.count { it.second > 0 },
+                        stringResource(R.string.wishlist) to binder.wanted.size,
                     )
                     .forEach { (label, value) ->
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                "$value",
+                                stringResource(R.string.count, value),
                                 fontWeight = FontWeight.Bold,
                                 color = Ink,
-                                fontSize = 20.sp,
+                                fontSize = textDimension(R.dimen.text_stat),
                             )
-                            Text(label, color = Slate, fontSize = 13.sp)
+                            Text(
+                                label,
+                                color = Slate,
+                                fontSize = textDimension(R.dimen.text_secondary),
+                            )
                         }
                     }
             }
         }
         Pearl(Modifier.fillMaxWidth()) {
-            Text("Set progress", fontSize = 18.sp, color = Ink, fontWeight = FontWeight.Bold)
+            Text(
+                stringResource(R.string.set_progress),
+                fontSize = textDimension(R.dimen.text_section),
+                color = Ink,
+                fontWeight = FontWeight.Bold,
+            )
             for ((title, n, total) in if (showAll) progress else progress.take(3)) {
                 Column(
-                    Modifier.fillMaxWidth().clickable { explore(title) }.padding(vertical = 10.dp)
+                    Modifier.fillMaxWidth()
+                        .clickable { explore(title) }
+                        .padding(vertical = dimensionResource(R.dimen.space_10))
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(title, Modifier.weight(1f), color = Ink, fontSize = 14.sp)
-                        Text("$n / $total  ›", color = Tide, fontSize = 13.sp)
+                        Text(
+                            title,
+                            Modifier.weight(1f),
+                            color = Ink,
+                            fontSize = textDimension(R.dimen.text_body),
+                        )
+                        Text(
+                            stringResource(R.string.set_count, n, total),
+                            color = Tide,
+                            fontSize = textDimension(R.dimen.text_secondary),
+                        )
                     }
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(dimensionResource(R.dimen.space_6)))
                     LinearProgressIndicator(
                         progress = { n.toFloat() / total },
                         modifier = Modifier.fillMaxWidth(),
@@ -94,26 +136,47 @@ fun ProfileScreen(
             }
             if (progress.size > 3)
                 TextButton(onClick = { showAll = !showAll }) {
-                    Text(if (showAll) "Show less" else "View all ${progress.size} sets")
+                    Text(
+                        if (showAll) stringResource(R.string.show_less)
+                        else pluralStringResource(R.plurals.show_sets, progress.size, progress.size)
+                    )
                 }
         }
         Pearl(Modifier.fillMaxWidth()) {
-            Text("Edit profile", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Ink)
-            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.edit_profile),
+                fontWeight = FontWeight.Bold,
+                fontSize = textDimension(R.dimen.text_section),
+                color = Ink,
+            )
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
             OutlinedTextField(
                 name,
                 { name = it },
                 Modifier.fillMaxWidth(),
-                label = { Text("Display name") },
+                label = { Text(stringResource(R.string.display_name)) },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(dimensionResource(R.dimen.radius_16)),
                 isError = name.trim().length !in 2..60,
             )
-            state.message?.let { Text(it, color = Tide, fontSize = 13.sp) }
-            state.error?.let { Text(it, color = Berry, fontSize = 13.sp) }
-            Spacer(Modifier.height(12.dp))
+            state.message?.let {
+                Text(
+                    stringResource(it),
+                    color = Tide,
+                    fontSize = textDimension(R.dimen.text_secondary),
+                )
+            }
+            state.error?.let {
+                Text(
+                    stringResource(it),
+                    color = Berry,
+                    fontSize = textDimension(R.dimen.text_secondary),
+                )
+            }
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_12)))
             Action(
-                if (state.loading) "Saving…" else "Save changes",
+                if (state.loading) stringResource(R.string.saving)
+                else stringResource(R.string.save_changes),
                 { onSave(name.trim()) },
                 !state.loading && name.trim().length in 2..60 && name.trim() != user.name,
             )
@@ -123,13 +186,13 @@ fun ProfileScreen(
             enabled = !state.loading,
             modifier = Modifier.align(Alignment.CenterHorizontally),
         ) {
-            Text("Sign out", color = Berry)
+            Text(stringResource(R.string.sign_out), color = Berry)
         }
     }
     if (confirm)
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("Sign out of CardFolio?") },
+            title = { Text(stringResource(R.string.confirm_logout)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -137,9 +200,11 @@ fun ProfileScreen(
                         onLogout()
                     }
                 ) {
-                    Text("Sign out", color = Berry)
+                    Text(stringResource(R.string.sign_out), color = Berry)
                 }
             },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) }
+            },
         )
 }

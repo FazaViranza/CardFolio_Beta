@@ -11,12 +11,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import coil.compose.SubcomposeAsyncImage
+import com.example.cardfolio_beta.R
 import com.example.cardfolio_beta.ui.theme.Prism
+import com.example.cardfolio_beta.ui.theme.textDimension
 
 @Composable
 fun CardArt(
@@ -30,28 +32,37 @@ fun CardArt(
         contentDescription = contentDescription,
         modifier = modifier,
         contentScale = contentScale,
-        loading = { CardBack("✦") },
+        loading = { CardBack(stringResource(R.string.sparkle)) },
         error = { CardBack(contentDescription.take(2).uppercase()) },
     )
 }
 
 @Composable
 private fun CardBack(mark: String) {
-    val shape = RoundedCornerShape(6.dp)
+    val shape = RoundedCornerShape(dimensionResource(R.dimen.radius_6))
     Box(
         Modifier.fillMaxSize()
             .background(Prism, shape)
-            .padding(2.dp)
+            .padding(dimensionResource(R.dimen.space_2))
             .background(
                 Brush.linearGradient(
-                    listOf(Color(0xFF288E98), Color(0xFF345C91), Color(0xFF645FA6))
+                    listOf(
+                        colorResource(R.color.back_start),
+                        colorResource(R.color.back_center),
+                        colorResource(R.color.back_end),
+                    )
                 ),
                 shape,
             )
-            .padding(4.dp)
-            .border(1.dp, Color.White.copy(alpha = .55f), shape),
+            .padding(dimensionResource(R.dimen.space_4))
+            .border(dimensionResource(R.dimen.space_1), colorResource(R.color.back_border), shape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(mark, color = Color.White, fontSize = 18.sp, maxLines = 1)
+        Text(
+            mark,
+            color = colorResource(R.color.white),
+            fontSize = textDimension(R.dimen.text_section),
+            maxLines = 1,
+        )
     }
 }

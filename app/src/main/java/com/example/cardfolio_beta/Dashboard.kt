@@ -10,12 +10,17 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
+import com.example.cardfolio_beta.data.catalog.ANY_FILTER
 import com.example.cardfolio_beta.ui.theme.*
 import com.example.cardfolio_beta.view.components.*
 import com.example.cardfolio_beta.viewmodel.BinderState
@@ -30,12 +35,14 @@ fun DashboardScreen(
     switch: (Int) -> Unit,
     modifier: Modifier,
 ) {
+    val featuredExpansion = stringResource(R.string.featured_expansion)
+    val terms = stringArrayResource(R.array.featured_rarity_terms).toList()
     val sets =
-        remember(state.cards) {
+        remember(state.cards, featuredExpansion) {
             state.cards
                 .groupBy { it.expansionName }
                 .entries
-                .sortedBy { if (it.key == "Pokémon 151") 0 else 1 }
+                .sortedBy { if (it.key == featuredExpansion) 0 else 1 }
         }
     val recent =
         remember(state.cards, state.owned) {
@@ -46,81 +53,102 @@ fun DashboardScreen(
     val scope = rememberCoroutineScope()
     LazyColumn(
         modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.space_16)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_14)),
     ) {
         item {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                Modifier.fillMaxWidth().padding(horizontal = dimensionResource(R.dimen.space_20)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Hi, ${name.substringBefore(' ')}!",
+                    stringResource(R.string.greeting, name.substringBefore(' ')),
                     Modifier.weight(1f),
                     color = Ink,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 24.sp,
+                    fontSize = textDimension(R.dimen.text_title),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                TextButton(onClick = { explore("All") }) { Text("All cards  ›") }
+                TextButton(onClick = { explore(ANY_FILTER) }) {
+                    Text(stringResource(R.string.all_cards))
+                }
             }
         }
         if (sets.isNotEmpty())
             item {
                 HorizontalPager(
                     state = pager,
-                    contentPadding = PaddingValues(horizontal = 18.dp),
-                    pageSpacing = 12.dp,
+                    contentPadding =
+                        PaddingValues(horizontal = dimensionResource(R.dimen.space_18)),
+                    pageSpacing = dimensionResource(R.dimen.space_12),
                     key = { sets[it].key },
                 ) { page ->
                     val (title, cards) = sets[page]
                     val count = cards.count { it.id in state.owned }
                     val picks =
-                        remember(cards) {
+                        remember(cards, terms) {
                             val special =
-                                cards.filter {
-                                    it.rarity.contains("Special Illustration") ||
-                                        it.rarity.contains("Secret") ||
-                                        it.rarity.contains("Character Super")
-                                }
+                                cards.filter { card -> terms.any { card.rarity.contains(it) } }
                             (special + cards.asReversed()).distinctBy { it.id }.take(3)
                         }
                     val glow =
-                        listOf(Color(0xFFFFE2D0), Color(0xFFE7DBFF), Color(0xFFD0FBF2))[page % 3]
+                        listOf(
+                            colorResource(R.color.peach),
+                            colorResource(R.color.lavender),
+                            colorResource(R.color.seafoam),
+                        )[page % 3]
                     Column(
                         Modifier.fillMaxWidth()
-                            .shadow(6.dp, RoundedCornerShape(28.dp), spotColor = Slate)
+                            .shadow(
+                                dimensionResource(R.dimen.elevation_6),
+                                RoundedCornerShape(dimensionResource(R.dimen.radius_28)),
+                                spotColor = Slate,
+                            )
                             .background(
                                 Brush.linearGradient(
-                                    listOf(Color.White, glow, Color(0xFFDFF7FF), Color.White)
+                                    listOf(
+                                        colorResource(R.color.white),
+                                        glow,
+                                        colorResource(R.color.sky_glow),
+                                        colorResource(R.color.white),
+                                    )
                                 )
                             )
-                            .border(1.dp, Color.White, RoundedCornerShape(28.dp))
-                            .padding(16.dp),
+                            .border(
+                                dimensionResource(R.dimen.space_1),
+                                colorResource(R.color.white),
+                                RoundedCornerShape(dimensionResource(R.dimen.radius_28)),
+                            )
+                            .padding(dimensionResource(R.dimen.space_16)),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
-                            "EXPANSION   ${page+1}  /  ${sets.size}",
+                            stringResource(R.string.expansion_position, page + 1, sets.size),
                             color = Slate,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 11.sp,
-                            letterSpacing = 1.8.sp,
+                            fontSize = textDimension(R.dimen.text_badge),
+                            letterSpacing = textDimension(R.dimen.expansion_tracking),
                         )
                         Box(contentAlignment = Alignment.Center) {
-                            Showcase(picks, Modifier.height(176.dp).clickable { explore(title) })
+                            Showcase(
+                                picks,
+                                Modifier.height(dimensionResource(R.dimen.featured_showcase_height))
+                                    .clickable { explore(title) },
+                            )
                             Row(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
                                 for (step in listOf(-1, 1)) {
+                                    val arrowLabel =
+                                        stringResource(
+                                            if (step < 0) R.string.previous_expansion
+                                            else R.string.next_expansion
+                                        )
                                     FilledTonalIconButton(
                                         modifier =
-                                            Modifier.semantics {
-                                                contentDescription =
-                                                    if (step < 0) "Previous expansion"
-                                                    else "Next expansion"
-                                            },
+                                            Modifier.semantics { contentDescription = arrowLabel },
                                         onClick = {
                                             scope.launch {
                                                 pager.animateScrollToPage(
@@ -134,8 +162,9 @@ fun DashboardScreen(
                                             ),
                                     ) {
                                         Text(
-                                            if (step < 0) "‹" else "›",
-                                            fontSize = 24.sp,
+                                            if (step < 0) stringResource(R.string.chevron_left)
+                                            else stringResource(R.string.chevron_right),
+                                            fontSize = textDimension(R.dimen.text_title),
                                             color = Ink,
                                         )
                                     }
@@ -145,31 +174,36 @@ fun DashboardScreen(
                         Text(
                             title,
                             color = Ink,
-                            fontSize = 22.sp,
+                            fontSize = textDimension(R.dimen.text_expansion),
                             fontWeight = FontWeight.ExtraBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Text("$count of ${cards.size} collected", color = Slate, fontSize = 13.sp)
-                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            stringResource(R.string.owned_progress, count, cards.size),
+                            color = Slate,
+                            fontSize = textDimension(R.dimen.text_secondary),
+                        )
+                        Spacer(Modifier.height(dimensionResource(R.dimen.space_10)))
                         LinearProgressIndicator(
                             progress = { count.toFloat() / cards.size },
                             color = Lagoon,
-                            trackColor = Color.White,
-                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                            trackColor = colorResource(R.color.white),
+                            modifier =
+                                Modifier.fillMaxWidth().height(dimensionResource(R.dimen.space_6)),
                         )
-                        Spacer(Modifier.height(14.dp))
-                        Action("Explore set", { explore(title) })
+                        Spacer(Modifier.height(dimensionResource(R.dimen.space_14)))
+                        Action(stringResource(R.string.explore_set), { explore(title) })
                     }
                 }
             }
         item {
             Row(
-                Modifier.padding(horizontal = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.padding(horizontal = dimensionResource(R.dimen.space_18)),
+                horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_12)),
             ) {
                 QuickLink(
-                    "Collection",
+                    stringResource(R.string.collection),
                     state.owned.size,
                     R.drawable.nav_collection,
                     Tide,
@@ -179,11 +213,11 @@ fun DashboardScreen(
                     switch(2)
                 }
                 QuickLink(
-                    "Wishlist",
+                    stringResource(R.string.wishlist),
                     state.wanted.size,
                     R.drawable.nav_wishlist,
                     Berry,
-                    Color(0xFFFFE2EF),
+                    colorResource(R.color.pink),
                     Modifier.weight(1f),
                 ) {
                     switch(3)
@@ -192,31 +226,41 @@ fun DashboardScreen(
         }
         item {
             Row(
-                Modifier.padding(horizontal = 20.dp),
+                Modifier.padding(horizontal = dimensionResource(R.dimen.space_20)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Recently added",
+                    stringResource(R.string.recently_added),
                     Modifier.weight(1f),
                     fontWeight = FontWeight.Bold,
                     color = Ink,
-                    fontSize = 18.sp,
+                    fontSize = textDimension(R.dimen.text_section),
                 )
-                TextButton(onClick = { switch(2) }) { Text("View all  ›") }
+                TextButton(onClick = { switch(2) }) { Text(stringResource(R.string.view_all)) }
             }
             if (recent.isEmpty())
                 Text(
-                    "Pick a card in Catalog to start your collection.",
-                    Modifier.padding(horizontal = 20.dp),
+                    stringResource(R.string.collection_hint),
+                    Modifier.padding(horizontal = dimensionResource(R.dimen.space_20)),
                     color = Slate,
                 )
             else
                 LazyRow(
-                    contentPadding = PaddingValues(horizontal = 18.dp, vertical = 5.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding =
+                        PaddingValues(
+                            horizontal = dimensionResource(R.dimen.space_18),
+                            vertical = dimensionResource(R.dimen.space_5),
+                        ),
+                    horizontalArrangement =
+                        Arrangement.spacedBy(dimensionResource(R.dimen.space_10)),
                 ) {
                     items(recent, key = { it.id }) { card ->
-                        Mini(card, Modifier.width(88.dp).clickable { open(card.id) })
+                        Mini(
+                            card,
+                            Modifier.width(dimensionResource(R.dimen.recent_card_width)).clickable {
+                                open(card.id)
+                            },
+                        )
                     }
                 }
         }
@@ -238,13 +282,25 @@ private fun QuickLink(
             Icon(
                 painterResource(icon),
                 null,
-                Modifier.background(fill, CircleShape).padding(7.dp).size(20.dp),
+                Modifier.background(fill, CircleShape)
+                    .padding(dimensionResource(R.dimen.space_7))
+                    .size(dimensionResource(R.dimen.space_20)),
                 tint = tint,
             )
-            Spacer(Modifier.width(8.dp))
-            Text("$count", color = Ink, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.width(dimensionResource(R.dimen.space_8)))
+            Text(
+                stringResource(R.string.count, count),
+                color = Ink,
+                fontSize = textDimension(R.dimen.text_brand),
+                fontWeight = FontWeight.Bold,
+            )
         }
-        Spacer(Modifier.height(6.dp))
-        Text(label, color = Slate, fontWeight = FontWeight.Medium, fontSize = 14.sp)
+        Spacer(Modifier.height(dimensionResource(R.dimen.space_6)))
+        Text(
+            label,
+            color = Slate,
+            fontWeight = FontWeight.Medium,
+            fontSize = textDimension(R.dimen.text_body),
+        )
     }
 }

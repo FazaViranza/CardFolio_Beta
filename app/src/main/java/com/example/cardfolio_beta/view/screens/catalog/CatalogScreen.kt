@@ -7,12 +7,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.cardfolio_beta.R
 import com.example.cardfolio_beta.data.model.PokemonCard
 import com.example.cardfolio_beta.ui.theme.*
 import com.example.cardfolio_beta.view.components.*
@@ -44,53 +47,70 @@ fun CardDetailScreen(
         modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 10.dp),
+            .padding(
+                horizontal = dimensionResource(R.dimen.space_20),
+                vertical = dimensionResource(R.dimen.space_10),
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text("‹  Back") }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
             Spacer(Modifier.weight(1f))
             Tag(card.codeLabel)
         }
         CardArt(
             card.imageUrl,
             card.name,
-            Modifier.widthIn(max = 258.dp)
+            Modifier.widthIn(max = dimensionResource(R.dimen.detail_art_width))
                 .fillMaxWidth()
-                .aspectRatio(736f / 1024f)
-                .shadow(12.dp, RoundedCornerShape(14.dp))
+                .aspectRatio(layoutFraction(R.fraction.card_ratio))
+                .shadow(
+                    dimensionResource(R.dimen.elevation_12),
+                    RoundedCornerShape(dimensionResource(R.dimen.radius_14)),
+                )
                 .clickable { enlarged = true },
         )
-        TextButton(onClick = { enlarged = true }) { Text("View full card") }
+        TextButton(onClick = { enlarged = true }) { Text(stringResource(R.string.view_full_card)) }
         Pearl(Modifier.fillMaxWidth()) {
-            Text(card.name, color = Ink, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold)
-            Text(card.expansionName, color = Slate, fontSize = 15.sp)
-            Spacer(Modifier.height(12.dp))
             Text(
-                (listOf(card.category) + card.types + card.rarity).joinToString("  ·  "),
+                card.name,
+                color = Ink,
+                fontSize = textDimension(R.dimen.text_detail),
+                fontWeight = FontWeight.ExtraBold,
+            )
+            Text(card.expansionName, color = Slate, fontSize = textDimension(R.dimen.text_action))
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_12)))
+            Text(
+                (listOf(card.category) + card.types + card.rarity).joinToString(
+                    stringResource(R.string.detail_separator)
+                ),
                 color = Tide,
-                fontSize = 13.sp,
+                fontSize = textDimension(R.dimen.text_secondary),
                 fontWeight = FontWeight.Bold,
             )
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_18)))
             Action(
-                if (isInCollection) "✓  Collected  ·  Remove" else "+  Add to collection",
+                if (isInCollection) stringResource(R.string.remove_collection)
+                else stringResource(R.string.add_collection),
                 onCollectionClick,
                 !busy,
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
             OutlinedButton(
                 onClick = onWishlistClick,
                 enabled = !busy,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .heightIn(min = dimensionResource(R.dimen.action_min_height)),
             ) {
                 Text(
-                    if (isInWishlist) "Remove from wishlist" else "♡  Add to wishlist",
+                    if (isInWishlist) stringResource(R.string.remove_wishlist)
+                    else stringResource(R.string.add_wishlist),
                     color = Berry,
                 )
             }
         }
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(dimensionResource(R.dimen.space_18)))
     }
     if (enlarged)
         Dialog(
@@ -99,19 +119,25 @@ fun CardDetailScreen(
         ) {
             Box(
                 Modifier.fillMaxSize()
-                    .background(Ink.copy(alpha = .97f))
+                    .background(colorResource(R.color.viewer_scrim))
                     .clickable { enlarged = false }
                     .safeDrawingPadding()
             ) {
                 CardArt(
                     card.imageUrl,
                     card.name,
-                    Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 48.dp),
+                    Modifier.fillMaxSize()
+                        .padding(
+                            horizontal = dimensionResource(R.dimen.space_10),
+                            vertical = dimensionResource(R.dimen.action_min_height),
+                        ),
                 )
                 Text(
-                    "Tap to close",
-                    Modifier.fillMaxWidth().align(Alignment.BottomCenter).padding(12.dp),
-                    color = Color.White,
+                    stringResource(R.string.close_hint),
+                    Modifier.fillMaxWidth()
+                        .align(Alignment.BottomCenter)
+                        .padding(dimensionResource(R.dimen.space_12)),
+                    color = colorResource(R.color.white),
                     textAlign = TextAlign.Center,
                 )
             }

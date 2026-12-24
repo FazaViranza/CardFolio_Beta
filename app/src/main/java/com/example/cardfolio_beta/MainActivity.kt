@@ -15,10 +15,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.cardfolio_beta.data.catalog.ANY_FILTER
 import com.example.cardfolio_beta.ui.theme.*
 import com.example.cardfolio_beta.ui.theme.CardFolio_BetaTheme
 import com.example.cardfolio_beta.view.components.*
@@ -35,8 +36,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(0, 0),
-            navigationBarStyle = SystemBarStyle.light(0, 0),
+            statusBarStyle =
+                SystemBarStyle.light(getColor(R.color.transparent), getColor(R.color.transparent)),
+            navigationBarStyle =
+                SystemBarStyle.light(getColor(R.color.transparent), getColor(R.color.transparent)),
         )
         setContent { CardFolio_BetaTheme { Sky { CardfolioApp() } } }
     }
@@ -79,46 +82,56 @@ fun CardfolioApp() {
     val screenState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     val detail = detailId?.let { id -> catalogCards.firstOrNull { it.id == id } }
     androidx.activity.compose.BackHandler(enabled = detail != null) { detailId = null }
-    var targetSet by rememberSaveable { mutableStateOf("All") }
+    var targetSet by rememberSaveable { mutableStateOf(ANY_FILTER) }
     val explore: (String) -> Unit = { set ->
         targetSet = set
         screenState.removeState(1)
         selectedTab = 1
     }
     Scaffold(
-        containerColor = Color.Transparent,
+        containerColor = colorResource(R.color.transparent),
         topBar = {
             Column(Modifier.fillMaxWidth().statusBarsPadding()) {
                 if (detail == null) {
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
+                        Modifier.fillMaxWidth()
+                            .padding(
+                                horizontal = dimensionResource(R.dimen.space_18),
+                                vertical = dimensionResource(R.dimen.space_8),
+                            ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Wordmark()
                         Spacer(Modifier.weight(1f))
-                        if (userId == 0L) Tag("Demo")
-                        Spacer(Modifier.width(10.dp))
+                        if (userId == 0L) Tag(stringResource(R.string.demo))
+                        Spacer(Modifier.width(dimensionResource(R.dimen.space_10)))
                         Avatar(
                             authState.user?.name.orEmpty(),
-                            Modifier.size(44.dp).clip(CircleShape).clickable { selectedTab = 4 },
+                            Modifier.size(dimensionResource(R.dimen.avatar_toolbar))
+                                .clip(CircleShape)
+                                .clickable { selectedTab = 4 },
                         )
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(2.dp).background(Prism))
+                Box(
+                    Modifier.fillMaxWidth()
+                        .height(dimensionResource(R.dimen.space_2))
+                        .background(Prism)
+                )
                 if (binder.busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color = Tide)
                 binder.error?.let { message ->
                     Row(
-                        Modifier.padding(horizontal = 16.dp),
+                        Modifier.padding(horizontal = dimensionResource(R.dimen.space_16)),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            message,
+                            stringResource(message),
                             color = Berry,
-                            fontSize = 13.sp,
+                            fontSize = textDimension(R.dimen.text_secondary),
                             modifier = Modifier.weight(1f),
                         )
                         TextButton(onClick = cardfolioViewModel::sync) {
-                            Text("Sync", color = Tide)
+                            Text(stringResource(R.string.sync), color = Tide)
                         }
                     }
                 }
@@ -126,8 +139,19 @@ fun CardfolioApp() {
         },
         bottomBar = {
             if (detail == null)
-                NavigationBar(containerColor = Frost, contentColor = Ink, tonalElevation = 0.dp) {
-                    val tabs = listOf("Home", "Catalog", "Collection", "Wishlist", "Profile")
+                NavigationBar(
+                    containerColor = Frost,
+                    contentColor = Ink,
+                    tonalElevation = dimensionResource(R.dimen.zero),
+                ) {
+                    val tabs =
+                        listOf(
+                            stringResource(R.string.home),
+                            stringResource(R.string.catalog),
+                            stringResource(R.string.collection),
+                            stringResource(R.string.wishlist),
+                            stringResource(R.string.profile),
+                        )
                     val icons =
                         listOf(
                             R.drawable.nav_home,
@@ -149,7 +173,13 @@ fun CardfolioApp() {
                                     contentDescription = null,
                                 )
                             },
-                            label = { Text(title, fontSize = 10.sp, maxLines = 1) },
+                            label = {
+                                Text(
+                                    title,
+                                    fontSize = textDimension(R.dimen.text_nav),
+                                    maxLines = 1,
+                                )
+                            },
                             colors =
                                 NavigationBarItemDefaults.colors(
                                     selectedIconColor = Tide,
@@ -198,14 +228,14 @@ fun CardfolioApp() {
                         CollectionScreen(
                             binder,
                             openCard,
-                            { explore("All") },
+                            { explore(ANY_FILTER) },
                             Modifier.padding(padding),
                         )
                     3 ->
                         WishlistScreen(
                             binder,
                             openCard,
-                            { explore("All") },
+                            { explore(ANY_FILTER) },
                             Modifier.padding(padding),
                         )
                     4 ->

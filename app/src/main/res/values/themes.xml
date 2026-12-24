@@ -2,7 +2,7 @@
 <resources>
 
     <style name="Theme.CardFolio_Beta" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#EAF3FC</item>
+        <item name="android:windowBackground">@color/ice</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

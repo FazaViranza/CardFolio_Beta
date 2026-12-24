@@ -1,10 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
+    <color name="ink">#FF253951</color>
+    <color name="slate">#FF526982</color>
+    <color name="tide">#FF00766E</color>
+    <color name="lagoon">#FF00B6AA</color>
+    <color name="ice">#FFEAF3FC</color>
+    <color name="mint">#FFD1F7EE</color>
+    <color name="berry">#FFAB3861</color>
+    <color name="frost">#E8FFFFFF</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="outline">#FF869BB3</color>
+    <color name="outline_soft">#FFD4E4F2</color>
+    <color name="peach">#FFFFE2D0</color>
+    <color name="lavender">#FFE7DBFF</color>
+    <color name="seafoam">#FFD0FBF2</color>
+    <color name="sky_glow">#FFDFF7FF</color>
+    <color name="pink">#FFFFE2EF</color>
+    <color name="sky_top">#FFF7FDFF</color>
+    <color name="sky_middle">#FFDFEFFD</color>
+    <color name="sky_bottom">#FFF1F4FF</color>
+    <color name="orb_left">#4273E7DB</color>
+    <color name="orb_right">#26C4B1FF</color>
+    <color name="logo_back">#FF8F9EFF</color>
+    <color name="back_start">#FF288E98</color>
+    <color name="back_center">#FF345C91</color>
+    <color name="back_end">#FF645FA6</color>
+    <color name="back_border">#8CFFFFFF</color>
+    <color name="viewer_scrim">#F7253951</color>
+    <color name="prism_1">#FF62DED0</color>
+    <color name="prism_2">#FF79BDFF</color>
+    <color name="prism_3">#FFBA9AFF</color>
+    <color name="prism_4">#FFFF9FBC</color>
+    <color name="prism_5">#FFFFD778</color>
+    <color name="prism_6">#FF77E0BE</color>
 </resources>

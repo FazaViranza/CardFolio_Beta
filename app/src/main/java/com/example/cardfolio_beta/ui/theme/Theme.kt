@@ -2,12 +2,14 @@ package com.example.cardfolio_beta.ui.theme
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import com.example.cardfolio_beta.R
 
-private val Day =
+@Composable
+private fun dayScheme() =
     lightColorScheme(
         primary = Tide,
-        onPrimary = Color.White,
+        onPrimary = colorResource(R.color.white),
         primaryContainer = Mint,
         onPrimaryContainer = Ink,
         secondary = Slate,
@@ -15,18 +17,18 @@ private val Day =
         onSecondaryContainer = Ink,
         background = Ice,
         onBackground = Ink,
-        surface = Color.White,
+        surface = colorResource(R.color.white),
         onSurface = Ink,
         onSurfaceVariant = Slate,
         surfaceContainer = Ice,
-        surfaceContainerHigh = Color.White,
+        surfaceContainerHigh = colorResource(R.color.white),
         surfaceContainerHighest = Ice,
-        outline = Color(0xFF869BB3),
-        outlineVariant = Color(0xFFD4E4F2),
+        outline = colorResource(R.color.outline),
+        outlineVariant = colorResource(R.color.outline_soft),
         error = Berry,
     )
 
 @Composable
 fun CardFolio_BetaTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = Day, typography = Typography, content = content)
+    MaterialTheme(colorScheme = dayScheme(), typography = appTypography(), content = content)
 }
