@@ -46,7 +46,7 @@ fun AuthScreen(
             .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(
-                horizontal = dimensionResource(R.dimen.space_20),
+                horizontal = dimensionResource(R.dimen.screen_margin),
                 vertical = dimensionResource(R.dimen.space_24),
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
