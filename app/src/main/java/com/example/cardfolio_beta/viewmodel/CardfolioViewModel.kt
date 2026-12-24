@@ -59,12 +59,8 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
             viewModelScope.launch {
                 val cards = bundled.await()
                 ensureActive()
-                current.value =
-                    BinderState(
-                        cards = cards,
-                        owned = cache.collection(),
-                        wanted = cache.wishlist(),
-                    )
+                val owned = cache.collection()
+                current.value = BinderState(cards, owned, cache.wishlist() - owned)
                 if (id != 0L) sync()
             }
     }
@@ -80,7 +76,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
             val cards = withContext(Dispatchers.Default) { api.cards().cards.map { it.model() } }
             val owned = api.collection().cards.map { it.id }.toSet()
             val wanted = api.wishlist().cards.map { it.id }.toSet()
-            BinderState(cards, owned, wanted)
+            BinderState(cards, owned, wanted - owned)
         }
     }
 
@@ -109,6 +105,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     private fun change(id: String, owned: Boolean, add: Boolean) {
+        if (!owned && add && id in current.value.owned) return
         runOperation(R.string.change_failed) {
             if (account != 0L) {
                 if (owned) {
@@ -120,7 +117,8 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
             val before = current.value
             val ids = if (owned) before.owned else before.wanted
             val after = if (add) setOf(id) + ids else ids - id
-            if (owned) before.copy(owned = after) else before.copy(wanted = after)
+            if (owned) before.copy(owned = after, wanted = before.wanted - id)
+            else before.copy(wanted = after)
         }
     }
 
