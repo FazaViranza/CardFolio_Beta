@@ -166,8 +166,8 @@ fun SavedCardList(
             colors =
                 OutlinedTextFieldDefaults.colors(
                     unfocusedContainerColor = Frost,
-                    focusedContainerColor = colorResource(R.color.white),
-                    unfocusedBorderColor = colorResource(R.color.white),
+                    focusedContainerColor = colorResource(R.color.panel),
+                    unfocusedBorderColor = colorResource(R.color.panel_edge),
                 ),
         )
         Row(
@@ -313,7 +313,7 @@ fun SavedCardList(
                                             .padding(
                                                 horizontal = dimensionResource(R.dimen.space_6)
                                             ),
-                                        color = colorResource(R.color.white),
+                                        color = colorResource(R.color.on_accent),
                                         fontWeight = FontWeight.Bold,
                                         fontSize = textDimension(R.dimen.text_secondary),
                                     )
@@ -323,7 +323,7 @@ fun SavedCardList(
                                         stringResource(R.string.on_wishlist),
                                         Modifier.align(Alignment.TopStart)
                                             .padding(dimensionResource(R.dimen.space_3))
-                                            .background(colorResource(R.color.white), CircleShape)
+                                            .background(colorResource(R.color.panel), CircleShape)
                                             .padding(dimensionResource(R.dimen.space_3))
                                             .size(dimensionResource(R.dimen.space_14)),
                                         tint = Berry,
@@ -347,6 +347,27 @@ fun SavedCardList(
                                     else textDimension(R.dimen.text_badge),
                                 maxLines = 1,
                             )
+                            if (catalog) {
+                                Text(
+                                    card.expansionName,
+                                    color = Slate,
+                                    fontSize = textDimension(R.dimen.text_badge),
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    stringResource(
+                                        R.string.catalog_summary,
+                                        card.category,
+                                        card.rarity,
+                                    ),
+                                    color = Tide,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = textDimension(R.dimen.text_badge),
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                )
+                            }
                         }
                     }
                 }
@@ -355,7 +376,7 @@ fun SavedCardList(
     if (filters)
         ModalBottomSheet(
             onDismissRequest = { filters = false },
-            containerColor = colorResource(R.color.white),
+            containerColor = colorResource(R.color.panel),
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         ) {
             Column(
