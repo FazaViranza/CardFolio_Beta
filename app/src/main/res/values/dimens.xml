@@ -87,4 +87,6 @@
     <dimen name="elevation_3">3dp</dimen>
     <dimen name="elevation_6">6dp</dimen>
     <dimen name="elevation_12">12dp</dimen>
+    <integer name="card_tilt_degrees">23</integer>
+    <integer name="card_camera_depth">5</integer>
 </resources>

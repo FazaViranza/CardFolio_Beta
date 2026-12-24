@@ -52,12 +52,12 @@
     <string name="try_demo">"Try demo  ›"</string>
     <string name="demo_hint">Demo changes stay on this device.</string>
     <string name="back">"‹  Back"</string>
-    <string name="view_full_card">View full card</string>
+    <string name="view_full_card">Drag to tilt · Tap to enlarge</string>
     <string name="remove_collection">"✓  Collected  ·  Remove"</string>
     <string name="add_collection">"+  Add to collection"</string>
     <string name="remove_wishlist">Remove from wishlist</string>
     <string name="add_wishlist">"♡  Add to wishlist"</string>
-    <string name="close_hint">Tap to close</string>
+    <string name="close_hint">Drag to tilt · Tap to close</string>
     <string name="demo_profile">Demo · Saved on device</string>
     <string name="cards">Cards</string>
     <string name="sets">Sets</string>

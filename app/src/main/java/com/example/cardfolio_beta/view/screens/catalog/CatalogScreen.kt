@@ -2,11 +2,9 @@ package com.example.cardfolio_beta.view.screens.catalog
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -58,16 +56,11 @@ fun CardDetailScreen(
             Spacer(Modifier.weight(1f))
             Tag(card.codeLabel)
         }
-        CardArt(
-            card.imageUrl,
-            card.name,
+        TiltCard(
+            card,
             Modifier.widthIn(max = dimensionResource(R.dimen.detail_art_width))
                 .fillMaxWidth()
                 .aspectRatio(layoutFraction(R.fraction.card_ratio))
-                .shadow(
-                    dimensionResource(R.dimen.elevation_12),
-                    RoundedCornerShape(dimensionResource(R.dimen.radius_14)),
-                )
                 .clickable { enlarged = true },
         )
         TextButton(onClick = { enlarged = true }) { Text(stringResource(R.string.view_full_card)) }
@@ -123,14 +116,14 @@ fun CardDetailScreen(
                     .clickable { enlarged = false }
                     .safeDrawingPadding()
             ) {
-                CardArt(
-                    card.imageUrl,
-                    card.name,
-                    Modifier.fillMaxSize()
+                TiltCard(
+                    card,
+                    Modifier.align(Alignment.Center)
                         .padding(
-                            horizontal = dimensionResource(R.dimen.space_10),
+                            horizontal = dimensionResource(R.dimen.space_20),
                             vertical = dimensionResource(R.dimen.action_min_height),
-                        ),
+                        )
+                        .aspectRatio(layoutFraction(R.fraction.card_ratio)),
                 )
                 Text(
                     stringResource(R.string.close_hint),

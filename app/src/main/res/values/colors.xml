@@ -34,4 +34,6 @@
     <color name="prism_4">#FFFF9FBC</color>
     <color name="prism_5">#FFFFD778</color>
     <color name="prism_6">#FF77E0BE</color>
+    <color name="card_reflection">#5CFFFFFF</color>
+    <color name="card_iridescence">#209DE7FF</color>
 </resources>
