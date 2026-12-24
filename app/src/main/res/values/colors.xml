@@ -36,4 +36,7 @@
     <color name="prism_6">#FF77E0BE</color>
     <color name="card_reflection">#5CFFFFFF</color>
     <color name="card_iridescence">#209DE7FF</color>
+    <color name="panel">@color/white</color>
+    <color name="on_accent">@color/white</color>
+    <color name="panel_edge">@color/white</color>
 </resources>
