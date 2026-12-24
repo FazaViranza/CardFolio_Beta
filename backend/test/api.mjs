@@ -45,13 +45,19 @@ try {
   const other = (await request("auth/register", null, "POST", b, 201)).accessToken;
   assert.equal((await request("profile", token, "PATCH", { name: "Zaa" })).user.name, "Zaa");
   await request("admin/cards", token, "POST", {}, 403);
-  for (const kind of ["collection", "wishlist"]) {
+  for (const kind of ["wishlist", "collection"]) {
     await request(kind + "/unknown", token, "POST", {}, 404);
     await request(kind + "/" + id, token, "POST");
     await request(kind + "/" + id, token, "POST");
     assert.deepEqual((await request(kind, token)).cards.map(c => c.id), [id]);
     assert.equal((await request(kind, other)).cards.length, 0);
   }
+  assert.equal((await request("wishlist", token)).cards.length, 0);
+  assert.equal((await request("dashboard", token)).wishlistCount, 0);
+  await request("wishlist/" + id, token, "POST", {}, 409);
+  await request("wishlist/" + id, other, "POST");
+  await request("collection/" + id, token, "POST");
+  assert.equal((await request("wishlist", other)).cards[0].id, id);
   assert.equal((await request("dashboard", token)).recentCards[0].id, id);
   for (const extra of ["LOR-005", "SVI-005", "DLR-005", "CRZ-GG1", "30C-B", "30C-R", "30C-G", "SIT-TG5"])
     await request("collection/" + extra, token, "POST");
