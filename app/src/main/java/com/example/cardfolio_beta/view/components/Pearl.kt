@@ -71,7 +71,7 @@ fun Pearl(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
                 spotColor = Slate,
             )
             .background(Frost, shape)
-            .border(dimensionResource(R.dimen.space_1), colorResource(R.color.white), shape)
+            .border(dimensionResource(R.dimen.space_1), colorResource(R.color.panel_edge), shape)
             .padding(dimensionResource(R.dimen.space_18)),
         content = content,
     )
@@ -107,7 +107,7 @@ fun Wordmark() {
             ) {
                 Text(
                     stringResource(R.string.sparkle),
-                    color = colorResource(R.color.white),
+                    color = colorResource(R.color.on_accent),
                     fontSize = textDimension(R.dimen.text_secondary),
                 )
             }
