@@ -48,7 +48,7 @@ fun CardDetailScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(
-                horizontal = dimensionResource(R.dimen.space_20),
+                horizontal = dimensionResource(R.dimen.screen_margin),
                 vertical = dimensionResource(R.dimen.space_10),
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -91,19 +91,21 @@ fun CardDetailScreen(
                 onCollectionClick,
                 !busy,
             )
-            Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
-            OutlinedButton(
-                onClick = onWishlistClick,
-                enabled = !busy,
-                modifier =
-                    Modifier.fillMaxWidth()
-                        .heightIn(min = dimensionResource(R.dimen.action_min_height)),
-            ) {
-                Text(
-                    if (isInWishlist) stringResource(R.string.remove_wishlist)
-                    else stringResource(R.string.add_wishlist),
-                    color = Berry,
-                )
+            if (!isInCollection) {
+                Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
+                OutlinedButton(
+                    onClick = onWishlistClick,
+                    enabled = !busy,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .heightIn(min = dimensionResource(R.dimen.action_min_height)),
+                ) {
+                    Text(
+                        if (isInWishlist) stringResource(R.string.remove_wishlist)
+                        else stringResource(R.string.add_wishlist),
+                        color = Berry,
+                    )
+                }
             }
         }
         Spacer(Modifier.height(dimensionResource(R.dimen.space_18)))
@@ -124,7 +126,7 @@ fun CardDetailScreen(
                     image,
                     Modifier.align(Alignment.Center)
                         .padding(
-                            horizontal = dimensionResource(R.dimen.space_20),
+                            horizontal = dimensionResource(R.dimen.screen_margin),
                             vertical = dimensionResource(R.dimen.action_min_height),
                         )
                         .aspectRatio(layoutFraction(R.fraction.card_ratio)),
