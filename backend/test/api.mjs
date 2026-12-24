@@ -24,10 +24,15 @@ try {
     await wait(100);
   }
   const cards = (await request("cards")).cards;
-  assert.ok(cards.length >= 141);
+  assert.ok(cards.length >= 646);
+  assert.equal((await request("cards?expansion=LOR")).cards.length, 247);
+  assert.equal((await request("cards?expansion=SVI")).cards.length, 258);
+  assert.equal(cards.find(c => c.id === "LOR-TG5").name, "Pikachu");
+  assert.equal(cards.find(c => c.id === "LOR-001").name, "Oddish");
+  assert.equal(cards.find(c => c.id === "SVI-001").name, "Pineco");
   assert.equal(cards.filter(c => c.expansion_code === "DLR" && c.types.length).length, 114);
   assert.deepEqual(cards.find(c => c.id === "DLR-001").types, ["Grass"]);
-  const id = cards[0].id;
+  const id = "LOR-TG5";
   await request("collection", null, "GET", undefined, 401);
   await request("auth/register", null, "POST", a, 201);
   await request("auth/register", null, "POST", a, 409);
@@ -44,6 +49,13 @@ try {
     assert.equal((await request(kind, other)).cards.length, 0);
   }
   assert.equal((await request("dashboard", token)).recentCards[0].id, id);
+  for (const extra of ["LOR-005", "SVI-005", "DLR-005"])
+    await request("collection/" + extra, token, "POST");
+  const stats = await request("dashboard", token);
+  assert.equal(stats.collectionCount, 4);
+  assert.equal(stats.expansionCount, 3);
+  for (const extra of ["LOR-005", "SVI-005", "DLR-005"])
+    await request("collection/" + extra, token, "DELETE");
   const fresh = await request("auth/refresh", null, "POST", {refreshToken: session.refreshToken});
   assert.notEqual(fresh.refreshToken, session.refreshToken);
   for (const kind of ["collection", "wishlist"]) {

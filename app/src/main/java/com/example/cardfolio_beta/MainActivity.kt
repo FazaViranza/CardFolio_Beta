@@ -1,5 +1,6 @@
 package com.example.cardfolio_beta
 
+import com.example.cardfolio_beta.data.model.printedNumber
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -151,7 +152,7 @@ fun CardfolioApp() {
                     modifier = Modifier.padding(padding)
                 )
                 1 -> CatalogScreen(Modifier.padding(padding), catalogCards, openCard)
-                2 -> CollectionScreen(collectionIds, cardfolioViewModel::removeFromCollection, Modifier.padding(padding), openCard, binder.busy, catalogCards)
+                2 -> CollectionScreen(collectionIds, catalogCards, openCard, Modifier.padding(padding))
                 3 -> WishlistScreen(wishlistIds, cardfolioViewModel::removeFromWishlist, Modifier.padding(padding), openCard, binder.busy, catalogCards)
                 4 -> ProfileScreen(
                     state = authState,
@@ -181,7 +182,7 @@ fun DashboardScreen(
 ) {
     val byId = cards.associateBy { it.id }
     val collectionCards = collectionIds.mapNotNull { byId[it] }
-    val expansionCount = collectionCards.map { it.expansionCode }.distinct().size
+    val expansionCount = collectionCards.map { it.expansionName }.distinct().size
     val collectionCount = collectionIds.size
     val wishlistCount = wishlistIds.size
     val recentCards = collectionCards.take(5)
@@ -250,7 +251,7 @@ fun DashboardScreen(
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(card.name, color = Color.White, fontWeight = FontWeight.Bold)
-                            Text("${card.expansionCode} #${card.cardNumber}", color = MutedText, fontSize = 12.sp)
+                            Text("${card.expansionCode.removeSuffix("-TG")} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
                             Text(card.rarity, color = Gold, fontSize = 11.sp)
                         }
                         Text("IN COLLECTION", color = Gold, fontSize = 9.sp, fontWeight = FontWeight.Bold)

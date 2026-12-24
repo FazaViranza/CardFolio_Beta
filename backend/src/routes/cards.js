@@ -13,7 +13,7 @@ router.get("/", async (req, res, next) => {
       `SELECT id, name, expansion_code, expansion_name, card_number, category, types, rarity, image_url
        FROM pokemon_cards
        WHERE ($1 = '' OR name ILIKE '%' || $1 || '%')
-         AND ($2 = '' OR expansion_code = $2)
+         AND ($2 = '' OR expansion_code = $2 OR ($2 = 'LOR' AND expansion_code = 'LOR-TG'))
          AND ($3 = '' OR rarity = $3)
          AND ($4 = '' OR category = $4)
        ORDER BY expansion_code, card_number`,

@@ -1,6 +1,7 @@
 package com.example.cardfolio_beta.viewmodel
 
 import android.app.Application
+import com.example.cardfolio_beta.data.catalog.parseExpansionCard
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cardfolio_beta.data.catalog.deltaReignCards
@@ -23,7 +24,9 @@ private fun ApiCard.model() = PokemonCard(id, name, expansionCode, expansionName
 
 class CardfolioViewModel(application: Application) : AndroidViewModel(application) {
     private val api = ApiClient.create(TokenStore(application))
-    private val current = MutableStateFlow(BinderState())
+    private val bundled = deltaReignCards + application.assets.open("expansions.tsv")
+        .bufferedReader().useLines { rows -> rows.filter { it.isNotBlank() }.map(::parseExpansionCard).toList() }
+    private val current = MutableStateFlow(BinderState(cards = bundled))
     val state = current.asStateFlow()
     private var task: Job? = null
     private var account: Long? = null
@@ -34,14 +37,14 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
         close()
         account = id
         cache = CardListRepository(getApplication<Application>(), id)
-        current.value = BinderState(owned = cache.collection(), wanted = cache.wishlist())
+        current.value = BinderState(cards = bundled, owned = cache.collection(), wanted = cache.wishlist())
         if (id != 0L) sync()
     }
 
     fun close() {
         task?.cancel()
         account = null
-        current.value = BinderState()
+        current.value = BinderState(cards = bundled)
     }
 
     fun sync() {

@@ -2,6 +2,7 @@ package com.example.cardfolio_beta
 
 import com.example.cardfolio_beta.data.catalog.deltaReignCards
 import com.example.cardfolio_beta.data.catalog.matchingCards
+import com.example.cardfolio_beta.data.catalog.parseExpansionCard
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -30,5 +31,20 @@ class CatalogTest {
             assertEquals("DLR-001", cards.matchingCards(q, "Delta Reign", "Grass", "Common").single().id)
             assertTrue(cards.matchingCards(q, type = "Fire").isEmpty())
         }
+    }
+
+    @Test fun expansionsHaveDistinctNumbersAndGalleryIds() {
+        val source = java.io.File("../backend/data/sets/expansions.tsv")
+        val all = cards + source.readLines().map(::parseExpansionCard)
+        assertEquals(646, all.distinctBy { it.id }.size)
+        assertEquals(646, all.distinctBy { it.expansionCode to it.cardNumber }.size)
+        assertEquals(247, all.matchingCards(expansion = "Lost Origin").size)
+        assertEquals(258, all.matchingCards(expansion = "Scarlet & Violet").size)
+        assertEquals(3, all.matchingCards("#005").size)
+        assertEquals("LOR-005", all.matchingCards("5", "Lost Origin").single().id)
+        val gallery = all.matchingCards("#TG05", "Lost Origin", "Lightning").single()
+        assertEquals("LOR-TG5", gallery.id)
+        assertEquals("Pikachu", gallery.name)
+        assertTrue(gallery.imageUrl.orEmpty().endsWith("/LOR/LOR_TG5_R_EN.png"))
     }
 }

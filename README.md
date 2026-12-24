@@ -4,14 +4,15 @@ An Android binder for physical Pokémon TCG cards, built with Kotlin, Jetpack Co
 
 ## Try the app
 
-Open the project in Android Studio with JDK 25 and Android SDK 37.0. Run the app on Android 7.0 or later and tap **Try demo**. Three collected cards and two wishlist entries are included on first use. Changes to the demo name, collection and wishlist stay on that device. Sign out to return to the login screen. Demo data stays separate from API accounts.
+Open the project in Android Studio with JDK 25 and Android SDK 37.0. Run the app on Android 7.0 or later and tap **Try demo**. Ten collected cards and two wishlist entries are included on first use. Changes to the demo name, collection and wishlist stay on that device. Sign out to return to the login screen. Demo data stays separate from API accounts.
 
 - Home shows catalog progress, recently collected cards and wishlist totals.
+- Collection displays five cards across. Tap for details and removal. Select a set to sort by printed number, or use All for newest first.
 - Catalog supports name, number, ID, expansion, type, category and rarity filters.
 - Open a card from Home, Catalog, Collection or Wishlist. Use the buttons to add or remove it. Each list tracks distinct cards.
 - Profile shows account details and counts. The display name is editable.
 
-The bundled English Delta Reign checklist includes 141 cards. Elemental types are matched by number against the [Limitless set list](https://limitlesstcg.com/cards/DLR?display=list). Coil loads artwork over HTTPS from the Limitless CDN. Uncached art requires internet. An initials tile appears if a download fails.
+The English catalog contains 646 cards across [Delta Reign](https://limitlesstcg.com/cards/DLR?display=list) (141), [Lost Origin](https://limitlesstcg.com/cards/LOR?display=list) (217 main and 30 Trainer Gallery) and [Scarlet & Violet](https://limitlesstcg.com/cards/SVI?display=list) (258). Search for #5 or #TG5 to distinguish regular and gallery cards. Android bundles the same expansions.tsv used by the PostgreSQL seed. For an existing server run `npm run seed` in backend, or rebuild Docker Compose as below. Existing collections are preserved. Coil loads artwork over HTTPS from the Limitless CDN. Uncached art requires internet. An initials tile appears if a download fails.
 
 ## Run with accounts on an Android Studio emulator
 

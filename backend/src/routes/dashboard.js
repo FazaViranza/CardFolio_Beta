@@ -11,7 +11,7 @@ router.get("/", async (req, res, next) => {
     const [collection, wishlist, expansions, recent] = await Promise.all([
       query("SELECT COUNT(*)::int AS count FROM collection_entries WHERE user_id=$1", [userId]),
       query("SELECT COUNT(*)::int AS count FROM wishlist_entries WHERE user_id=$1", [userId]),
-      query(`SELECT COUNT(DISTINCT c.expansion_code)::int AS count
+      query(`SELECT COUNT(DISTINCT c.expansion_name)::int AS count
              FROM collection_entries e JOIN pokemon_cards c ON c.id=e.card_id
              WHERE e.user_id=$1`, [userId]),
       query(`SELECT c.id,c.name,c.expansion_code,c.expansion_name,c.card_number,c.category,c.types,c.rarity,c.image_url

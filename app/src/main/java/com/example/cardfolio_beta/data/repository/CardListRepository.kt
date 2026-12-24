@@ -8,7 +8,8 @@ class CardListRepository(context: Context, accountId: Long) {
     private val prefs = context.getSharedPreferences("binder_$accountId", Context.MODE_PRIVATE)
     init {
         if (accountId == 0L && !prefs.contains("owned")) {
-            save(setOf("DLR-120", "DLR-001", "DLR-012"), setOf("DLR-140", "DLR-025"))
+            save(setOf("LOR-TG5", "SVI-244", "DLR-120", "LOR-186", "SVI-198",
+                "DLR-001", "LOR-TG3", "SVI-230", "DLR-012", "LOR-001"), setOf("DLR-140", "DLR-025"))
         }
     }
 

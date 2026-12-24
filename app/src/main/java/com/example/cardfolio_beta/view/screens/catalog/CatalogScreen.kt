@@ -1,5 +1,6 @@
 package com.example.cardfolio_beta.view.screens.catalog
 
+import com.example.cardfolio_beta.data.model.printedNumber
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
@@ -120,7 +121,7 @@ private fun CatalogFilter(
             shape = RoundedCornerShape(12.dp),
             contentPadding = PaddingValues(horizontal = 8.dp)
         ) {
-            Text("$label: $selected", color = Gold, fontSize = 12.sp, maxLines = 1)
+            Text(if (selected == "All") "$label: All" else selected, color = Gold, fontSize = 12.sp, maxLines = 1)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option ->
@@ -157,7 +158,7 @@ private fun CatalogCardItem(card: PokemonCard, onClick: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(card.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 Spacer(Modifier.height(5.dp))
-                Text("${card.expansionCode} #${card.cardNumber}", color = MutedText, fontSize = 12.sp)
+                Text("${card.expansionCode.removeSuffix("-TG")} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
                 Text(card.category, color = MutedText, fontSize = 12.sp)
                 Text(card.rarity, color = Gold, fontSize = 11.sp)
             }
@@ -192,7 +193,7 @@ fun CardDetailScreen(
         )
         Spacer(Modifier.height(16.dp))
         Text(card.name, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text("${card.expansionName} • ${card.expansionCode} #${card.cardNumber}", color = MutedText)
+        Text("${card.expansionName} • ${card.expansionCode.removeSuffix("-TG")} #${card.printedNumber}", color = MutedText)
         Spacer(Modifier.height(8.dp))
         Text(card.category, color = MutedText)
         if (card.types.isNotEmpty()) Text(card.types.joinToString(), color = Gold)

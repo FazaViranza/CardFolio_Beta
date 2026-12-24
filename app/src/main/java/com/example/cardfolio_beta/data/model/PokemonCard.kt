@@ -11,3 +11,6 @@ data class PokemonCard(
     val rarity: String,
     val imageUrl: String? = null
 )
+
+val PokemonCard.printedNumber: String
+    get() = if (expansionCode == "LOR-TG") "TG$cardNumber" else cardNumber.toString()

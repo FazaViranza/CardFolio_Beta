@@ -1,0 +1,505 @@
+LOR-001	Lost Origin	Oddish	Pokemon	Grass	Common
+LOR-002	Lost Origin	Gloom	Pokemon	Grass	Uncommon
+LOR-003	Lost Origin	Vileplume	Pokemon	Grass	Holo Rare
+LOR-004	Lost Origin	Paras	Pokemon	Grass	Common
+LOR-005	Lost Origin	Parasect	Pokemon	Grass	Rare
+LOR-006	Lost Origin	Wurmple	Pokemon	Grass	Common
+LOR-007	Lost Origin	Silcoon	Pokemon	Grass	Uncommon
+LOR-008	Lost Origin	Beautifly	Pokemon	Grass	Holo Rare
+LOR-009	Lost Origin	Cascoon	Pokemon	Grass	Uncommon
+LOR-010	Lost Origin	Dustox	Pokemon	Grass	Rare
+LOR-011	Lost Origin	Seedot	Pokemon	Grass	Common
+LOR-012	Lost Origin	Nuzleaf	Pokemon	Grass	Uncommon
+LOR-013	Lost Origin	Shiftry	Pokemon	Grass	Holo Rare
+LOR-014	Lost Origin	Roselia	Pokemon	Grass	Common
+LOR-015	Lost Origin	Roserade	Pokemon	Grass	Uncommon
+LOR-016	Lost Origin	Phantump	Pokemon	Grass	Common
+LOR-017	Lost Origin	Trevenant	Pokemon	Grass	Holo Rare
+LOR-018	Lost Origin	Blipbug	Pokemon	Grass	Common
+LOR-019	Lost Origin	Dottler	Pokemon	Grass	Uncommon
+LOR-020	Lost Origin	Orbeetle	Pokemon	Grass	Holo Rare
+LOR-021	Lost Origin	Slugma	Pokemon	Fire	Common
+LOR-022	Lost Origin	Magcargo	Pokemon	Fire	Rare
+LOR-023	Lost Origin	Torkoal	Pokemon	Fire	Uncommon
+LOR-024	Lost Origin	Litwick	Pokemon	Fire	Common
+LOR-025	Lost Origin	Lampent	Pokemon	Fire	Uncommon
+LOR-026	Lost Origin	Chandelure	Pokemon	Fire	Holo Rare
+LOR-027	Lost Origin	Delphox V	Pokemon	Fire	Double Rare
+LOR-028	Lost Origin	Litleo	Pokemon	Fire	Common
+LOR-029	Lost Origin	Pyroar	Pokemon	Fire	Holo Rare
+LOR-030	Lost Origin	Poliwag	Pokemon	Water	Common
+LOR-031	Lost Origin	Poliwhirl	Pokemon	Water	Uncommon
+LOR-032	Lost Origin	Politoed	Pokemon	Water	Rare
+LOR-033	Lost Origin	Seel	Pokemon	Water	Common
+LOR-034	Lost Origin	Dewgong	Pokemon	Water	Rare
+LOR-035	Lost Origin	Horsea	Pokemon	Water	Common
+LOR-036	Lost Origin	Seadra	Pokemon	Water	Uncommon
+LOR-037	Lost Origin	Kingdra	Pokemon	Water	Holo Rare
+LOR-038	Lost Origin	Luvdisc	Pokemon	Water	Common
+LOR-039	Lost Origin	Shellos	Pokemon	Water	Common
+LOR-040	Lost Origin	Finneon	Pokemon	Water	Common
+LOR-041	Lost Origin	Lumineon	Pokemon	Water	Uncommon
+LOR-042	Lost Origin	Snover	Pokemon	Water	Common
+LOR-043	Lost Origin	Abomasnow	Pokemon	Water	Uncommon
+LOR-044	Lost Origin	Hisuian Basculin	Pokemon	Water	Common
+LOR-045	Lost Origin	Hisuian Basculegion	Pokemon	Water	Holo Rare
+LOR-046	Lost Origin	Ducklett	Pokemon	Water	Common
+LOR-047	Lost Origin	Swanna	Pokemon	Water	Uncommon
+LOR-048	Lost Origin	Kyurem V	Pokemon	Water	Double Rare
+LOR-049	Lost Origin	Kyurem VMAX	Pokemon	Water	Triple Rare
+LOR-050	Lost Origin	Cramorant	Pokemon	Water	Rare
+LOR-051	Lost Origin	Glastrier	Pokemon	Water	Holo Rare
+LOR-052	Lost Origin	Pikachu	Pokemon	Lightning	Common
+LOR-053	Lost Origin	Raichu	Pokemon	Lightning	Rare
+LOR-054	Lost Origin	Electrike	Pokemon	Lightning	Common
+LOR-055	Lost Origin	Manectric	Pokemon	Lightning	Rare
+LOR-056	Lost Origin	Magnezone V	Pokemon	Lightning	Double Rare
+LOR-057	Lost Origin	Magnezone VSTAR	Pokemon	Lightning	Triple Rare
+LOR-058	Lost Origin	Rotom V	Pokemon	Lightning	Double Rare
+LOR-059	Lost Origin	Tynamo	Pokemon	Lightning	Common
+LOR-060	Lost Origin	Eelektrik	Pokemon	Lightning	Uncommon
+LOR-061	Lost Origin	Eelektross	Pokemon	Lightning	Rare
+LOR-062	Lost Origin	Clefairy	Pokemon	Psychic	Common
+LOR-063	Lost Origin	Clefable	Pokemon	Psychic	Rare
+LOR-064	Lost Origin	Gastly	Pokemon	Psychic	Common
+LOR-065	Lost Origin	Haunter	Pokemon	Psychic	Uncommon
+LOR-066	Lost Origin	Gengar	Pokemon	Psychic	Holo Rare
+LOR-067	Lost Origin	Mr. Mime	Pokemon	Psychic	Rare
+LOR-068	Lost Origin	Jynx	Pokemon	Psychic	Common
+LOR-069	Lost Origin	Radiant Gardevoir	Pokemon	Psychic	Radiant Rare
+LOR-070	Lost Origin	Sableye	Pokemon	Psychic	Holo Rare
+LOR-071	Lost Origin	Mawile	Pokemon	Psychic	Common
+LOR-072	Lost Origin	Shuppet	Pokemon	Psychic	Common
+LOR-073	Lost Origin	Banette	Pokemon	Psychic	Rare
+LOR-074	Lost Origin	Cresselia	Pokemon	Psychic	Holo Rare
+LOR-075	Lost Origin	Hisuian Zorua	Pokemon	Psychic	Common
+LOR-076	Lost Origin	Hisuian Zoroark	Pokemon	Psychic	Holo Rare
+LOR-077	Lost Origin	Inkay	Pokemon	Psychic	Common
+LOR-078	Lost Origin	Malamar	Pokemon	Psychic	Rare
+LOR-079	Lost Origin	Comfey	Pokemon	Psychic	Rare
+LOR-080	Lost Origin	Mimikyu	Pokemon	Psychic	Rare
+LOR-081	Lost Origin	Spectrier	Pokemon	Psychic	Holo Rare
+LOR-082	Lost Origin	Enamorus V	Pokemon	Psychic	Double Rare
+LOR-083	Lost Origin	Hisuian Growlithe	Pokemon	Fighting	Common
+LOR-084	Lost Origin	Hisuian Arcanine	Pokemon	Fighting	Holo Rare
+LOR-085	Lost Origin	Poliwrath	Pokemon	Fighting	Rare
+LOR-086	Lost Origin	Machop	Pokemon	Fighting	Common
+LOR-087	Lost Origin	Machoke	Pokemon	Fighting	Uncommon
+LOR-088	Lost Origin	Machamp	Pokemon	Fighting	Holo Rare
+LOR-089	Lost Origin	Rhyhorn	Pokemon	Fighting	Common
+LOR-090	Lost Origin	Rhydon	Pokemon	Fighting	Uncommon
+LOR-091	Lost Origin	Rhyperior	Pokemon	Fighting	Rare
+LOR-092	Lost Origin	Aerodactyl V	Pokemon	Fighting	Double Rare
+LOR-093	Lost Origin	Aerodactyl VSTAR	Pokemon	Fighting	Triple Rare
+LOR-094	Lost Origin	Sudowoodo	Pokemon	Fighting	Common
+LOR-095	Lost Origin	Gligar	Pokemon	Fighting	Common
+LOR-096	Lost Origin	Gliscor	Pokemon	Fighting	Rare
+LOR-097	Lost Origin	Makuhita	Pokemon	Fighting	Common
+LOR-098	Lost Origin	Hariyama	Pokemon	Fighting	Uncommon
+LOR-099	Lost Origin	Meditite	Pokemon	Fighting	Common
+LOR-100	Lost Origin	Medicham	Pokemon	Fighting	Uncommon
+LOR-101	Lost Origin	Relicanth	Pokemon	Fighting	Uncommon
+LOR-102	Lost Origin	Gastrodon	Pokemon	Fighting	Uncommon
+LOR-103	Lost Origin	Mienfoo	Pokemon	Fighting	Common
+LOR-104	Lost Origin	Mienshao	Pokemon	Fighting	Uncommon
+LOR-105	Lost Origin	Landorus	Pokemon	Fighting	Rare
+LOR-106	Lost Origin	Binacle	Pokemon	Fighting	Common
+LOR-107	Lost Origin	Barbaracle	Pokemon	Fighting	Holo Rare
+LOR-108	Lost Origin	Carbink	Pokemon	Fighting	Uncommon
+LOR-109	Lost Origin	Rockruff	Pokemon	Fighting	Common
+LOR-110	Lost Origin	Falinks	Pokemon	Fighting	Common
+LOR-111	Lost Origin	Stonjourner	Pokemon	Fighting	Rare
+LOR-112	Lost Origin	Spinarak	Pokemon	Darkness	Common
+LOR-113	Lost Origin	Ariados	Pokemon	Darkness	Rare
+LOR-114	Lost Origin	Murkrow	Pokemon	Darkness	Common
+LOR-115	Lost Origin	Honchkrow	Pokemon	Darkness	Rare
+LOR-116	Lost Origin	Seviper	Pokemon	Darkness	Uncommon
+LOR-117	Lost Origin	Spiritomb	Pokemon	Darkness	Rare
+LOR-118	Lost Origin	Drapion V	Pokemon	Darkness	Double Rare
+LOR-119	Lost Origin	Drapion VSTAR	Pokemon	Darkness	Triple Rare
+LOR-120	Lost Origin	Darkrai	Pokemon	Darkness	Holo Rare
+LOR-121	Lost Origin	Inkay	Pokemon	Darkness	Common
+LOR-122	Lost Origin	Hoopa	Pokemon	Darkness	Rare
+LOR-123	Lost Origin	Radiant Hisuian Sneasler	Pokemon	Darkness	Radiant Rare
+LOR-124	Lost Origin	Radiant Steelix	Pokemon	Metal	Radiant Rare
+LOR-125	Lost Origin	Bronzor	Pokemon	Metal	Common
+LOR-126	Lost Origin	Bronzong	Pokemon	Metal	Uncommon
+LOR-127	Lost Origin	Galarian Stunfisk	Pokemon	Metal	Uncommon
+LOR-128	Lost Origin	Magearna	Pokemon	Metal	Rare
+LOR-129	Lost Origin	Galarian Perrserker V	Pokemon	Metal	Double Rare
+LOR-130	Lost Origin	Giratina V	Pokemon	Dragon	Double Rare
+LOR-131	Lost Origin	Giratina VSTAR	Pokemon	Dragon	Triple Rare
+LOR-132	Lost Origin	Goomy	Pokemon	Dragon	Common
+LOR-133	Lost Origin	Hisuian Sliggoo	Pokemon	Dragon	Uncommon
+LOR-134	Lost Origin	Hisuian Goodra	Pokemon	Dragon	Holo Rare
+LOR-135	Lost Origin	Hisuian Goodra V	Pokemon	Dragon	Double Rare
+LOR-136	Lost Origin	Hisuian Goodra VSTAR	Pokemon	Dragon	Triple Rare
+LOR-137	Lost Origin	Pidgeot V	Pokemon	Colorless	Double Rare
+LOR-138	Lost Origin	Lickitung	Pokemon	Colorless	Common
+LOR-139	Lost Origin	Lickilicky	Pokemon	Colorless	Uncommon
+LOR-140	Lost Origin	Porygon	Pokemon	Colorless	Common
+LOR-141	Lost Origin	Porygon2	Pokemon	Colorless	Uncommon
+LOR-142	Lost Origin	Porygon-Z	Pokemon	Colorless	Rare
+LOR-143	Lost Origin	Snorlax	Pokemon	Colorless	Holo Rare
+LOR-144	Lost Origin	Aipom	Pokemon	Colorless	Common
+LOR-145	Lost Origin	Ambipom	Pokemon	Colorless	Uncommon
+LOR-146	Lost Origin	Hisuian Zoroark V	Pokemon	Colorless	Double Rare
+LOR-147	Lost Origin	Hisuian Zoroark VSTAR	Pokemon	Colorless	Triple Rare
+LOR-148	Lost Origin	Bouffalant	Pokemon	Colorless	Rare
+LOR-149	Lost Origin	Komala	Pokemon	Colorless	Uncommon
+LOR-150	Lost Origin	Skwovet	Pokemon	Colorless	Common
+LOR-151	Lost Origin	Greedent	Pokemon	Colorless	Rare
+LOR-152	Lost Origin	Arc Phone	Trainer		Uncommon
+LOR-153	Lost Origin	Arezu	Trainer		Uncommon
+LOR-154	Lost Origin	Box of Disaster	Trainer		Uncommon
+LOR-155	Lost Origin	Colress's Experiment	Trainer		Uncommon
+LOR-156	Lost Origin	Damage Pump	Trainer		Uncommon
+LOR-157	Lost Origin	Fantina	Trainer		Uncommon
+LOR-158	Lost Origin	Iscan	Trainer		Uncommon
+LOR-159	Lost Origin	Lady	Trainer		Uncommon
+LOR-160	Lost Origin	Lake Acuity	Trainer		Uncommon
+LOR-161	Lost Origin	Lost City	Trainer		Uncommon
+LOR-162	Lost Origin	Lost Vacuum	Trainer		Uncommon
+LOR-163	Lost Origin	Mirage Gate	Trainer		Uncommon
+LOR-164	Lost Origin	Miss Fortune Sisters	Trainer		Uncommon
+LOR-165	Lost Origin	Panic Mask	Trainer		Uncommon
+LOR-166	Lost Origin	Riley	Trainer		Uncommon
+LOR-167	Lost Origin	Thorton	Trainer		Uncommon
+LOR-168	Lost Origin	Tool Box	Trainer		Uncommon
+LOR-169	Lost Origin	Volo	Trainer		Holo Rare
+LOR-170	Lost Origin	Windup Arm	Trainer		Uncommon
+LOR-171	Lost Origin	Gift Energy	Energy		Uncommon
+LOR-172	Lost Origin	Hisuian Electrode V	Pokemon	Grass	Ultra Rare
+LOR-173	Lost Origin	Delphox V	Pokemon	Fire	Ultra Rare
+LOR-174	Lost Origin	Kyurem V	Pokemon	Water	Ultra Rare
+LOR-175	Lost Origin	Magnezone V	Pokemon	Lightning	Ultra Rare
+LOR-176	Lost Origin	Rotom V	Pokemon	Lightning	Ultra Rare
+LOR-177	Lost Origin	Rotom V	Pokemon	Lightning	Ultra Rare
+LOR-178	Lost Origin	Enamorus V	Pokemon	Psychic	Ultra Rare
+LOR-179	Lost Origin	Aerodactyl V	Pokemon	Fighting	Ultra Rare
+LOR-180	Lost Origin	Aerodactyl V	Pokemon	Fighting	Ultra Rare
+LOR-181	Lost Origin	Gallade V	Pokemon	Fighting	Ultra Rare
+LOR-182	Lost Origin	Drapion V	Pokemon	Darkness	Ultra Rare
+LOR-183	Lost Origin	Galarian Perrserker V	Pokemon	Metal	Ultra Rare
+LOR-184	Lost Origin	Galarian Perrserker V	Pokemon	Metal	Ultra Rare
+LOR-185	Lost Origin	Giratina V	Pokemon	Dragon	Ultra Rare
+LOR-186	Lost Origin	Giratina V	Pokemon	Dragon	Ultra Rare
+LOR-187	Lost Origin	Hisuian Goodra V	Pokemon	Dragon	Ultra Rare
+LOR-188	Lost Origin	Pidgeot V	Pokemon	Colorless	Ultra Rare
+LOR-189	Lost Origin	Arezu	Trainer		Ultra Rare
+LOR-190	Lost Origin	Colress's Experiment	Trainer		Ultra Rare
+LOR-191	Lost Origin	Fantina	Trainer		Ultra Rare
+LOR-192	Lost Origin	Iscan	Trainer		Ultra Rare
+LOR-193	Lost Origin	Lady	Trainer		Ultra Rare
+LOR-194	Lost Origin	Miss Fortune Sisters	Trainer		Ultra Rare
+LOR-195	Lost Origin	Thorton	Trainer		Ultra Rare
+LOR-196	Lost Origin	Volo	Trainer		Ultra Rare
+LOR-197	Lost Origin	Kyurem VMAX	Pokemon	Water	Rainbow Rare
+LOR-198	Lost Origin	Magnezone VSTAR	Pokemon	Lightning	Rainbow Rare
+LOR-199	Lost Origin	Aerodactyl VSTAR	Pokemon	Fighting	Rainbow Rare
+LOR-200	Lost Origin	Drapion VSTAR	Pokemon	Darkness	Rainbow Rare
+LOR-201	Lost Origin	Giratina VSTAR	Pokemon	Dragon	Rainbow Rare
+LOR-202	Lost Origin	Hisuian Goodra VSTAR	Pokemon	Dragon	Rainbow Rare
+LOR-203	Lost Origin	Hisuian Zoroark VSTAR	Pokemon	Colorless	Rainbow Rare
+LOR-204	Lost Origin	Arezu	Trainer		Rainbow Rare
+LOR-205	Lost Origin	Colress's Experiment	Trainer		Rainbow Rare
+LOR-206	Lost Origin	Fantina	Trainer		Rainbow Rare
+LOR-207	Lost Origin	Iscan	Trainer		Rainbow Rare
+LOR-208	Lost Origin	Lady	Trainer		Rainbow Rare
+LOR-209	Lost Origin	Miss Fortune Sisters	Trainer		Rainbow Rare
+LOR-210	Lost Origin	Thorton	Trainer		Rainbow Rare
+LOR-211	Lost Origin	Volo	Trainer		Rainbow Rare
+LOR-212	Lost Origin	Giratina VSTAR	Pokemon	Dragon	Secret Rare
+LOR-213	Lost Origin	Hisuian Zoroark VSTAR	Pokemon	Colorless	Secret Rare
+LOR-214	Lost Origin	Box of Disaster	Trainer		Secret Rare
+LOR-215	Lost Origin	Collapsed Stadium	Trainer		Secret Rare
+LOR-216	Lost Origin	Dark Patch	Trainer		Secret Rare
+LOR-217	Lost Origin	Lost Vacuum	Trainer		Secret Rare
+LOR-TG1	Lost Origin	Parasect	Pokemon	Grass	Character Holo Rare
+LOR-TG2	Lost Origin	Roserade	Pokemon	Grass	Character Holo Rare
+LOR-TG3	Lost Origin	Charizard	Pokemon	Fire	Character Holo Rare
+LOR-TG4	Lost Origin	Chandelure	Pokemon	Fire	Character Holo Rare
+LOR-TG5	Lost Origin	Pikachu	Pokemon	Lightning	Character Holo Rare
+LOR-TG6	Lost Origin	Gengar	Pokemon	Psychic	Character Holo Rare
+LOR-TG7	Lost Origin	Banette	Pokemon	Psychic	Character Holo Rare
+LOR-TG8	Lost Origin	Hisuian Arcanine	Pokemon	Fighting	Character Holo Rare
+LOR-TG9	Lost Origin	Spiritomb	Pokemon	Darkness	Character Holo Rare
+LOR-TG10	Lost Origin	Snorlax	Pokemon	Colorless	Character Holo Rare
+LOR-TG11	Lost Origin	Castform	Pokemon	Colorless	Character Holo Rare
+LOR-TG12	Lost Origin	Orbeetle V	Pokemon	Grass	Character Super Rare
+LOR-TG13	Lost Origin	Orbeetle VMAX	Pokemon	Grass	Character Super Rare
+LOR-TG14	Lost Origin	Centiskorch V	Pokemon	Fire	Character Super Rare
+LOR-TG15	Lost Origin	Centiskorch VMAX	Pokemon	Fire	Character Super Rare
+LOR-TG16	Lost Origin	Pikachu V	Pokemon	Lightning	Character Super Rare
+LOR-TG17	Lost Origin	Pikachu VMAX	Pokemon	Lightning	Character Super Rare
+LOR-TG18	Lost Origin	Enamorus V	Pokemon	Psychic	Character Super Rare
+LOR-TG19	Lost Origin	Gallade V	Pokemon	Fighting	Character Super Rare
+LOR-TG20	Lost Origin	Crobat V	Pokemon	Darkness	Character Super Rare
+LOR-TG21	Lost Origin	Eternatus V	Pokemon	Darkness	Character Super Rare
+LOR-TG22	Lost Origin	Eternatus VMAX	Pokemon	Darkness	Character Super Rare
+LOR-TG23	Lost Origin	Adventurer's Discovery	Trainer		Ultra Rare
+LOR-TG24	Lost Origin	Boss's Orders	Trainer		Ultra Rare
+LOR-TG25	Lost Origin	Cook	Trainer		Ultra Rare
+LOR-TG26	Lost Origin	Kabu	Trainer		Ultra Rare
+LOR-TG27	Lost Origin	Nessa	Trainer		Ultra Rare
+LOR-TG28	Lost Origin	Opal	Trainer		Ultra Rare
+LOR-TG29	Lost Origin	Pikachu VMAX	Pokemon	Lightning	Secret Rare
+LOR-TG30	Lost Origin	Mew VMAX	Pokemon	Psychic	Secret Rare
+SVI-001	Scarlet & Violet	Pineco	Pokemon	Grass	Common
+SVI-002	Scarlet & Violet	Heracross	Pokemon	Grass	Uncommon
+SVI-003	Scarlet & Violet	Shroomish	Pokemon	Grass	Common
+SVI-004	Scarlet & Violet	Breloom	Pokemon	Grass	Uncommon
+SVI-005	Scarlet & Violet	Cacnea	Pokemon	Grass	Common
+SVI-006	Scarlet & Violet	Cacturne	Pokemon	Grass	Uncommon
+SVI-007	Scarlet & Violet	Tropius	Pokemon	Grass	Common
+SVI-008	Scarlet & Violet	Scatterbug	Pokemon	Grass	Common
+SVI-009	Scarlet & Violet	Spewpa	Pokemon	Grass	Common
+SVI-010	Scarlet & Violet	Vivillon	Pokemon	Grass	Uncommon
+SVI-011	Scarlet & Violet	Skiddo	Pokemon	Grass	Common
+SVI-012	Scarlet & Violet	Gogoat	Pokemon	Grass	Common
+SVI-013	Scarlet & Violet	Sprigatito	Pokemon	Grass	Common
+SVI-014	Scarlet & Violet	Floragato	Pokemon	Grass	Uncommon
+SVI-015	Scarlet & Violet	Meowscarada	Pokemon	Grass	Rare
+SVI-016	Scarlet & Violet	Tarountula	Pokemon	Grass	Common
+SVI-017	Scarlet & Violet	Tarountula	Pokemon	Grass	Common
+SVI-018	Scarlet & Violet	Tarountula	Pokemon	Grass	Common
+SVI-019	Scarlet & Violet	Spidops ex	Pokemon	Grass	Double Rare
+SVI-020	Scarlet & Violet	Smoliv	Pokemon	Grass	Common
+SVI-021	Scarlet & Violet	Smoliv	Pokemon	Grass	Common
+SVI-022	Scarlet & Violet	Dolliv	Pokemon	Grass	Common
+SVI-023	Scarlet & Violet	Arboliva	Pokemon	Grass	Rare
+SVI-024	Scarlet & Violet	Toedscool	Pokemon	Grass	Common
+SVI-025	Scarlet & Violet	Toedscool	Pokemon	Grass	Common
+SVI-026	Scarlet & Violet	Toedscruel	Pokemon	Grass	Uncommon
+SVI-027	Scarlet & Violet	Capsakid	Pokemon	Grass	Common
+SVI-028	Scarlet & Violet	Capsakid	Pokemon	Grass	Common
+SVI-029	Scarlet & Violet	Scovillain	Pokemon	Grass	Uncommon
+SVI-030	Scarlet & Violet	Growlithe	Pokemon	Fire	Common
+SVI-031	Scarlet & Violet	Growlithe	Pokemon	Fire	Common
+SVI-032	Scarlet & Violet	Arcanine ex	Pokemon	Fire	Double Rare
+SVI-033	Scarlet & Violet	Houndour	Pokemon	Fire	Common
+SVI-034	Scarlet & Violet	Houndoom	Pokemon	Fire	Common
+SVI-035	Scarlet & Violet	Torkoal	Pokemon	Fire	Uncommon
+SVI-036	Scarlet & Violet	Fuecoco	Pokemon	Fire	Common
+SVI-037	Scarlet & Violet	Crocalor	Pokemon	Fire	Uncommon
+SVI-038	Scarlet & Violet	Skeledirge	Pokemon	Fire	Rare
+SVI-039	Scarlet & Violet	Charcadet	Pokemon	Fire	Common
+SVI-040	Scarlet & Violet	Charcadet	Pokemon	Fire	Common
+SVI-041	Scarlet & Violet	Armarouge	Pokemon	Fire	Rare
+SVI-042	Scarlet & Violet	Slowpoke	Pokemon	Water	Common
+SVI-043	Scarlet & Violet	Slowbro	Pokemon	Water	Rare
+SVI-044	Scarlet & Violet	Magikarp	Pokemon	Water	Common
+SVI-045	Scarlet & Violet	Gyarados ex	Pokemon	Water	Double Rare
+SVI-046	Scarlet & Violet	Buizel	Pokemon	Water	Common
+SVI-047	Scarlet & Violet	Floatzel	Pokemon	Water	Uncommon
+SVI-048	Scarlet & Violet	Alomomola	Pokemon	Water	Common
+SVI-049	Scarlet & Violet	Clauncher	Pokemon	Water	Common
+SVI-050	Scarlet & Violet	Clawitzer	Pokemon	Water	Common
+SVI-051	Scarlet & Violet	Bruxish	Pokemon	Water	Common
+SVI-052	Scarlet & Violet	Quaxly	Pokemon	Water	Common
+SVI-053	Scarlet & Violet	Quaxwell	Pokemon	Water	Uncommon
+SVI-054	Scarlet & Violet	Quaquaval	Pokemon	Water	Rare
+SVI-055	Scarlet & Violet	Wiglett	Pokemon	Water	Common
+SVI-056	Scarlet & Violet	Wiglett	Pokemon	Water	Common
+SVI-057	Scarlet & Violet	Wugtrio	Pokemon	Water	Uncommon
+SVI-058	Scarlet & Violet	Cetoddle	Pokemon	Water	Common
+SVI-059	Scarlet & Violet	Cetoddle	Pokemon	Water	Common
+SVI-060	Scarlet & Violet	Cetitan	Pokemon	Water	Uncommon
+SVI-061	Scarlet & Violet	Dondozo	Pokemon	Water	Rare
+SVI-062	Scarlet & Violet	Tatsugiri	Pokemon	Water	Uncommon
+SVI-063	Scarlet & Violet	Magnemite	Pokemon	Lightning	Common
+SVI-064	Scarlet & Violet	Magneton	Pokemon	Lightning	Common
+SVI-065	Scarlet & Violet	Magnezone ex	Pokemon	Lightning	Double Rare
+SVI-066	Scarlet & Violet	Mareep	Pokemon	Lightning	Common
+SVI-067	Scarlet & Violet	Flaaffy	Pokemon	Lightning	Uncommon
+SVI-068	Scarlet & Violet	Pachirisu	Pokemon	Lightning	Uncommon
+SVI-069	Scarlet & Violet	Rotom	Pokemon	Lightning	Common
+SVI-070	Scarlet & Violet	Rotom	Pokemon	Lightning	Common
+SVI-071	Scarlet & Violet	Toxel	Pokemon	Lightning	Common
+SVI-072	Scarlet & Violet	Toxtricity	Pokemon	Lightning	Uncommon
+SVI-073	Scarlet & Violet	Pawmi	Pokemon	Lightning	Common
+SVI-074	Scarlet & Violet	Pawmi	Pokemon	Lightning	Common
+SVI-075	Scarlet & Violet	Pawmo	Pokemon	Lightning	Common
+SVI-076	Scarlet & Violet	Pawmot	Pokemon	Lightning	Rare
+SVI-077	Scarlet & Violet	Wattrel	Pokemon	Lightning	Common
+SVI-078	Scarlet & Violet	Wattrel	Pokemon	Lightning	Common
+SVI-079	Scarlet & Violet	Kilowattrel	Pokemon	Lightning	Uncommon
+SVI-080	Scarlet & Violet	Miraidon	Pokemon	Lightning	Rare
+SVI-081	Scarlet & Violet	Miraidon ex	Pokemon	Lightning	Double Rare
+SVI-082	Scarlet & Violet	Drowzee	Pokemon	Psychic	Common
+SVI-083	Scarlet & Violet	Hypno	Pokemon	Psychic	Uncommon
+SVI-084	Scarlet & Violet	Ralts	Pokemon	Psychic	Common
+SVI-085	Scarlet & Violet	Kirlia	Pokemon	Psychic	Common
+SVI-086	Scarlet & Violet	Gardevoir ex	Pokemon	Psychic	Double Rare
+SVI-087	Scarlet & Violet	Shuppet	Pokemon	Psychic	Common
+SVI-088	Scarlet & Violet	Banette ex	Pokemon	Psychic	Double Rare
+SVI-089	Scarlet & Violet	Drifloon	Pokemon	Psychic	Common
+SVI-090	Scarlet & Violet	Drifblim	Pokemon	Psychic	Uncommon
+SVI-091	Scarlet & Violet	Flabébé	Pokemon	Psychic	Common
+SVI-092	Scarlet & Violet	Floette	Pokemon	Psychic	Common
+SVI-093	Scarlet & Violet	Florges	Pokemon	Psychic	Uncommon
+SVI-094	Scarlet & Violet	Dedenne	Pokemon	Psychic	Common
+SVI-095	Scarlet & Violet	Dedenne	Pokemon	Psychic	Common
+SVI-096	Scarlet & Violet	Klefki	Pokemon	Psychic	Rare
+SVI-097	Scarlet & Violet	Fidough	Pokemon	Psychic	Common
+SVI-098	Scarlet & Violet	Fidough	Pokemon	Psychic	Common
+SVI-099	Scarlet & Violet	Dachsbun	Pokemon	Psychic	Uncommon
+SVI-100	Scarlet & Violet	Flittle	Pokemon	Psychic	Common
+SVI-101	Scarlet & Violet	Flittle	Pokemon	Psychic	Common
+SVI-102	Scarlet & Violet	Flittle	Pokemon	Psychic	Common
+SVI-103	Scarlet & Violet	Espathra	Pokemon	Psychic	Uncommon
+SVI-104	Scarlet & Violet	Greavard	Pokemon	Psychic	Common
+SVI-105	Scarlet & Violet	Greavard	Pokemon	Psychic	Common
+SVI-106	Scarlet & Violet	Houndstone	Pokemon	Psychic	Rare
+SVI-107	Scarlet & Violet	Mankey	Pokemon	Fighting	Common
+SVI-108	Scarlet & Violet	Primeape	Pokemon	Fighting	Common
+SVI-109	Scarlet & Violet	Annihilape	Pokemon	Fighting	Rare
+SVI-110	Scarlet & Violet	Meditite	Pokemon	Fighting	Common
+SVI-111	Scarlet & Violet	Medicham	Pokemon	Fighting	Uncommon
+SVI-112	Scarlet & Violet	Riolu	Pokemon	Fighting	Common
+SVI-113	Scarlet & Violet	Riolu	Pokemon	Fighting	Common
+SVI-114	Scarlet & Violet	Lucario	Pokemon	Fighting	Uncommon
+SVI-115	Scarlet & Violet	Sandile	Pokemon	Fighting	Common
+SVI-116	Scarlet & Violet	Krokorok	Pokemon	Fighting	Common
+SVI-117	Scarlet & Violet	Krookodile	Pokemon	Fighting	Uncommon
+SVI-118	Scarlet & Violet	Hawlucha	Pokemon	Fighting	Rare
+SVI-119	Scarlet & Violet	Silicobra	Pokemon	Fighting	Common
+SVI-120	Scarlet & Violet	Sandaconda	Pokemon	Fighting	Uncommon
+SVI-121	Scarlet & Violet	Stonjourner	Pokemon	Fighting	Uncommon
+SVI-122	Scarlet & Violet	Klawf	Pokemon	Fighting	Rare
+SVI-123	Scarlet & Violet	Great Tusk ex	Pokemon	Fighting	Double Rare
+SVI-124	Scarlet & Violet	Koraidon	Pokemon	Fighting	Rare
+SVI-125	Scarlet & Violet	Koraidon ex	Pokemon	Fighting	Double Rare
+SVI-126	Scarlet & Violet	Grimer	Pokemon	Darkness	Common
+SVI-127	Scarlet & Violet	Muk	Pokemon	Darkness	Uncommon
+SVI-128	Scarlet & Violet	Seviper	Pokemon	Darkness	Common
+SVI-129	Scarlet & Violet	Spiritomb	Pokemon	Darkness	Uncommon
+SVI-130	Scarlet & Violet	Croagunk	Pokemon	Darkness	Common
+SVI-131	Scarlet & Violet	Toxicroak ex	Pokemon	Darkness	Double Rare
+SVI-132	Scarlet & Violet	Pawniard	Pokemon	Darkness	Common
+SVI-133	Scarlet & Violet	Bisharp	Pokemon	Darkness	Common
+SVI-134	Scarlet & Violet	Kingambit	Pokemon	Darkness	Rare
+SVI-135	Scarlet & Violet	Maschiff	Pokemon	Darkness	Common
+SVI-136	Scarlet & Violet	Maschiff	Pokemon	Darkness	Common
+SVI-137	Scarlet & Violet	Mabosstiff	Pokemon	Darkness	Uncommon
+SVI-138	Scarlet & Violet	Bombirdier	Pokemon	Darkness	Uncommon
+SVI-139	Scarlet & Violet	Forretress	Pokemon	Metal	Uncommon
+SVI-140	Scarlet & Violet	Varoom	Pokemon	Metal	Common
+SVI-141	Scarlet & Violet	Varoom	Pokemon	Metal	Common
+SVI-142	Scarlet & Violet	Revavroom	Pokemon	Metal	Rare
+SVI-143	Scarlet & Violet	Iron Treads ex	Pokemon	Metal	Double Rare
+SVI-144	Scarlet & Violet	Chansey	Pokemon	Colorless	Common
+SVI-145	Scarlet & Violet	Blissey	Pokemon	Colorless	Uncommon
+SVI-146	Scarlet & Violet	Zangoose	Pokemon	Colorless	Common
+SVI-147	Scarlet & Violet	Zangoose	Pokemon	Colorless	Uncommon
+SVI-148	Scarlet & Violet	Starly	Pokemon	Colorless	Common
+SVI-149	Scarlet & Violet	Staravia	Pokemon	Colorless	Common
+SVI-150	Scarlet & Violet	Staraptor	Pokemon	Colorless	Uncommon
+SVI-151	Scarlet & Violet	Skwovet	Pokemon	Colorless	Common
+SVI-152	Scarlet & Violet	Greedent	Pokemon	Colorless	Uncommon
+SVI-153	Scarlet & Violet	Indeedee	Pokemon	Colorless	Rare
+SVI-154	Scarlet & Violet	Lechonk	Pokemon	Colorless	Common
+SVI-155	Scarlet & Violet	Lechonk	Pokemon	Colorless	Common
+SVI-156	Scarlet & Violet	Lechonk	Pokemon	Colorless	Common
+SVI-157	Scarlet & Violet	Oinkologne	Pokemon	Colorless	Uncommon
+SVI-158	Scarlet & Violet	Oinkologne ex	Pokemon	Colorless	Double Rare
+SVI-159	Scarlet & Violet	Tandemaus	Pokemon	Colorless	Common
+SVI-160	Scarlet & Violet	Tandemaus	Pokemon	Colorless	Common
+SVI-161	Scarlet & Violet	Maushold	Pokemon	Colorless	Uncommon
+SVI-162	Scarlet & Violet	Squawkabilly	Pokemon	Colorless	Common
+SVI-163	Scarlet & Violet	Cyclizar	Pokemon	Colorless	Uncommon
+SVI-164	Scarlet & Violet	Cyclizar	Pokemon	Colorless	Rare
+SVI-165	Scarlet & Violet	Flamigo	Pokemon	Colorless	Uncommon
+SVI-166	Scarlet & Violet	Arven	Trainer		Uncommon
+SVI-167	Scarlet & Violet	Beach Court	Trainer		Uncommon
+SVI-168	Scarlet & Violet	Crushing Hammer	Trainer		Common
+SVI-169	Scarlet & Violet	Defiance Band	Trainer		Uncommon
+SVI-170	Scarlet & Violet	Electric Generator	Trainer		Uncommon
+SVI-171	Scarlet & Violet	Energy Retrieval	Trainer		Common
+SVI-172	Scarlet & Violet	Energy Search	Trainer		Common
+SVI-173	Scarlet & Violet	Energy Switch	Trainer		Common
+SVI-174	Scarlet & Violet	Exp. Share	Trainer		Uncommon
+SVI-175	Scarlet & Violet	Jacq	Trainer		Uncommon
+SVI-176	Scarlet & Violet	Judge	Trainer		Uncommon
+SVI-177	Scarlet & Violet	Katy	Trainer		Uncommon
+SVI-178	Scarlet & Violet	Mesagoza	Trainer		Uncommon
+SVI-179	Scarlet & Violet	Miriam	Trainer		Uncommon
+SVI-180	Scarlet & Violet	Nemona	Trainer		Common
+SVI-181	Scarlet & Violet	Nest Ball	Trainer		Uncommon
+SVI-182	Scarlet & Violet	Pal Pad	Trainer		Common
+SVI-183	Scarlet & Violet	Penny	Trainer		Uncommon
+SVI-184	Scarlet & Violet	Picnic Basket	Trainer		Uncommon
+SVI-185	Scarlet & Violet	Poké Ball	Trainer		Common
+SVI-186	Scarlet & Violet	Pokégear 3.0	Trainer		Common
+SVI-187	Scarlet & Violet	Pokémon Catcher	Trainer		Common
+SVI-188	Scarlet & Violet	Potion	Trainer		Common
+SVI-189	Scarlet & Violet	Professor's Research	Trainer		Rare
+SVI-190	Scarlet & Violet	Professor's Research	Trainer		Rare
+SVI-191	Scarlet & Violet	Rare Candy	Trainer		Common
+SVI-192	Scarlet & Violet	Rock Chestplate	Trainer		Uncommon
+SVI-193	Scarlet & Violet	Rocky Helmet	Trainer		Uncommon
+SVI-194	Scarlet & Violet	Switch	Trainer		Common
+SVI-195	Scarlet & Violet	Team Star Grunt	Trainer		Uncommon
+SVI-196	Scarlet & Violet	Ultra Ball	Trainer		Uncommon
+SVI-197	Scarlet & Violet	Vitality Band	Trainer		Uncommon
+SVI-198	Scarlet & Violet	Youngster	Trainer		Uncommon
+SVI-199	Scarlet & Violet	Tarountula	Pokemon	Grass	Illustration Rare
+SVI-200	Scarlet & Violet	Dolliv	Pokemon	Grass	Illustration Rare
+SVI-201	Scarlet & Violet	Toedscool	Pokemon	Grass	Illustration Rare
+SVI-202	Scarlet & Violet	Scovillain	Pokemon	Grass	Illustration Rare
+SVI-203	Scarlet & Violet	Armarouge	Pokemon	Fire	Illustration Rare
+SVI-204	Scarlet & Violet	Slowpoke	Pokemon	Water	Illustration Rare
+SVI-205	Scarlet & Violet	Clauncher	Pokemon	Water	Illustration Rare
+SVI-206	Scarlet & Violet	Wiglett	Pokemon	Water	Illustration Rare
+SVI-207	Scarlet & Violet	Dondozo	Pokemon	Water	Illustration Rare
+SVI-208	Scarlet & Violet	Pachirisu	Pokemon	Lightning	Illustration Rare
+SVI-209	Scarlet & Violet	Pawmot	Pokemon	Lightning	Illustration Rare
+SVI-210	Scarlet & Violet	Drowzee	Pokemon	Psychic	Illustration Rare
+SVI-211	Scarlet & Violet	Ralts	Pokemon	Psychic	Illustration Rare
+SVI-212	Scarlet & Violet	Kirlia	Pokemon	Psychic	Illustration Rare
+SVI-213	Scarlet & Violet	Fidough	Pokemon	Psychic	Illustration Rare
+SVI-214	Scarlet & Violet	Greavard	Pokemon	Psychic	Illustration Rare
+SVI-215	Scarlet & Violet	Riolu	Pokemon	Fighting	Illustration Rare
+SVI-216	Scarlet & Violet	Sandile	Pokemon	Fighting	Illustration Rare
+SVI-217	Scarlet & Violet	Klawf	Pokemon	Fighting	Illustration Rare
+SVI-218	Scarlet & Violet	Mabosstiff	Pokemon	Darkness	Illustration Rare
+SVI-219	Scarlet & Violet	Bombirdier	Pokemon	Darkness	Illustration Rare
+SVI-220	Scarlet & Violet	Kingambit	Pokemon	Darkness	Illustration Rare
+SVI-221	Scarlet & Violet	Starly	Pokemon	Colorless	Illustration Rare
+SVI-222	Scarlet & Violet	Skwovet	Pokemon	Colorless	Illustration Rare
+SVI-223	Scarlet & Violet	Spidops ex	Pokemon	Grass	Ultra Rare
+SVI-224	Scarlet & Violet	Arcanine ex	Pokemon	Fire	Ultra Rare
+SVI-225	Scarlet & Violet	Gyarados ex	Pokemon	Water	Ultra Rare
+SVI-226	Scarlet & Violet	Magnezone ex	Pokemon	Lightning	Ultra Rare
+SVI-227	Scarlet & Violet	Miraidon ex	Pokemon	Lightning	Ultra Rare
+SVI-228	Scarlet & Violet	Gardevoir ex	Pokemon	Psychic	Ultra Rare
+SVI-229	Scarlet & Violet	Banette ex	Pokemon	Psychic	Ultra Rare
+SVI-230	Scarlet & Violet	Great Tusk ex	Pokemon	Fighting	Ultra Rare
+SVI-231	Scarlet & Violet	Koraidon ex	Pokemon	Fighting	Ultra Rare
+SVI-232	Scarlet & Violet	Toxicroak ex	Pokemon	Darkness	Ultra Rare
+SVI-233	Scarlet & Violet	Iron Treads ex	Pokemon	Metal	Ultra Rare
+SVI-234	Scarlet & Violet	Oinkologne ex	Pokemon	Colorless	Ultra Rare
+SVI-235	Scarlet & Violet	Arven	Trainer		Ultra Rare
+SVI-236	Scarlet & Violet	Jacq	Trainer		Ultra Rare
+SVI-237	Scarlet & Violet	Katy	Trainer		Ultra Rare
+SVI-238	Scarlet & Violet	Miriam	Trainer		Ultra Rare
+SVI-239	Scarlet & Violet	Penny	Trainer		Ultra Rare
+SVI-240	Scarlet & Violet	Professor's Research	Trainer		Ultra Rare
+SVI-241	Scarlet & Violet	Professor's Research	Trainer		Ultra Rare
+SVI-242	Scarlet & Violet	Team Star Grunt	Trainer		Ultra Rare
+SVI-243	Scarlet & Violet	Spidops ex	Pokemon	Grass	Special Illustration Rare
+SVI-244	Scarlet & Violet	Miraidon ex	Pokemon	Lightning	Special Illustration Rare
+SVI-245	Scarlet & Violet	Gardevoir ex	Pokemon	Psychic	Special Illustration Rare
+SVI-246	Scarlet & Violet	Great Tusk ex	Pokemon	Fighting	Special Illustration Rare
+SVI-247	Scarlet & Violet	Koraidon ex	Pokemon	Fighting	Special Illustration Rare
+SVI-248	Scarlet & Violet	Iron Treads ex	Pokemon	Metal	Special Illustration Rare
+SVI-249	Scarlet & Violet	Arven	Trainer		Special Illustration Rare
+SVI-250	Scarlet & Violet	Jacq	Trainer		Special Illustration Rare
+SVI-251	Scarlet & Violet	Miriam	Trainer		Special Illustration Rare
+SVI-252	Scarlet & Violet	Penny	Trainer		Special Illustration Rare
+SVI-253	Scarlet & Violet	Miraidon ex	Pokemon	Lightning	Secret Rare
+SVI-254	Scarlet & Violet	Koraidon ex	Pokemon	Fighting	Secret Rare
+SVI-255	Scarlet & Violet	Nest Ball	Trainer		Secret Rare
+SVI-256	Scarlet & Violet	Rare Candy	Trainer		Secret Rare
+SVI-257	Scarlet & Violet	Lightning Energy	Energy		Secret Rare
+SVI-258	Scarlet & Violet	Fighting Energy	Energy		Secret Rare
