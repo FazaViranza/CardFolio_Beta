@@ -24,9 +24,12 @@ private fun ApiCard.model() = PokemonCard(id, name, expansionCode, expansionName
 
 class CardfolioViewModel(application: Application) : AndroidViewModel(application) {
     private val api = ApiClient.create(TokenStore(application))
-    private val bundled = deltaReignCards + application.assets.open("expansions.tsv")
-        .bufferedReader().useLines { rows -> rows.filter { it.isNotBlank() }.map(::parseExpansionCard).toList() }
-    private val current = MutableStateFlow(BinderState(cards = bundled))
+    private val bundled = viewModelScope.async(Dispatchers.IO) {
+        deltaReignCards + application.assets.open("expansions.tsv").bufferedReader().useLines { rows ->
+            rows.filter { it.isNotBlank() }.map(::parseExpansionCard).toList()
+        }
+    }
+    private val current = MutableStateFlow(BinderState(cards = emptyList()))
     val state = current.asStateFlow()
     private var task: Job? = null
     private var account: Long? = null
@@ -37,19 +40,24 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
         close()
         account = id
         cache = CardListRepository(getApplication<Application>(), id)
-        current.value = BinderState(cards = bundled, owned = cache.collection(), wanted = cache.wishlist())
-        if (id != 0L) sync()
+        current.value = BinderState(cards = emptyList(), busy = true)
+        task = viewModelScope.launch {
+            val cards = bundled.await()
+            ensureActive()
+            current.value = BinderState(cards = cards, owned = cache.collection(), wanted = cache.wishlist())
+            if (id != 0L) sync()
+        }
     }
 
     fun close() {
         task?.cancel()
         account = null
-        current.value = BinderState(cards = bundled)
+        current.value = BinderState(cards = emptyList())
     }
 
     fun sync() {
         runOperation("Could not sync. Showing saved data.") {
-            val cards = api.cards().cards.map { it.model() }
+            val cards = withContext(Dispatchers.Default) { api.cards().cards.map { it.model() } }
             val owned = api.collection().cards.map { it.id }.toSet()
             val wanted = api.wishlist().cards.map { it.id }.toSet()
             BinderState(cards, owned, wanted)

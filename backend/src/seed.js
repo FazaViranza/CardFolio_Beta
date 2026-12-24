@@ -7,24 +7,28 @@ const extra = await readFile(new URL("../data/sets/expansions.tsv", import.meta.
 for (const row of extra.trimEnd().split(/\r?\n/)) {
   const [id, expansionName, name, category, element, rarity] = row.split("\t");
   const [set, printed] = id.split("-");
-  if (!rarity || !/^(TG)?\d+$/.test(printed)) throw new Error("Invalid catalog entry " + id);
+  const match = /^(TG|GG|CC)?(\d+)$|^([RGB])$/.exec(printed);
+  if (!rarity || !match) throw new Error("Invalid catalog entry " + id);
+  const prefix = match[1] || match[3];
   cards.push({
-    id, expansionName, name, category, rarity, types: element ? [element] : [],
-    expansionCode: printed.startsWith("TG") ? set + "-TG" : set,
-    cardNumber: Number(printed.replace(/^TG/, "")),
+    id, expansionName, name, category, rarity, types: element ? element.split(",") : [],
+    expansionCode: prefix ? set + "-" + prefix : set,
+    cardNumber: Number(match[2] || 0),
     imageUrl: `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/${set}/${set}_${printed}_R_EN.png`
   });
 }
 try {
-  for (const card of cards) {
-    await pool.query(
-      `INSERT INTO pokemon_cards
-       (id,name,expansion_code,expansion_name,card_number,category,types,rarity,image_url)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
-       ON CONFLICT (id) DO UPDATE SET types=EXCLUDED.types
-       WHERE cardinality(pokemon_cards.types)=0 AND cardinality(EXCLUDED.types)>0`,
-      [card.id,card.name,card.expansionCode,card.expansionName,card.cardNumber,card.category,card.types,card.rarity,card.imageUrl]
-    );
-  }
+  // One statement keeps the seed atomic and avoids thousands of database round trips.
+  await pool.query(
+    `INSERT INTO pokemon_cards
+     (id,name,expansion_code,expansion_name,card_number,category,types,rarity,image_url)
+     SELECT id,name,"expansionCode","expansionName","cardNumber",category,types,rarity,"imageUrl"
+     FROM jsonb_to_recordset($1::jsonb) AS c(
+       id text, name text, "expansionCode" text, "expansionName" text,
+       "cardNumber" integer, category text, types text[], rarity text, "imageUrl" text)
+     ON CONFLICT (id) DO UPDATE SET types=EXCLUDED.types
+     WHERE cardinality(pokemon_cards.types)=0 AND cardinality(EXCLUDED.types)>0`,
+    [JSON.stringify(cards)]
+  );
   console.log(`Seeded ${cards.length} catalog cards`);
 } finally { await pool.end(); }

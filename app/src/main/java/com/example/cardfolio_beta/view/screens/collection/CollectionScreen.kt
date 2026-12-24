@@ -2,8 +2,7 @@ package com.example.cardfolio_beta.view.screens.collection
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items as rowItems
+import com.example.cardfolio_beta.view.screens.catalog.CatalogFilter
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -38,7 +37,7 @@ fun CollectionScreen(
         val index = catalog.associateBy { it.id }
         cardIds.mapNotNull { index[it] }
     }
-    val sets = remember(catalog) { listOf("All") + catalog.map { it.expansionName }.distinct() }
+    val sets = remember(catalog) { listOf("All") + catalog.map { it.expansionName }.distinct().sorted() }
     val shown = remember(owned, query, expansion) {
         owned.matchingCards(query, expansion).let { cards ->
             if (expansion == "All") cards
@@ -74,19 +73,8 @@ fun CollectionScreen(
                         cursorColor = Gold
                     )
                 )
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    rowItems(sets, key = { it }) { set ->
-                        val selected = expansion == set
-                        FilterChip(
-                            selected = selected, onClick = { expansion = set },
-                            label = { Text(set, fontSize = 12.sp) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                labelColor = Muted, selectedLabelColor = Navy,
-                                selectedContainerColor = Gold
-                            )
-                        )
-                    }
-                }
+                Spacer(Modifier.height(8.dp))
+                CatalogFilter("Expansion", sets, expansion, { expansion = it }, Modifier.fillMaxWidth())
                 if (shown.isNotEmpty()) {
                     Text("${shown.size} shown  ·  Tap a card for details", color = Muted, fontSize = 12.sp)
                 }
@@ -109,7 +97,7 @@ fun CollectionScreen(
                 CardArt(card.imageUrl?.replace("_R_EN.png", "_R_EN_SM.png"), card.name,
                     Modifier.fillMaxWidth().aspectRatio(736f / 1024f)
                         .background(Color(0xFF1C293B), RoundedCornerShape(4.dp)))
-                Text("${card.expansionCode.removeSuffix("-TG")} ${card.printedNumber}",
+                Text("${card.expansionCode.substringBefore('-')} ${card.printedNumber}",
                     color = Muted, fontSize = 10.sp, maxLines = 1)
             }
         }

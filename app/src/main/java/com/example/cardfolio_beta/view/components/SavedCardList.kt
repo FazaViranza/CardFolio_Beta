@@ -92,7 +92,7 @@ fun SavedCardList(
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(card.name, color = Color.White, fontWeight = FontWeight.Bold)
-                                Text("${card.expansionCode.removeSuffix("-TG")} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
+                                Text("${card.expansionCode.substringBefore('-')} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
                                 Text(card.rarity, color = Gold, fontSize = 11.sp)
                             }
                             TextButton(enabled = !busy, onClick = { onRemove(card.id) }) {

@@ -12,7 +12,11 @@ Open the project in Android Studio with JDK 25 and Android SDK 37.0. Run the app
 - Open a card from Home, Catalog, Collection or Wishlist. Use the buttons to add or remove it. Each list tracks distinct cards.
 - Profile shows account details and counts. The display name is editable.
 
-The English catalog contains 646 cards across [Delta Reign](https://limitlesstcg.com/cards/DLR?display=list) (141), [Lost Origin](https://limitlesstcg.com/cards/LOR?display=list) (217 main and 30 Trainer Gallery) and [Scarlet & Violet](https://limitlesstcg.com/cards/SVI?display=list) (258). Search for #5 or #TG5 to distinguish regular and gallery cards. Android bundles the same expansions.tsv used by the PostgreSQL seed. For an existing server run `npm run seed` in backend, or rebuild Docker Compose as below. Existing collections are preserved. Coil loads artwork over HTTPS from the Limitless CDN. Uncached art requires internet. An initials tile appears if a download fails.
+The bundled English catalog covers 5,447 cards across 27 physical expansions from Lost Origin through Delta Reign. It includes Trainer Gallery, Galarian Gallery and the 30th Celebration variants. Standalone promo and energy series are excluded. Printed identifiers like #TG5, #GG1, #CC11 and #G distinguish subsets from numbered cards. The expansion dropdown is alphabetical.
+
+The Android app and PostgreSQL seed share backend/data/sets/expansions.tsv alongside the original Delta Reign checklist. Each row contains the ID, expansion, name, category, comma-separated elements and rarity. The [Limitless set list](https://limitlesstcg.com/cards) supplies the additional English checklists and image paths. For 30th Celebration the detailed list contains 191 distinct image IDs including three lettered Mew variants. The overview reports 190. Missing rarity values are shown as Unlisted.
+
+For an existing server run `npm run seed` in backend, or rebuild Docker Compose as below. Existing collections are preserved. Coil loads artwork over HTTPS from the Limitless CDN. Uncached art requires internet. An initials tile appears if a download fails.
 
 ## Run with accounts on an Android Studio emulator
 

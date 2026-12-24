@@ -63,7 +63,7 @@ fun CardfolioApp() {
         else cardfolioViewModel.close()
     }
     androidx.activity.compose.BackHandler(enabled = selectedTab != 0) { selectedTab = 0 }
-    if (authState.initializing) {
+    if (authState.initializing || (binder.busy && catalogCards.isEmpty())) {
         Box(Modifier.fillMaxSize().background(Navy), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(color = Gold)
         }
@@ -83,7 +83,7 @@ fun CardfolioApp() {
     var detailId by rememberSaveable(userId) { mutableStateOf<String?>(null) }
     val openCard: (String) -> Unit = { detailId = it }
     val screenState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
-    val detail = catalogCards.firstOrNull { it.id == detailId }
+    val detail = detailId?.let { id -> catalogCards.firstOrNull { it.id == id } }
     androidx.activity.compose.BackHandler(enabled = detail != null) { detailId = null }
     Scaffold(
         containerColor = Navy,
@@ -180,7 +180,7 @@ fun DashboardScreen(
     explore: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val byId = cards.associateBy { it.id }
+    val byId = remember(cards) { cards.associateBy { it.id } }
     val collectionCards = collectionIds.mapNotNull { byId[it] }
     val expansionCount = collectionCards.map { it.expansionName }.distinct().size
     val collectionCount = collectionIds.size
@@ -251,7 +251,7 @@ fun DashboardScreen(
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(card.name, color = Color.White, fontWeight = FontWeight.Bold)
-                            Text("${card.expansionCode.removeSuffix("-TG")} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
+                            Text("${card.expansionCode.substringBefore('-')} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
                             Text(card.rarity, color = Gold, fontSize = 11.sp)
                         }
                         Text("IN COLLECTION", color = Gold, fontSize = 9.sp, fontWeight = FontWeight.Bold)

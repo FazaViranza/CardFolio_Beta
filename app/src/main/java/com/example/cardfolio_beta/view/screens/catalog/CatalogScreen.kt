@@ -40,11 +40,12 @@ fun CatalogScreen(
     var selectedExpansion by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("All") }
     var selectedType by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("All") }
     var selectedRarity by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("All") }
-    val expansionOptions = listOf("All") + cards.map { it.expansionName }.distinct()
-    val typeOptions = listOf("All") + cards.flatMap { it.types }.distinct() + cards.map { it.category }.distinct()
-    val rarityOptions = listOf("All") + cards.map { it.rarity }.distinct()
-
-    val filteredCards = cards.matchingCards(searchQuery, selectedExpansion, selectedType, selectedRarity)
+    val expansionOptions = remember(cards) { listOf("All") + cards.map { it.expansionName }.distinct().sorted() }
+    val typeOptions = remember(cards) { listOf("All") + cards.flatMap { it.types }.distinct().sorted() + cards.map { it.category }.distinct() }
+    val rarityOptions = remember(cards) { listOf("All") + cards.map { it.rarity }.distinct().sorted() }
+    val filteredCards = remember(cards, searchQuery, selectedExpansion, selectedType, selectedRarity) {
+        cards.matchingCards(searchQuery, selectedExpansion, selectedType, selectedRarity)
+    }
 
     Column(
         modifier = modifier.fillMaxSize().background(Navy).padding(horizontal = 20.dp)
@@ -106,7 +107,7 @@ fun CatalogScreen(
 }
 
 @Composable
-private fun CatalogFilter(
+internal fun CatalogFilter(
     label: String,
     options: List<String>,
     selected: String,
@@ -149,7 +150,7 @@ private fun CatalogCardItem(card: PokemonCard, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             CardArt(
-                model = card.imageUrl,
+                model = card.imageUrl?.replace("_R_EN.png", "_R_EN_SM.png"),
                 contentDescription = card.name,
                 modifier = Modifier.size(width = 76.dp, height = 106.dp).background(Navy, RoundedCornerShape(8.dp)),
                 contentScale = ContentScale.Fit
@@ -158,7 +159,7 @@ private fun CatalogCardItem(card: PokemonCard, onClick: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(card.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 Spacer(Modifier.height(5.dp))
-                Text("${card.expansionCode.removeSuffix("-TG")} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
+                Text("${card.expansionCode.substringBefore('-')} #${card.printedNumber}", color = MutedText, fontSize = 12.sp)
                 Text(card.category, color = MutedText, fontSize = 12.sp)
                 Text(card.rarity, color = Gold, fontSize = 11.sp)
             }
@@ -193,7 +194,7 @@ fun CardDetailScreen(
         )
         Spacer(Modifier.height(16.dp))
         Text(card.name, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text("${card.expansionName} • ${card.expansionCode.removeSuffix("-TG")} #${card.printedNumber}", color = MutedText)
+        Text("${card.expansionName} • ${card.expansionCode.substringBefore('-')} #${card.printedNumber}", color = MutedText)
         Spacer(Modifier.height(8.dp))
         Text(card.category, color = MutedText)
         if (card.types.isNotEmpty()) Text(card.types.joinToString(), color = Gold)

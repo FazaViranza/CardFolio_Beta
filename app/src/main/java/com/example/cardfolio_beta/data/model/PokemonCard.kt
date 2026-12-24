@@ -13,4 +13,7 @@ data class PokemonCard(
 )
 
 val PokemonCard.printedNumber: String
-    get() = if (expansionCode == "LOR-TG") "TG$cardNumber" else cardNumber.toString()
+    get() {
+        val prefix = expansionCode.substringAfter('-', "")
+        return if (prefix.isNotEmpty() && cardNumber == 0) prefix else "$prefix$cardNumber"
+    }
