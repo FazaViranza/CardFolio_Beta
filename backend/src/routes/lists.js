@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { authenticate } from "../middleware/auth.js";
-import { query } from "../db.js";
+import { pool, query } from "../db.js";
 
 const router = Router();
 router.use(authenticate);
@@ -19,18 +19,41 @@ function listRoutes(table, prefix) {
     } catch (error) { return next(error); }
   });
   r.post("/:cardId", async (req, res, next) => {
+    const params = [req.user.sub, req.params.cardId];
+    let client;
     try {
-      const result = await query(
-        `INSERT INTO ${table} (user_id, card_id) SELECT $1, id FROM pokemon_cards WHERE id = $2
-         ON CONFLICT (user_id, card_id) DO NOTHING RETURNING card_id`,
-        [req.user.sub, req.params.cardId]
-      );
-      if (!result.rowCount) {
-        const exists = await query("SELECT id FROM pokemon_cards WHERE id = $1", [req.params.cardId]);
-        if (!exists.rowCount) return res.status(404).json({ message: "Card not found" });
+      client = await pool.connect();
+      await client.query("BEGIN");
+      // Serialize competing adds for one collector, including requests from other devices.
+      await client.query("SELECT id FROM users WHERE id=$1 FOR UPDATE", [req.user.sub]);
+      const card = await client.query("SELECT id FROM pokemon_cards WHERE id=$1", [req.params.cardId]);
+      if (!card.rowCount) {
+        await client.query("ROLLBACK");
+        return res.status(404).json({ message: "Card not found" });
       }
-      return res.status(200).json({ message: `${prefix} updated` });
-    } catch (error) { return next(error); }
+      if (table === "collection_entries") {
+        await client.query("DELETE FROM wishlist_entries WHERE user_id=$1 AND card_id=$2", params);
+      } else {
+        const owned = await client.query(
+          "SELECT 1 FROM collection_entries WHERE user_id=$1 AND card_id=$2", params
+        );
+        if (owned.rowCount) {
+          await client.query("ROLLBACK");
+          return res.status(409).json({ message: "Card already collected" });
+        }
+      }
+      await client.query(
+        `INSERT INTO ${table} (user_id, card_id) VALUES ($1, $2)
+         ON CONFLICT (user_id, card_id) DO NOTHING`, params
+      );
+      await client.query("COMMIT");
+      return res.json({ message: `${prefix} updated` });
+    } catch (error) {
+      if (client) await client.query("ROLLBACK").catch(() => {});
+      return next(error);
+    } finally {
+      client?.release();
+    }
   });
   r.delete("/:cardId", async (req, res, next) => {
     try {
