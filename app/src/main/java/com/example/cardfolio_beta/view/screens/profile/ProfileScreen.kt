@@ -17,6 +17,7 @@ import com.example.cardfolio_beta.ui.theme.*
 import com.example.cardfolio_beta.view.components.*
 import com.example.cardfolio_beta.viewmodel.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
     state: AuthUiState,
@@ -27,6 +28,7 @@ fun ProfileScreen(
     modifier: Modifier,
 ) {
     val user = state.user ?: return
+    var editing by rememberSaveable(user.id, user.name) { mutableStateOf(false) }
     var name by rememberSaveable(user.name) { mutableStateOf(user.name) }
     var confirm by remember { mutableStateOf(false) }
     var showAll by rememberSaveable { mutableStateOf(false) }
@@ -44,7 +46,10 @@ fun ProfileScreen(
             .fillMaxSize()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(dimensionResource(R.dimen.space_18)),
+            .padding(
+                horizontal = dimensionResource(R.dimen.screen_margin),
+                vertical = dimensionResource(R.dimen.space_18),
+            ),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_16)),
     ) {
         Pearl(Modifier.fillMaxWidth()) {
@@ -67,6 +72,23 @@ fun ProfileScreen(
                     Text(
                         stringResource(R.string.member_since, it.take(10)),
                         color = Slate,
+                        fontSize = textDimension(R.dimen.text_caption),
+                    )
+                }
+                Spacer(Modifier.height(dimensionResource(R.dimen.space_12)))
+                OutlinedButton(
+                    onClick = {
+                        name = user.name
+                        editing = true
+                    },
+                    enabled = !state.loading,
+                ) {
+                    Text(stringResource(R.string.edit_profile))
+                }
+                state.message?.let {
+                    Text(
+                        stringResource(it),
+                        color = Tide,
                         fontSize = textDimension(R.dimen.text_caption),
                     )
                 }
@@ -142,51 +164,81 @@ fun ProfileScreen(
                     )
                 }
         }
-        Pearl(Modifier.fillMaxWidth()) {
-            Text(
-                stringResource(R.string.edit_profile),
-                fontWeight = FontWeight.Bold,
-                fontSize = textDimension(R.dimen.text_section),
-                color = Ink,
-            )
-            Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
-            OutlinedTextField(
-                name,
-                { name = it },
-                Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.display_name)) },
-                singleLine = true,
-                shape = RoundedCornerShape(dimensionResource(R.dimen.radius_16)),
-                isError = name.trim().length !in 2..60,
-            )
-            state.message?.let {
-                Text(
-                    stringResource(it),
-                    color = Tide,
-                    fontSize = textDimension(R.dimen.text_secondary),
-                )
-            }
-            state.error?.let {
-                Text(
-                    stringResource(it),
-                    color = Berry,
-                    fontSize = textDimension(R.dimen.text_secondary),
-                )
-            }
-            Spacer(Modifier.height(dimensionResource(R.dimen.space_12)))
-            Action(
-                if (state.loading) stringResource(R.string.saving)
-                else stringResource(R.string.save_changes),
-                { onSave(name.trim()) },
-                !state.loading && name.trim().length in 2..60 && name.trim() != user.name,
-            )
-        }
         TextButton(
             onClick = { confirm = true },
             enabled = !state.loading,
             modifier = Modifier.align(Alignment.CenterHorizontally),
         ) {
             Text(stringResource(R.string.sign_out), color = Berry)
+        }
+    }
+    if (editing) {
+        val trimmed = name.trim()
+        val valid = trimmed.length in 2..60
+        ModalBottomSheet(
+            onDismissRequest = { if (!state.loading) editing = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = MaterialTheme.colorScheme.surface,
+        ) {
+            Column(
+                Modifier.fillMaxWidth()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = dimensionResource(R.dimen.screen_margin)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_16)),
+            ) {
+                Text(
+                    stringResource(R.string.edit_name),
+                    fontSize = textDimension(R.dimen.text_section),
+                    fontWeight = FontWeight.Bold,
+                    color = Ink,
+                )
+                Avatar(
+                    trimmed.ifEmpty { user.name },
+                    Modifier.size(dimensionResource(R.dimen.avatar_profile)),
+                )
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !state.loading,
+                    label = { Text(stringResource(R.string.display_name)) },
+                    singleLine = true,
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.radius_16)),
+                    isError = !valid,
+                    supportingText = {
+                        Row(Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.name_hint), Modifier.weight(1f))
+                            Text(stringResource(R.string.name_counter, trimmed.length))
+                        }
+                    },
+                    trailingIcon = {
+                        if (name.isNotEmpty()) {
+                            TextButton(onClick = { name = "" }, enabled = !state.loading) {
+                                Text(stringResource(R.string.clear))
+                            }
+                        }
+                    },
+                )
+                state.error?.let {
+                    Text(
+                        stringResource(it),
+                        color = Berry,
+                        fontSize = textDimension(R.dimen.text_secondary),
+                    )
+                }
+                Action(
+                    if (state.loading) stringResource(R.string.saving)
+                    else stringResource(R.string.save_changes),
+                    { onSave(trimmed) },
+                    !state.loading && valid && trimmed != user.name,
+                )
+                TextButton(onClick = { editing = false }, enabled = !state.loading) {
+                    Text(stringResource(R.string.cancel))
+                }
+                Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
+            }
         }
     }
     if (confirm)
