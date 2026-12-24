@@ -89,7 +89,7 @@
     <string name="member_since">Member since %1$s</string>
     <string name="set_count">"%1$d / %2$d  ›"</string>
     <string name="count">%1$d</string>
-    <string name="restore_failed">Could not restore your session. Sign in or try the demo.</string>
+    <string name="restore_failed">Could not restore your session. Please sign in again.</string>
     <string name="invalid_login">Email or password is incorrect.</string>
     <string name="email_taken">Email already registered. Try signing in.</string>
     <string name="invalid_signup">Check your name, email and password.</string>
@@ -131,4 +131,11 @@
     <string name="name_hint">Use 2–60 characters</string>
     <string name="name_counter">%1$d / 60</string>
     <string name="edit_name">Edit name</string>
+    <string name="appearance">Appearance</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="dark_palette">Midnight navy and gold</string>
+    <string name="light_palette">Pearl white and teal</string>
+    <string name="missing_card_title">Card not found</string>
+    <string name="missing_card_body">This card is no longer in the catalog.</string>
+    <string name="catalog_summary">%1$s · %2$s</string>
 </resources>
