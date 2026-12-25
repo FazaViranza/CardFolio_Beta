@@ -1,14 +1,14 @@
-package com.example.cardfolio_beta.viewmodel
+package com.example.cardfolio.viewmodel
 
 import android.app.Application
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.remote.ApiClient
-import com.example.cardfolio_beta.data.remote.ApiUser
-import com.example.cardfolio_beta.data.remote.TokenStore
-import com.example.cardfolio_beta.data.repository.AuthRepository
+import com.example.cardfolio.R
+import com.example.cardfolio.data.remote.ApiClient
+import com.example.cardfolio.data.remote.ApiUser
+import com.example.cardfolio.data.remote.TokenStore
+import com.example.cardfolio.data.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -114,7 +114,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 val updated =
                     api.updateProfile(
-                            com.example.cardfolio_beta.data.remote.UpdateProfileRequest(name.trim())
+                            com.example.cardfolio.data.remote.UpdateProfileRequest(name.trim())
                         )
                         .user
                 _state.value =
