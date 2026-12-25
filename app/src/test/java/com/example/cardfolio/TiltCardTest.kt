@@ -1,8 +1,8 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntSize
-import com.example.cardfolio_beta.view.components.dragTilt
+import com.example.cardfolio.view.components.dragTilt
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
