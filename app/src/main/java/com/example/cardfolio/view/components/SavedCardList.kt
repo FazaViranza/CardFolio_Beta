@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.view.components
+package com.example.cardfolio.view.components
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.*
@@ -19,15 +19,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.catalog.ANY_FILTER
-import com.example.cardfolio_beta.data.catalog.Grouping
-import com.example.cardfolio_beta.data.catalog.byCardNumber
-import com.example.cardfolio_beta.data.catalog.groupedBy
-import com.example.cardfolio_beta.data.catalog.matchingCards
-import com.example.cardfolio_beta.data.model.*
-import com.example.cardfolio_beta.ui.theme.*
-import com.example.cardfolio_beta.viewmodel.BinderState
+import com.example.cardfolio.R
+import com.example.cardfolio.data.catalog.ANY_FILTER
+import com.example.cardfolio.data.catalog.Grouping
+import com.example.cardfolio.data.catalog.byCardNumber
+import com.example.cardfolio.data.catalog.groupedBy
+import com.example.cardfolio.data.catalog.matchingCards
+import com.example.cardfolio.data.model.*
+import com.example.cardfolio.ui.theme.*
+import com.example.cardfolio.viewmodel.BinderState
 
 enum class Shelf(@StringRes val title: Int, @StringRes val empty: Int) {
     Catalog(R.string.catalog, R.string.empty_catalog),
