@@ -48,7 +48,16 @@ Status di atas mencatat implementasi. Pengujian antarmuka di perangkat, sinkroni
 - Cache per akun menggunakan SharedPreferences dengan daftar ID berformat JSON. Aplikasi tidak menggunakan Room.
 - Coil memuat gambar dari [Limitless](https://limitlesstcg.com/cards). Katalog lokal menggabungkan [Delta Reign](app/src/main/java/com/example/cardfolio/data/catalog/DeltaReignCatalog.kt) dan [data ekspansi](app/src/main/assets/expansions.tsv).
 
-Hasil 25 Desember 2026 — build debug berhasil, 14 dari 14 unit test lulus, dan tes antarmuka berhasil dikompilasi. Tes antarmuka belum dijalankan di emulator.
+Hasil pengujian lokal Android 17 dengan fixture admin sementara menunjukkan 14/14 unit test dan 9/9 tes instrumentasi lulus. Lihat [audit lima fitur CRUDS](AUDIT_CRUDS.md) untuk alur demonstrasi dan batasan.
+
+Jika 10.0.2.2 mengalami timeout, gunakan pemetaan ADB berikut untuk build debug. Ulangi pemetaan setelah emulator dimulai ulang.
+
+```powershell
+adb reverse tcp:4000 tcp:4000
+.\gradlew.bat "-PCARDFOLIO_API_BASE_URL=http://127.0.0.1:4000/" :app:installDebug
+```
+
+AdminFlowTest hanya berjalan dengan API tes terisolasi pada 127.0.0.1 port 14613 melalui adb reverse. Siapkan akun sementara di database tes dengan role admin, email berupa ID uji acak di domain example.org dan kata sandi sementara sesuai ID uji. Berikan ID tersebut melalui android.testInstrumentationRunnerArguments.trial dan gunakan kunci JWT terpisah. Hapus akun sementara setelah tes. Jangan gunakan kredensial aplikasi.
 
 Perintah untuk Windows dari root repository mobile
 
