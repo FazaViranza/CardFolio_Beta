@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
 import org.junit.Test
 
