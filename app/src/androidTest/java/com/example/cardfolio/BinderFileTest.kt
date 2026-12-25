@@ -21,8 +21,11 @@ class BinderFileTest {
         assertEquals(listOf("b", "a"), reopen().first.toList())
         assertEquals(setOf("c"), reopen().second)
         assertTrue(CardListRepository(context, id - 1).load().first.isEmpty())
-        CardListRepository(context, id).save(setOf("d"), emptySet())
+        CardListRepository(context, id).save(setOf("d"), emptySet(), mapOf("d" to "signed"))
+        assertEquals("signed", reopen().notes["d"])
+        assertTrue(CardListRepository(context, id - 1).load().notes.isEmpty())
         file.writeText("{")
         assertEquals(setOf("d"), reopen().first)
+        assertEquals("signed", reopen().notes["d"])
     }
 }
