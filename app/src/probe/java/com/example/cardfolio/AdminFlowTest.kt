@@ -5,14 +5,14 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
-import org.junit.Assume.assumeTrue
+
 
 class AdminFlowTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
     @Test fun manageTemporaryCatalog() {
         val args = InstrumentationRegistry.getArguments()
-        assumeTrue(BuildConfig.CARDFOLIO_API_BASE_URL == "http://127.0.0.1:14613/" && args.containsKey("trial"))
+        check(BuildConfig.CARDFOLIO_API_BASE_URL == "http://127.0.0.1:14613/" && args.containsKey("trial"))
         val trial = requireNotNull(args.getString("trial"))
         val code = "QA" + trial.take(6)
         fun text(id: Int) = ui.activity.getString(id)
