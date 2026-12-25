@@ -264,6 +264,7 @@ fun CardfolioApp(dark: Boolean, onThemeChange: (Boolean) -> Unit) {
                 }
                 composable(PROFILE) {
                     ProfileScreen(
+                        refresh = cardfolioViewModel::sync,
                         state = authState,
                         binder = binder,
                         explore = explore,
