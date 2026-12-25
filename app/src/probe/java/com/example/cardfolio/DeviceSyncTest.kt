@@ -7,14 +7,14 @@ import com.example.cardfolio.viewmodel.CardfolioViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
-import org.junit.Assume.assumeTrue
+
 import org.junit.Test
 
 class DeviceSyncTest {
     @Test fun exchangeChanges() {
         val args = InstrumentationRegistry.getArguments()
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as Application
-        assumeTrue(app.packageName.endsWith(".syncprobe") && args.containsKey("phase"))
+        check(app.packageName.endsWith(".syncprobe") && args.containsKey("phase"))
         val trial = requireNotNull(args.getString("trial"))
         val phase = args.getString("phase")
         val store = TokenStore(app)
