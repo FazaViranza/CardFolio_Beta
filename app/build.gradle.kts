@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -11,6 +13,9 @@ android {
 
     defaultConfig {
         applicationId = "com.example.cardfolio"
+        if (providers.gradleProperty("CARDFOLIO_SYNC_PROBE").orNull == "true") {
+            applicationIdSuffix = ".syncprobe"
+        }
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -37,7 +42,19 @@ android {
 
     val cardfolioApiUrl = providers.gradleProperty("CARDFOLIO_API_BASE_URL")
         .orElse("http://10.0.2.2:4000/")
-    defaultConfig.buildConfigField("String", "CARDFOLIO_API_BASE_URL", "\"${cardfolioApiUrl.get()}\"")
+    val endpoint = URI(cardfolioApiUrl.get())
+    require(endpoint.host != null && endpoint.userInfo == null && endpoint.query == null &&
+        endpoint.fragment == null && endpoint.path.endsWith("/") &&
+        (endpoint.scheme == "https" ||
+            (endpoint.scheme == "http" && endpoint.host in setOf("10.0.2.2", "127.0.0.1")))) {
+        "Use an HTTPS API base URL ending in / or a local emulator endpoint"
+    }
+    if (endpoint.scheme == "https") {
+        // Keep sessions and local account caches separate from the development database.
+        defaultConfig.applicationIdSuffix = if (providers.gradleProperty("CARDFOLIO_SYNC_PROBE").orNull == "true")
+            ".cloud.syncprobe" else ".cloud"
+    }
+    defaultConfig.buildConfigField("String", "CARDFOLIO_API_BASE_URL", "\"$endpoint\"")
 }
 
 
