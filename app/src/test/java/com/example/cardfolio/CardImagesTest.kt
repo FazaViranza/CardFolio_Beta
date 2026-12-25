@@ -1,8 +1,8 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
-import com.example.cardfolio_beta.data.catalog.deltaReignCards
-import com.example.cardfolio_beta.data.model.loadCardImages
-import com.example.cardfolio_beta.data.model.thumbnailUrl
+import com.example.cardfolio.data.catalog.deltaReignCards
+import com.example.cardfolio.data.model.loadCardImages
+import com.example.cardfolio.data.model.thumbnailUrl
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
