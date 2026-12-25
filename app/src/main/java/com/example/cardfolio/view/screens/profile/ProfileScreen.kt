@@ -22,6 +22,7 @@ import com.example.cardfolio.viewmodel.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
+    refresh: () -> Unit,
     state: AuthUiState,
     binder: BinderState,
     explore: (String) -> Unit,
@@ -195,6 +196,9 @@ fun ProfileScreen(
                         else pluralStringResource(R.plurals.show_sets, progress.size, progress.size)
                     )
                 }
+        }
+        if (user.id != 0L && user.role == "admin") {
+            Administration(user.id, binder, refresh)
         }
         TextButton(
             onClick = { confirm = true },
