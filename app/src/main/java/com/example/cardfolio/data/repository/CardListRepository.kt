@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.data.repository
+package com.example.cardfolio.data.repository
 
 import android.content.Context
 import org.json.JSONArray
