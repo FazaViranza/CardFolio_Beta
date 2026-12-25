@@ -19,30 +19,36 @@ class CardListRepository(context: Context, accountId: Long) {
         }
     }
 
+    data class Snapshot(val first: Set<String>, val second: Set<String>, val notes: Map<String, String>)
+
     @Synchronized
-    fun load(): Pair<Set<String>, Set<String>> {
+    fun load(): Snapshot {
+        fun notes(obj: JSONObject?) = obj?.keys()?.asSequence()?.associateWith { obj.getString(it) }.orEmpty()
         fun ids(rows: JSONArray) = (0 until rows.length()).map { rows.getString(it) }.toSet()
         return runCatching {
             val json = JSONObject(file.readFully().decodeToString())
-            ids(json.getJSONArray("owned")) to ids(json.getJSONArray("wanted"))
+            Snapshot(ids(json.getJSONArray("owned")), ids(json.getJSONArray("wanted")), notes(json.optJSONObject("notes")))
         }.getOrElse {
             fun legacy(key: String) = runCatching {
                 ids(JSONArray(prefs.getString(key, "[]") ?: "[]"))
             }.getOrDefault(emptySet())
             val owned = legacy("owned")
             val wanted = legacy("wanted") - owned
-            save(owned, wanted)
-            owned to wanted
+            val restored = runCatching { notes(JSONObject(prefs.getString("notes", "{}") ?: "{}")) }
+                .getOrDefault(emptyMap())
+            save(owned, wanted, restored)
+            Snapshot(owned, wanted, restored)
         }
     }
 
     @Synchronized
-    fun save(owned: Set<String>, wanted: Set<String>) {
+    fun save(owned: Set<String>, wanted: Set<String>, notes: Map<String, String> = emptyMap()) {
+        val memo = JSONObject(notes)
         val cards = JSONArray(owned)
         val wishes = JSONArray(wanted - owned)
         prefs.edit().putString("owned", cards.toString())
-            .putString("wanted", wishes.toString()).apply()
-        val data = JSONObject().put("owned", cards).put("wanted", wishes)
+            .putString("wanted", wishes.toString()).putString("notes", memo.toString()).apply()
+        val data = JSONObject().put("owned", cards).put("wanted", wishes).put("notes", memo)
         try {
             val stream = file.startWrite()
             try {
