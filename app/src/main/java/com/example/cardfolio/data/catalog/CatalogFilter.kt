@@ -1,7 +1,7 @@
-package com.example.cardfolio_beta.data.catalog
+package com.example.cardfolio.data.catalog
 
-import com.example.cardfolio_beta.data.model.PokemonCard
-import com.example.cardfolio_beta.data.model.printedNumber
+import com.example.cardfolio.data.model.PokemonCard
+import com.example.cardfolio.data.model.printedNumber
 
 // Stable query sentinel. The translated label is resolved only by the UI.
 const val ANY_FILTER = "All"
