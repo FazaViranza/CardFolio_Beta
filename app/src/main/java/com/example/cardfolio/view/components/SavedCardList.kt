@@ -185,6 +185,16 @@ fun SavedCardList(
                     )
                 },
             )
+            if (catalog) {
+                SavedFilters(state.ownerId, search, set, type, rarity, status.name, sort.name) { row ->
+                    search = row.query
+                    set = row.expansion
+                    type = row.type
+                    rarity = row.rarity
+                    status = Option.entries.find { it.name == row.status } ?: Option.All
+                    sort = Option.entries.find { it.name == row.sort } ?: Option.Number
+                }
+            }
             Picker(
                 stringResource(R.string.sort_by),
                 stringResource(R.string.sort),
