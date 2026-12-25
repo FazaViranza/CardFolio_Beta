@@ -26,7 +26,11 @@ internal suspend fun <T : Any> loadCardImages(
     val preview = launch {
         if (previewUrl != url) fetchImage(previewUrl, fetch)?.let(display)
     }
-    val image = fetchImage(url, fetch)
+    val image = fetchImage(url, fetch) ?: if (previewUrl == null && url != null &&
+        url.startsWith(CDN) && url.endsWith("_R_EN_SM.png")
+    ) {
+        fetchImage(url.removeSuffix("_SM.png") + ".png", fetch)
+    } else null
     if (image != null) {
         preview.cancelAndJoin()
         display(image)
