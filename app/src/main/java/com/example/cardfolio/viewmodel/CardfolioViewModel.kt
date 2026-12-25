@@ -53,14 +53,16 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
         if (account == id) return
         close()
         account = id
-        cache = CardListRepository(getApplication<Application>(), id)
+        val context = getApplication<Application>()
         current.value = BinderState(cards = emptyList(), busy = true)
         task =
             viewModelScope.launch {
                 val cards = bundled.await()
                 ensureActive()
-                val owned = cache.collection()
-                current.value = BinderState(cards, owned, cache.wishlist() - owned)
+                val repository = withContext(Dispatchers.IO) { CardListRepository(context, id) }
+                cache = repository
+                val (owned, wanted) = withContext(Dispatchers.IO) { repository.load() }
+                current.value = BinderState(cards, owned, wanted - owned)
                 if (id != 0L) sync()
             }
     }
@@ -88,7 +90,8 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
                 try {
                     val result = action()
                     ensureActive()
-                    cache.save(result.owned, result.wanted)
+                    val repository = cache
+                    withContext(Dispatchers.IO) { repository.save(result.owned, result.wanted) }
                     current.value = result.copy(busy = false)
                 } catch (e: CancellationException) {
                     throw e
