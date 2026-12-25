@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.ui.theme
+package com.example.cardfolio.ui.theme
 
 import androidx.annotation.DimenRes
 import androidx.annotation.FractionRes
