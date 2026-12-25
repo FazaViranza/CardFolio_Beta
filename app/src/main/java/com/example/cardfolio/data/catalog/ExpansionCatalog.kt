@@ -1,6 +1,6 @@
-package com.example.cardfolio_beta.data.catalog
+package com.example.cardfolio.data.catalog
 
-import com.example.cardfolio_beta.data.model.PokemonCard
+import com.example.cardfolio.data.model.PokemonCard
 
 /** Shared TSV columns: ID, expansion name, card name, category, element, rarity. */
 fun parseExpansionCard(line: String): PokemonCard {
