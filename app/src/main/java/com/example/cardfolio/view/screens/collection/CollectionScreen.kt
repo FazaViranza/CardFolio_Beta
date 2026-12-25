@@ -1,9 +1,9 @@
-package com.example.cardfolio_beta.view.screens.collection
+package com.example.cardfolio.view.screens.collection
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.cardfolio_beta.view.components.*
-import com.example.cardfolio_beta.viewmodel.BinderState
+import com.example.cardfolio.view.components.*
+import com.example.cardfolio.viewmodel.BinderState
 
 @Composable
 fun CollectionScreen(
