@@ -1,15 +1,15 @@
-package com.example.cardfolio_beta.viewmodel
+package com.example.cardfolio.viewmodel
 
 import android.app.Application
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.catalog.deltaReignCards
-import com.example.cardfolio_beta.data.catalog.parseExpansionCard
-import com.example.cardfolio_beta.data.model.PokemonCard
-import com.example.cardfolio_beta.data.remote.*
-import com.example.cardfolio_beta.data.repository.CardListRepository
+import com.example.cardfolio.R
+import com.example.cardfolio.data.catalog.deltaReignCards
+import com.example.cardfolio.data.catalog.parseExpansionCard
+import com.example.cardfolio.data.model.PokemonCard
+import com.example.cardfolio.data.remote.*
+import com.example.cardfolio.data.repository.CardListRepository
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
