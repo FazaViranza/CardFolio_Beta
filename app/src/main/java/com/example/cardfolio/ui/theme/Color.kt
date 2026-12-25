@@ -1,10 +1,10 @@
-package com.example.cardfolio_beta.ui.theme
+package com.example.cardfolio.ui.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
-import com.example.cardfolio_beta.R
+import com.example.cardfolio.R
 
 val Ink: Color
     @Composable get() = colorResource(R.color.ink)
