@@ -1,11 +1,11 @@
-package com.example.cardfolio_beta.data.repository
+package com.example.cardfolio.data.repository
 
-import com.example.cardfolio_beta.data.remote.ApiClient
-import com.example.cardfolio_beta.data.remote.AuthRequest
-import com.example.cardfolio_beta.data.remote.CardfolioApi
-import com.example.cardfolio_beta.data.remote.LogoutRequest
-import com.example.cardfolio_beta.data.remote.RefreshRequest
-import com.example.cardfolio_beta.data.remote.TokenStore
+import com.example.cardfolio.data.remote.ApiClient
+import com.example.cardfolio.data.remote.AuthRequest
+import com.example.cardfolio.data.remote.CardfolioApi
+import com.example.cardfolio.data.remote.LogoutRequest
+import com.example.cardfolio.data.remote.RefreshRequest
+import com.example.cardfolio.data.remote.TokenStore
 
 class AuthRepository(
     private val api: CardfolioApi,
