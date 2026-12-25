@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.view.screens.auth
+package com.example.cardfolio.view.screens.auth
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -14,11 +14,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.*
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.catalog.deltaReignCards
-import com.example.cardfolio_beta.ui.theme.*
-import com.example.cardfolio_beta.view.components.*
-import com.example.cardfolio_beta.viewmodel.AuthUiState
+import com.example.cardfolio.R
+import com.example.cardfolio.data.catalog.deltaReignCards
+import com.example.cardfolio.ui.theme.*
+import com.example.cardfolio.view.components.*
+import com.example.cardfolio.viewmodel.AuthUiState
 
 @Composable
 fun AuthScreen(
@@ -147,7 +147,7 @@ fun AuthScreen(
                 )
             }
         }
-        if (com.example.cardfolio_beta.BuildConfig.DEBUG) {
+        if (com.example.cardfolio.BuildConfig.DEBUG) {
             Spacer(Modifier.height(dimensionResource(R.dimen.space_14)))
             OutlinedButton(
                 onClick = onDemo,
