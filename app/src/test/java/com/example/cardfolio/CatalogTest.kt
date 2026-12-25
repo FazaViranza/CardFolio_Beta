@@ -1,8 +1,8 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
-import com.example.cardfolio_beta.data.catalog.deltaReignCards
-import com.example.cardfolio_beta.data.catalog.matchingCards
-import com.example.cardfolio_beta.data.catalog.parseExpansionCard
+import com.example.cardfolio.data.catalog.deltaReignCards
+import com.example.cardfolio.data.catalog.matchingCards
+import com.example.cardfolio.data.catalog.parseExpansionCard
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -34,7 +34,7 @@ class CatalogTest {
     }
 
     @Test fun expansionsHaveDistinctNumbersAndGalleryIds() {
-        val source = java.io.File("../backend/data/sets/expansions.tsv")
+        val source = java.io.File("src/main/assets/expansions.tsv")
         val all = cards + source.readLines().map(::parseExpansionCard)
         assertEquals(5447, all.distinctBy { it.id }.size)
         assertEquals(5447, all.distinctBy { it.expansionCode to it.cardNumber }.size)
