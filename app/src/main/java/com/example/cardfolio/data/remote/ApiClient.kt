@@ -1,6 +1,6 @@
-package com.example.cardfolio_beta.data.remote
+package com.example.cardfolio.data.remote
 
-import com.example.cardfolio_beta.BuildConfig
+import com.example.cardfolio.BuildConfig
 import com.google.gson.Gson
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
