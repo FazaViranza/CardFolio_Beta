@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -20,10 +20,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
-import com.example.cardfolio_beta.data.catalog.ANY_FILTER
-import com.example.cardfolio_beta.ui.theme.*
-import com.example.cardfolio_beta.view.components.*
-import com.example.cardfolio_beta.viewmodel.BinderState
+import com.example.cardfolio.data.catalog.ANY_FILTER
+import com.example.cardfolio.ui.theme.*
+import com.example.cardfolio.view.components.*
+import com.example.cardfolio.viewmodel.BinderState
 import kotlinx.coroutines.launch
 
 @Composable
