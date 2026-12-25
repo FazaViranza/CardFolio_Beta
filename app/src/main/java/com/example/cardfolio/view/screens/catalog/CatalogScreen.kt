@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.view.screens.catalog
+package com.example.cardfolio.view.screens.catalog
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -13,12 +13,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.model.PokemonCard
-import com.example.cardfolio_beta.data.model.thumbnailUrl
-import com.example.cardfolio_beta.ui.theme.*
-import com.example.cardfolio_beta.view.components.*
-import com.example.cardfolio_beta.viewmodel.BinderState
+import com.example.cardfolio.R
+import com.example.cardfolio.data.model.PokemonCard
+import com.example.cardfolio.data.model.thumbnailUrl
+import com.example.cardfolio.ui.theme.*
+import com.example.cardfolio.view.components.*
+import com.example.cardfolio.viewmodel.BinderState
 
 @Composable
 fun CatalogScreen(
