@@ -4,14 +4,13 @@ plugins {
 }
 
 android {
-    sourceSets.getByName("main").assets.srcDir(rootProject.file("backend/data/sets"))
-    namespace = "com.example.cardfolio_beta"
+    namespace = "com.example.cardfolio"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.cardfolio_beta"
+        applicationId = "com.example.cardfolio"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
