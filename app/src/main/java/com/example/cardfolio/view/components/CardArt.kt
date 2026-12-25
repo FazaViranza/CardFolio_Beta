@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.view.components
+package com.example.cardfolio.view.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -25,10 +25,10 @@ import coil.imageLoader
 import coil.request.ImageRequest
 import coil.request.SuccessResult
 import coil.size.Size
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.model.loadCardImages
-import com.example.cardfolio_beta.ui.theme.Prism
-import com.example.cardfolio_beta.ui.theme.textDimension
+import com.example.cardfolio.R
+import com.example.cardfolio.data.model.loadCardImages
+import com.example.cardfolio.ui.theme.Prism
+import com.example.cardfolio.ui.theme.textDimension
 
 internal class CardImageState {
     var bitmap by mutableStateOf<ImageBitmap?>(null)
