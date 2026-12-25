@@ -17,6 +17,7 @@ data class BinderState(
     val cards: List<PokemonCard> = deltaReignCards,
     val owned: Set<String> = emptySet(),
     val wanted: Set<String> = emptySet(),
+    val ownerId: Long = 0,
     val notes: Map<String, String> = emptyMap(),
     val busy: Boolean = false,
     @StringRes val error: Int? = null,
@@ -63,7 +64,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
                 val repository = withContext(Dispatchers.IO) { CardListRepository(context, id) }
                 cache = repository
                 val (owned, wanted, notes) = withContext(Dispatchers.IO) { repository.load() }
-                current.value = BinderState(cards, owned, wanted - owned, notes)
+                current.value = BinderState(cards, owned, wanted - owned, id, notes)
                 if (id != 0L) sync()
             }
     }
@@ -83,7 +84,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
             val wanted = wishlist.map { it.id }.toSet()
             val notes = (wishlist + collection).associate { it.id to it.note.orEmpty() }
                 .filterValues { it.isNotEmpty() }
-            BinderState(cards, owned, wanted - owned, notes)
+            BinderState(cards, owned, wanted - owned, requireNotNull(account), notes)
         }
     }
 
