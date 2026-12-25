@@ -9,7 +9,16 @@ import retrofit2.http.PATCH
 import retrofit2.http.Path
 import retrofit2.http.Query
 
+data class EntryNote(val note: String)
+
 interface CardfolioApi {
+    @PATCH("api/{list}/{cardId}")
+    suspend fun updateNote(
+        @Path("list") list: String,
+        @Path("cardId") cardId: String,
+        @Body request: EntryNote
+    ): EntryNote
+
     @POST("api/auth/register")
     suspend fun register(@Body request: AuthRequest): AuthResponse
 
