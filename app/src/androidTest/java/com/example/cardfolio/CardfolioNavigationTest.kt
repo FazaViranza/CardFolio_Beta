@@ -76,6 +76,61 @@ class CardfolioNavigationTest {
     }
 
     @Test
+    fun saveFindEditApplyAndDeleteFilter() {
+        openDemo()
+        ui.onNodeWithText(label(R.string.profile)).performClick()
+        ui.onNodeWithText(label(R.string.manage_cards)).assertDoesNotExist()
+        ui.onNodeWithText(label(R.string.catalog)).performClick()
+        val input = ui.onNode(hasSetTextAction())
+        input.performTextInput("DLR-008")
+        fun tap(id: Int) {
+            val node = ui.onNode(hasText(label(id)) and hasClickAction())
+            ui.waitUntil(10000) { runCatching { node.assertIsEnabled() }.isSuccess }
+            node.performClick()
+        }
+        fun fill(text: String) {
+            ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog())).performTextReplacement(text)
+        }
+        tap(R.string.saved_filters)
+        tap(R.string.save_filter)
+        fill("My deck")
+        tap(R.string.save_changes)
+        tap(R.string.manage_close)
+        input.performTextReplacement("Pikachu")
+        tap(R.string.saved_filters)
+        tap(R.string.manage_edit)
+        fill("Newest")
+        ui.onNode(isToggleable() and hasAnyAncestor(isDialog())).performClick()
+        tap(R.string.save_changes)
+        awaitText(R.string.manage_apply)
+        fill("unknown")
+        ui.onNodeWithText("Newest").assertDoesNotExist()
+        fill("new")
+        tap(R.string.manage_apply)
+        input.assertTextContains("Pikachu")
+        tap(R.string.saved_filters)
+        tap(R.string.manage_delete)
+        tap(R.string.manage_delete)
+        awaitText(R.string.manage_empty)
+        ui.onNodeWithText("Newest").assertDoesNotExist()
+    }
+
+    @Test
+    fun searchPersonalLists() {
+        openDemo()
+        ui.onNodeWithText(label(R.string.catalog)).performClick()
+        for ((tab, id) in listOf(R.string.collection to "LOR-TG5", R.string.wishlist to "DLR-140")) {
+            ui.onNodeWithText(label(tab)).performClick()
+            val field = ui.onNode(hasSetTextAction())
+            field.performTextReplacement("zzzz-not-a-card")
+            awaitText(R.string.no_matches)
+            field.performTextReplacement(id)
+            ui.onNodeWithText(label(R.string.no_matches)).assertDoesNotExist()
+            field.assertTextContains(id)
+        }
+    }
+
+    @Test
     fun appearanceSwitchUpdatesProfileAndKeepsDestination() {
         openDemo()
         ui.onNodeWithText(label(R.string.profile)).performClick()
