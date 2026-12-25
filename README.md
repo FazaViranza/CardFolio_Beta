@@ -1,40 +1,105 @@
 # CardFolio
 
-An Android binder for physical Pokémon TCG cards, built with Kotlin, Jetpack Compose and an Express + PostgreSQL API.
+Aplikasi Android untuk mendata koleksi kartu Pokémon TCG fisik. Kolektor dapat mencari kartu, mencatat kartu yang dimiliki, menyusun wishlist, dan memantau kelengkapan setiap ekspansi.
 
-## Try the app
+**Nofila Faza Viranza · 0132 · Kelas C**
+Pengembangan Aplikasi Mobile 2026 · Universitas Muhammadiyah Yogyakarta
 
-Open the project in Android Studio with JDK 25 and Android SDK 37.0. Run the app on Android 7.0 or later and tap **Try demo**. Ten collected cards and two wishlist entries are included on first use. Changes to the demo name, collection and wishlist stay on that device. Sign out to return to the login screen. Demo data stays separate from API accounts.
+[Repository API](https://github.com/FazaViranza/0132_API_CardFolio) · [Riwayat mobile](https://github.com/FazaViranza/0132_CardFolio/commits/master/) · [Progres mingguan](#4-progres-mingguan)
 
-- Home shows catalog progress, recently collected cards and wishlist totals.
-- Collection displays five cards across. Tap for details and removal. Select a set to sort by printed number, or use All for newest first.
-- Catalog supports name, number, ID, expansion, type, category and rarity filters.
-- Open a card from Home, Catalog, Collection or Wishlist. Use the buttons to add or remove it. Each list tracks distinct cards.
-- Profile shows account details and counts. The display name is editable.
+## 1. Ruang lingkup dan status fitur
 
-The bundled English catalog covers 5,447 cards across 27 physical expansions from Lost Origin through Delta Reign. It includes Trainer Gallery, Galarian Gallery and the 30th Celebration variants. Standalone promo and energy series are excluded. Printed identifiers like #TG5, #GG1, #CC11 and #G distinguish subsets from numbered cards. The expansion dropdown is alphabetical.
+Acuan pengembangan adalah **CARDFOLIO-SRS-v0.1** tertanggal 29 November 2026. CardFolio berfokus pada pencatatan koleksi fisik. Katalog bersama memuat 5.447 kartu dari 27 ekspansi berbahasa Inggris, dari Lost Origin sampai Delta Reign. Setiap akun memiliki koleksi dan wishlist sendiri.
 
-The Android app and PostgreSQL seed share backend/data/sets/expansions.tsv alongside the original Delta Reign checklist. Each row contains the ID, expansion, name, category, comma-separated elements and rarity. The [Limitless set list](https://limitlesstcg.com/cards) supplies the additional English checklists and image paths. For 30th Celebration the detailed list contains 191 distinct image IDs including three lettered Mew variants. The overview reports 190. Missing rarity values are shown as Unlisted.
+| Modul SRS | Fitur yang sudah diimplementasikan |
+| --- | --- |
+| AUTH | Registrasi, login, validasi input, akses JWT, pembaruan sesi, rotasi refresh token dan logout |
+| CAT | Pencarian nama, ID atau nomor kartu, filter ekspansi, tipe, rarity dan kepemilikan, serta pengurutan terpisah |
+| DET | Nomor, ekspansi, kategori, rarity, gambar, tampilan layar penuh, efek miring saat digeser dan pesan kartu tidak ditemukan |
+| COL | Tambah, tampilkan, cari dan hapus kartu. Lima kartu per baris dengan pengelompokan awal menurut rarity |
+| WIS | Tambah, tampilkan, cari dan hapus kartu. Kartu yang diperoleh otomatis keluar dari wishlist |
+| DASH | Jumlah koleksi dan wishlist, kartu terbaru, progres ekspansi serta pintasan navigasi |
+| PRO | Informasi akun, perubahan nama, statistik dan pilihan tema navy–emas atau terang |
 
-For an existing server run `npm run seed` in backend, or rebuild Docker Compose as below. Existing collections are preserved. Coil loads artwork over HTTPS from the Limitless CDN. Uncached art requires internet. An initials tile appears if a download fails.
+Status di atas mencatat implementasi. Pengujian antarmuka di perangkat, sinkronisasi antarperangkat, dan koneksi ke API produksi melalui HTTPS belum diverifikasi. Lima fitur dengan operasi Create, Read, Update, Delete, Search lengkap belum dapat dinyatakan terpenuhi. Collection dan Wishlist saat ini mengubah keanggotaan kartu melalui tambah dan hapus.
 
-## Run with accounts on an Android Studio emulator
+## 2. Menjalankan aplikasi
 
-Install Docker Desktop and Node.js 20+ on the host. From the project root run
+1. Buka repository ini di Android Studio dengan JDK 25 dan Android SDK 37.0. Batas minimum perangkat adalah Android 7.0 (API 24).
+2. Jalankan Gradle Sync lalu pilih varian debug. Katalog bawaan tersedia di repository mobile sehingga build tidak memerlukan checkout API.
+3. Untuk mencoba tanpa server, pilih **Try demo**. Saat pertama kali dibuka, akun demo berisi 10 kartu koleksi dan dua entri wishlist. Perubahan demo tersimpan di perangkat. Gambar yang belum tersimpan di cache memerlukan internet.
+4. Untuk akun terdaftar, jalankan [API dan PostgreSQL](https://github.com/FazaViranza/0132_API_CardFolio#1-menjalankan-api-lokal). Emulator Android Studio menggunakan `http://10.0.2.2:4000/` untuk pengembangan lokal. Pilih **Create account** atau masuk dengan akun terdaftar.
+5. Untuk perangkat fisik, atur `CARDFOLIO_API_BASE_URL` di Gradle properties pengguna ke URL API HTTPS dengan garis miring akhir, lalu build ulang.
 
-```sh
-cd backend
-node setup.mjs
-docker compose up --build -d
-docker compose logs -f api
+**Perubahan identitas Android pada 25 Desember.** ID aplikasi menjadi `com.example.cardfolio`. Android memperlakukannya sebagai instalasi terpisah. Cache, sesi, preferensi tema, dan data demo dari instalasi sebelumnya tidak berpindah otomatis. Untuk mengambil kembali data akun terdaftar, masuk ke server dan database yang sama.
+
+### Alur penggunaan
+
+- **Home** menampilkan progres. Pilih **Explore set** untuk membuka katalog pada ekspansi tertentu.
+- Di **Catalog**, cari nama atau nomor seperti `#TG5`. Tekan kartu untuk melihat detail, geser untuk memiringkan, lalu ketuk untuk memperbesar.
+- Pilih **Add to wishlist** untuk menandai kartu yang dicari. Setelah mendapatkannya, pilih **Add to collection**.
+- Di **Collection**, buka menu pengelompokan untuk memilih rarity, ekspansi, kategori, atau semua kartu. **View all** memperluas grup yang berisi lebih dari satu baris.
+- Di **Profile**, gunakan **Edit profile** untuk mengganti nama atau **Appearance** untuk mengganti tema.
+
+## 3. Arsitektur dan pengujian
+
+- Kotlin, Jetpack Compose, MVVM, Navigation Compose dan Material 3.
+- Retrofit dan OkHttp untuk pertukaran JSON dengan API. Penyimpanan token menggunakan EncryptedSharedPreferences.
+- Cache per akun menggunakan SharedPreferences dengan daftar ID berformat JSON. Aplikasi tidak menggunakan Room.
+- Coil memuat gambar dari [Limitless](https://limitlesstcg.com/cards). Katalog lokal menggabungkan [Delta Reign](app/src/main/java/com/example/cardfolio/data/catalog/DeltaReignCatalog.kt) dan [data ekspansi](app/src/main/assets/expansions.tsv).
+
+Hasil 25 Desember 2026 — build debug berhasil, 14 dari 14 unit test lulus, dan tes antarmuka berhasil dikompilasi. Tes antarmuka belum dijalankan di emulator.
+
+Perintah untuk Windows dari root repository mobile
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin
 ```
 
-Once the server is listening, open [health](http://localhost:4000/health) on the host and expect status ok. Start the app, choose **Create account** and register. The default API address is http://10.0.2.2:4000/ on the emulator. No shared password or pre-created online user is included.
+Di Linux atau macOS gunakan `bash gradlew` sebagai pengganti `.\gradlew.bat`. Jalankan `:app:connectedDebugAndroidTest` pada perangkat atau emulator dengan sesi awal sudah logout untuk menguji navigasi dan perubahan tema.
 
-The app stores tokens in encrypted preferences. A valid session is required for server accounts. While signed in, a failed sync shows saved lists for that user and a Sync button. Failed online writes show an error and leave the local list unchanged. Sync before retrying after a timeout.
+## 4. Progres mingguan
 
-For a physical phone, use a reachable HTTPS API and set `CARDFOLIO_API_BASE_URL=https://your-host.example/` in the user Gradle properties before rebuilding. Include the trailing slash. See [deployment](backend/DEPLOYMENT.md) and [API routes](backend/README.md).
+Rekap diperbarui 25 Desember 2026. Tanggal commit dikonversi ke WIB. Rentang pertemuan dikelompokkan berdasarkan minggu kalender Senin–Minggu, dengan periode terakhir dibatasi tenggat 30 Desember. Nomor pertemuan merupakan pemetaan kalender, bukan bukti kehadiran.
 
-## Checks
+Sebelum pemisahan repository, terdapat 60 commit di `master`. Perubahan dari branch [feature/full-cardfolio-build](https://github.com/FazaViranza/0132_CardFolio/tree/33178fe2750ed4c4a7a12fb964ba02dbfec50877) juga dicantumkan bila relevan. Minggu tanpa commit tidak diisi dengan pekerjaan dari tanggal lain.
 
-Run `gradlew.bat :app:assembleDebug :app:testDebugUnitTest` on Windows or `bash gradlew :app:assembleDebug :app:testDebugUnitTest` on Linux. The APK is in app/build/outputs/apk/debug. For API integration checks use a disposable database as described in the backend guide.
+### Pertemuan 9 · 9–15 November
+
+- **12 Nov** — Inisialisasi proyek [2e16cae](https://github.com/FazaViranza/0132_CardFolio/commit/2e16caed764b9bc20f98e4d0a4f86a83bce465f3), Dashboard [2ca6a38](https://github.com/FazaViranza/0132_CardFolio/commit/2ca6a38b1ab0470c1362590d79fc7f25697c4b0d) dan navigasi awal [322d7fb](https://github.com/FazaViranza/0132_CardFolio/commit/322d7fbe6d2e19f7b1699e0f96ef242dff224f36).
+- **12 Nov** — Model kartu [198aeaa](https://github.com/FazaViranza/0132_CardFolio/commit/198aeaaa7f4a1616ba93810efcafc867fad5806e), katalog Delta Reign [2afc902](https://github.com/FazaViranza/0132_CardFolio/commit/2afc902bffaa30729e5b28535ceb10b5b8a2adf1), filter elemen [cf4a844](https://github.com/FazaViranza/0132_CardFolio/commit/cf4a8447027f92cb072c31e45b25d123fb281fb2) dan detail bergambar [7fed894](https://github.com/FazaViranza/0132_CardFolio/commit/7fed8945461b5a0e987eac67530108e1722e37c4).
+- **12 Nov** — Penyimpanan daftar lokal [8c0348f](https://github.com/FazaViranza/0132_CardFolio/commit/8c0348f5fbdd193816801a573c1b79a13c58e90e) dan integrasi Collection serta Wishlist dengan ViewModel [780ee98](https://github.com/FazaViranza/0132_CardFolio/commit/780ee984bdb272bb5f6ae0edeec2b1c68c927609).
+
+### Pertemuan 10 · 16–22 November
+
+Tidak ditemukan commit pada periode ini dalam riwayat yang diperiksa.
+
+### Pertemuan 11 · 23–29 November
+
+- **29 Nov** — Autentikasi API [28bce42](https://github.com/FazaViranza/0132_CardFolio/commit/28bce42ae8bf55ee6efbe9cfa70c0fe7382287b2), penyimpanan token Android [1b5a6cb](https://github.com/FazaViranza/0132_CardFolio/commit/1b5a6cb27e16de7834ff07f4c2e20af94c87d12a) dan pembaruan daftar pribadi setelah autentikasi [a15d40b](https://github.com/FazaViranza/0132_CardFolio/commit/a15d40b68eb05127e8d42d5f155aff2775ffc0d5).
+- **29 Nov** — Pencarian pada daftar pribadi [ef2ae2c](https://github.com/FazaViranza/0132_CardFolio/commit/ef2ae2c9ccdba2c27d77cc53e24a462c0dae94f6), ringkasan akun [2845c9c](https://github.com/FazaViranza/0132_CardFolio/commit/2845c9c90aa66514e35c6cb4d5de742b8af735c8) dan integrasi aplikasi dengan backend di master [f7928c5](https://github.com/FazaViranza/0132_CardFolio/commit/f7928c51dd45699a2e478fa85df589e3f5ed23c7).
+
+### Pertemuan 12 · 30 November–6 Desember
+
+Tidak ditemukan commit pada periode ini dalam riwayat yang diperiksa.
+
+### Pertemuan 13 · 7–13 Desember
+
+Tidak ditemukan commit pada periode ini dalam riwayat yang diperiksa.
+
+### Pertemuan 14 · 14–20 Desember
+
+Tidak ditemukan commit pada periode ini dalam riwayat yang diperiksa.
+
+### Pertemuan 15 · 21–27 Desember
+
+- **22 Des** — Akun demo, pemisahan data per pengguna dan tes integrasi PostgreSQL [cba818d](https://github.com/FazaViranza/0132_CardFolio/commit/cba818d33cd4f20603687b7c69b70b16f82c1c4a).
+- **24 Des** — Grid lima kartu [cfd9bfd](https://github.com/FazaViranza/0132_CardFolio/commit/cfd9bfd74dedc3ec97c62ff245af408f8a1fa4bb), penambahan ekspansi [afaf3cb](https://github.com/FazaViranza/0132_CardFolio/commit/afaf3cb9ba21674bd7159e8a866a6c8c877d2cb9), penyempurnaan antarmuka [3c7f1dc](https://github.com/FazaViranza/0132_CardFolio/commit/3c7f1dc201d45d462569c99f2ff01da147dfa6e9) dan resource XML [b146e73](https://github.com/FazaViranza/0132_CardFolio/commit/b146e7323d1ffe9d9da26a8a4e063389e691fb07).
+- **24 Des** — Interaksi kartu 3D [f3d4644](https://github.com/FazaViranza/0132_CardFolio/commit/f3d464497ccebbfdd648ea9c4c4216529d77da35) dan pemuatan gambar cadangan [c056e43](https://github.com/FazaViranza/0132_CardFolio/commit/c056e43b3029356e3b477cbf3ec1794a5ea08889).
+- **25 Des** — Pemindahan kartu dari wishlist [0d17ee1](https://github.com/FazaViranza/0132_CardFolio/commit/0d17ee1b30c5584cc108d9e2de050b2a3c4c2925), editor nama [a79a15d](https://github.com/FazaViranza/0132_CardFolio/commit/a79a15d37a860b58618553df97abb251840ceb84), pemisahan filter dan sort serta grup koleksi [86de299](https://github.com/FazaViranza/0132_CardFolio/commit/86de299fd1fe7cf23abd1db1e3d04c0767f66df4).
+- **25 Des** — Tema navy–emas [9d665f3](https://github.com/FazaViranza/0132_CardFolio/commit/9d665f343d0c7ad24dd09a790bd59ef7696bf475), metadata katalog [b85d8e8](https://github.com/FazaViranza/0132_CardFolio/commit/b85d8e8d2d6ed293f35e95c5df3f480b4d63d374), Navigation Compose [bf28788](https://github.com/FazaViranza/0132_CardFolio/commit/bf287883959acf8aca2096841591cd83b8efef18) dan kode tes UI [a66f90a](https://github.com/FazaViranza/0132_CardFolio/commit/a66f90a062dae84134bda2ff8ff4aae2780af0e2).
+- **25 Des** — Penamaan final [a8ea92e](https://github.com/FazaViranza/0132_CardFolio/commit/a8ea92e652f8b487f58117ca281669813d2132e2), aset katalog mandiri [99d7462](https://github.com/FazaViranza/0132_CardFolio/commit/99d746267fa7498ab94ab7774be43765cb3f704f), identitas Android [48cb71f](https://github.com/FazaViranza/0132_CardFolio/commit/48cb71f1ff52b5cb3dc35cee63132f640fecd745), penyesuaian tes [422b7dc](https://github.com/FazaViranza/0132_CardFolio/commit/422b7dc8ab95fd2bd0fd1c02cb838b5268c4d073) dan [pemisahan API](https://github.com/FazaViranza/0132_API_CardFolio/commit/693b69be3268ab84d2127154cad4337ec54b976c). Commit pemindahan file pada tanggal ini merupakan migrasi kode yang sudah ada.
+
+### Pertemuan 16 · 28–30 Desember
+
+Periode belum berlangsung saat rekap dibuat. Rencana pengujian perangkat dan integrasi HTTPS belum dicatat sebagai hasil.
