@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
