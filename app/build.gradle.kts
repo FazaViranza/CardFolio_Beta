@@ -41,7 +41,7 @@ android {
     }
 
     val cardfolioApiUrl = providers.gradleProperty("CARDFOLIO_API_BASE_URL")
-        .orElse("http://10.0.2.2:4000/")
+        .orElse("https://cardfolio-api-0132.vercel.app/")
     val endpoint = URI(cardfolioApiUrl.get())
     require(endpoint.host != null && endpoint.userInfo == null && endpoint.query == null &&
         endpoint.fragment == null && endpoint.path.endsWith("/") &&
