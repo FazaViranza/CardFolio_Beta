@@ -7,6 +7,19 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BinderFileTest {
+    @Test fun savedFiltersStayPrivateAcrossReopens() {
+        val dir = InstrumentationRegistry.getInstrumentation().targetContext.noBackupFilesDir
+        val id = -System.nanoTime()
+        fun store(owner: Long) = com.example.cardfolio.viewmodel.FilterStore(dir, owner)
+        val item = com.example.cardfolio.viewmodel.Preset(
+            "Deck", "Pikachu", "Lost Origin", "Lightning", "Rare", "Wanted", "Name")
+        store(id).write(listOf(item))
+        assertEquals(listOf(item), store(id).read())
+        assertTrue(store(id-1).read().isEmpty())
+        store(id).write(emptyList())
+        assertTrue(store(id).read().isEmpty())
+    }
+
     @Test fun migrateReopenAndRecoverPerAccount() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val id = -System.nanoTime()
