@@ -1,9 +1,9 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
-import com.example.cardfolio_beta.data.catalog.Grouping
-import com.example.cardfolio_beta.data.catalog.byCardNumber
-import com.example.cardfolio_beta.data.catalog.deltaReignCards
-import com.example.cardfolio_beta.data.catalog.groupedBy
+import com.example.cardfolio.data.catalog.Grouping
+import com.example.cardfolio.data.catalog.byCardNumber
+import com.example.cardfolio.data.catalog.deltaReignCards
+import com.example.cardfolio.data.catalog.groupedBy
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
