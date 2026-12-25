@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.data.model
+package com.example.cardfolio.data.model
 
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
