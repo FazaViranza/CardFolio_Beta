@@ -17,6 +17,7 @@ data class BinderState(
     val cards: List<PokemonCard> = deltaReignCards,
     val owned: Set<String> = emptySet(),
     val wanted: Set<String> = emptySet(),
+    val notes: Map<String, String> = emptyMap(),
     val busy: Boolean = false,
     @StringRes val error: Int? = null,
 )
@@ -61,8 +62,8 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
                 ensureActive()
                 val repository = withContext(Dispatchers.IO) { CardListRepository(context, id) }
                 cache = repository
-                val (owned, wanted) = withContext(Dispatchers.IO) { repository.load() }
-                current.value = BinderState(cards, owned, wanted - owned)
+                val (owned, wanted, notes) = withContext(Dispatchers.IO) { repository.load() }
+                current.value = BinderState(cards, owned, wanted - owned, notes)
                 if (id != 0L) sync()
             }
     }
@@ -76,9 +77,13 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
     fun sync() {
         runOperation(R.string.sync_failed) {
             val cards = withContext(Dispatchers.Default) { api.cards().cards.map { it.model() } }
-            val owned = api.collection().cards.map { it.id }.toSet()
-            val wanted = api.wishlist().cards.map { it.id }.toSet()
-            BinderState(cards, owned, wanted - owned)
+            val collection = api.collection().cards
+            val wishlist = api.wishlist().cards
+            val owned = collection.map { it.id }.toSet()
+            val wanted = wishlist.map { it.id }.toSet()
+            val notes = (wishlist + collection).associate { it.id to it.note.orEmpty() }
+                .filterValues { it.isNotEmpty() }
+            BinderState(cards, owned, wanted - owned, notes)
         }
     }
 
@@ -91,7 +96,7 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
                     val result = action()
                     ensureActive()
                     val repository = cache
-                    withContext(Dispatchers.IO) { repository.save(result.owned, result.wanted) }
+                    withContext(Dispatchers.IO) { repository.save(result.owned, result.wanted, result.notes) }
                     current.value = result.copy(busy = false)
                 } catch (e: CancellationException) {
                     throw e
@@ -117,11 +122,22 @@ class CardfolioViewModel(application: Application) : AndroidViewModel(applicatio
                     if (add) api.addToWishlist(id) else api.removeFromWishlist(id)
                 }
             }
-            val before = current.value
+            val before = if (add) current.value else current.value.copy(notes = current.value.notes - id)
             val ids = if (owned) before.owned else before.wanted
             val after = if (add) setOf(id) + ids else ids - id
             if (owned) before.copy(owned = after, wanted = before.wanted - id)
             else before.copy(wanted = after)
+        }
+    }
+
+    fun updateNote(id: String, text: String) {
+        val state = current.value
+        if (text.length > 200 || (id !in state.owned && id !in state.wanted)) return
+        val list = if (id in state.owned) "collection" else "wishlist"
+        runOperation(R.string.change_failed) {
+            val note = if (account == 0L) text.trim()
+                else api.updateNote(list, id, EntryNote(text.trim())).note
+            state.copy(error = null, notes = if (note.isEmpty()) state.notes - id else state.notes + (id to note))
         }
     }
 
