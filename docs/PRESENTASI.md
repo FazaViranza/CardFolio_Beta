@@ -36,7 +36,7 @@ Buka CardfolioViewModel dan CardListRepository. Tunjukkan perbedaan catatan prib
 
 ### 4.15–5.00 · Bukti dan batas pengujian
 
-“Pada 25 Desember, 14 unit test dan delapan tes standar emulator lulus. Tes admin juga lulus. Dalam empat tahap sinkronisasi, A membuat data, B mengubahnya, A menghapusnya dan B memastikan data sudah hilang.”
+“Pada 26 Desember, 15 unit test lulus. Delapan tes standar lulus di masing-masing emulator. Tes admin juga lulus. Dalam empat tahap sinkronisasi, A membuat data, B mengubahnya, A menghapusnya dan B memastikan data sudah hilang.”
 
 Tunjukkan [skrip P3](../run-p3.ps1). Jelaskan bahwa tes integrasi terakhir memakai PostgreSQL sementara. Pengujian HTTPS terpisah dilakukan saat deployment. Pengujian perangkat fisik masih direncanakan.
 
