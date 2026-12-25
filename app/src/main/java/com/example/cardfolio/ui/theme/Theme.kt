@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.ui.theme
+package com.example.cardfolio.ui.theme
 
 import android.content.res.Configuration
 import androidx.compose.material3.*
@@ -7,7 +7,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.colorResource
-import com.example.cardfolio_beta.R
+import com.example.cardfolio.R
 
 @Composable
 private fun cardScheme(dark: Boolean): ColorScheme {
@@ -41,7 +41,7 @@ private fun cardScheme(dark: Boolean): ColorScheme {
 }
 
 @Composable
-fun CardFolio_BetaTheme(dark: Boolean = true, content: @Composable () -> Unit) {
+fun CardFolioTheme(dark: Boolean = true, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val config = LocalConfiguration.current
     val themed =
