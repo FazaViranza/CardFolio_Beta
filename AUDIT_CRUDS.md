@@ -1,31 +1,33 @@
 # Audit CRUDS Cardfolio
 
-Pedoman Project Akhir PAM 2026 halaman 3, bagian D nomor 5–6, membedakan empat entitas terhubung dari lima fitur dengan CRUDS penuh. Audit ini menghitung operasi yang tersedia melalui aplikasi Android. Operasi yang hanya ada di API ditandai terpisah.
+Pedoman Project Akhir PAM 2026 halaman 3 bagian D nomor 5–6 meminta minimal empat entitas terhubung dan lima fitur yang masing-masing mendukung Create, Read, Update, Delete, Search. Matriks ini menghitung satu fitur per jenis data yang bisa dikelola di Android.
 
-| Fitur dan bagian SRS | Create | Read | Update | Delete | Search |
+| Fitur | Create | Read | Update | Delete | Search |
 | --- | --- | --- | --- | --- | --- |
-| Collection 3.4 | Tambah kartu | Daftar dan detail | Catatan pribadi | Hapus entri | Pencarian kartu dalam koleksi |
-| Wishlist 3.5 | Tambah kartu | Daftar dan detail | Catatan pribadi | Hapus entri | Pencarian kartu dalam wishlist |
-| Catalog 3.2 | API admin | Daftar dan detail | API admin | API admin | Kata kunci dan filter |
-| Profile 3.7 | Registrasi akun 3.1 | Profil sendiri | Nama | Belum ada | Belum ada |
-| Dashboard 3.6 | Tidak ada | Ringkasan | Tidak ada | Tidak ada | Tidak ada |
+| Collection | Add to collection | Daftar dan detail | Edit collection note | Remove | Nama, nomor, ID |
+| Wishlist | Add to wishlist | Daftar dan detail | Edit wishlist note | Remove from wishlist | Nama, nomor, ID |
+| Card Management | Add dengan ID unik | Daftar dan detail katalog | Edit atribut kartu | Konfirmasi jika tidak dipakai | Nama atau ID |
+| Expansion Management | Add kode dan nama | Daftar beserta jumlah kartu | Edit nama per kode | Konfirmasi jika kosong | Nama atau kode |
+| Saved Filters | Save current filter | Daftar dan Apply | Edit nama atau ganti kriteria | Delete dan konfirmasi | Nama filter |
 
-**Hasil 2 dari 5 di Android.** Katalog mencakup kelima operasi di tingkat API jika akses kolektor dan administrator diperhitungkan bersama. SRS ISS-04 belum menetapkan antarmuka admin. Registrasi hanya dihitung sekali. Logout tidak menghapus akun. Dashboard menghitung data turunan. Detail kartu memakai entitas katalog yang sama.
+**Hasil teknis 5 dari 5 fitur memiliki 25 operasi.** Dua fitur memerlukan akun admin. Saved Filters memakai penyimpanan lokal. Penerimaan akhir pengelompokan fitur merupakan kewenangan penguji.
 
-Empat entitas yang terhubung adalah users (profil), pokemon_cards (katalog), collection_entries dan wishlist_entries (daftar pribadi dan catatan). Kedua tabel entri merujuk users dan pokemon_cards. SavedCardList.kt membatasi kartu berdasarkan ID di daftar sebelum menjalankan matchingCards.
+## Pemetaan dan demonstrasi
 
-## Perubahan dan batasan
+- SRS 3.4 dan 3.5 mengatur kepemilikan, daftar dan perubahan tampilan. Buka detail kartu tersimpan untuk mengedit catatan pribadi sampai 200 unit UTF-16. Catatan mengikuti kartu dari Wishlist ke Collection. Hapus entri untuk menghapus catatannya. API memeriksa identitas dari token.
+- SRS 2.3, 3.2, 6.1 dan ISS-04 mendasari pilihan implementasi antarmuka admin. Masuk sebagai admin, buka Profile → Manage expansions, buat kode uji dan cari kodenya. Ubah nama. Di Manage cards buat kartu dengan kode tadi, cari dan edit. Hapus kartu uji sebelum menghapus ekspansi. Kolektor biasa tidak melihat menu ini dan API menolak akses mereka.
+- SRS 3.2 mendasari perluasan pencarian. Di Catalog, tentukan query, ekspansi, tipe, rarity, status atau urutan. Pilih Saved filters → Save current filter. Untuk mengubah kriteria, atur filter baru di Catalog, buka Saved filters → Edit lalu centang Replace criteria with current filters. Apply memulihkan kombinasi. Data berupa JSON atomik per ID akun di perangkat, tanpa sinkronisasi cloud.
+- Implementasi tambahan tersebut tidak mengubah dokumen SRS. Profile, Dashboard, Detail dan login tidak dihitung sebagai fitur CRUDS tambahan.
 
-REQ-COL-03/04/07 dan REQ-WIS-03/04/07 mengatur identitas pemilik, daftar pengguna aktif dan pembaruan tampilan. Catatan opsional merupakan keputusan implementasi tambahan. Dokumen SRS tetap sama.
+## Relasi dan integritas
 
-Buka detail kartu yang sudah disimpan, pilih Edit wishlist note atau Edit collection note lalu Save changes. Kosongkan untuk menghapus catatan. Cancel membatalkan edit. Catatan mengikuti perpindahan ke Collection dan hilang jika entri dihapus. Urutan dan jumlah kartu tidak berubah saat catatan diedit.
+Lima entitas ditampilkan melalui profil, katalog, daftar pribadi dan pengelolaan ekspansi. users dan pokemon_cards terhubung melalui collection_entries dan wishlist_entries. pokemon_cards mengacu ke expansions. Nama yang tersimpan di kartu mengikuti pembaruan melalui foreign key komposit. Satu nama ekspansi dapat memiliki beberapa kode subset. Pengeditan berlaku per kode.
 
-Jalankan sql/schema.sql pada database lama sebelum memperbarui API. Kedua ALTER TABLE memakai IF NOT EXISTS. PATCH /api/collection/{cardId} dan PATCH /api/wishlist/{cardId} menerima {"note":"Binder 2"}. Batas 200 unit UTF-16. Server menentukan pemilik dari token dan mengembalikan 404 bila entri tidak dimiliki. GET daftar menyertakan note. Cache lokal dipisahkan per akun.
+Migrasi lokal mempertahankan 5.447 baris kartu dengan 34 kode dan 27 nama berbeda. Perbandingan SHA-256 atas ekspor CSV semua kolom yang diurutkan menurut ID sebelum dan setelah migrasi menghasilkan nilai sama.
 
-## Bukti pengujian
+## Bukti uji
 
-- test/api.mjs menguji autentikasi, pembatasan pemilik, validasi, baca ulang, pengosongan, penambahan berulang dan perpindahan catatan di PostgreSQL.
-- CardfolioNavigationTest menguji edit, pindah, batal dan hapus di mode demo Android. BinderFileTest menguji pembacaan ulang, pemulihan dan isolasi cache.
-- Pengujian UI demo dan API dijalankan terpisah. Sinkronisasi catatan lewat dua perangkat yang login belum diuji.
-
-Untuk memenuhi target berikutnya, konfirmasikan penilaian katalog admin serta ruang lingkup dua fitur tambahan. Menambah pencarian pengguna atau penghapusan akun memerlukan keputusan produk dan privasi tersendiri.
+- Backend test/api.mjs memeriksa alur akun, otorisasi, edit catatan, perpindahan kartu, pencarian, perubahan nama ekspansi, duplikasi dan penolakan penghapusan data terpakai.
+- CardfolioNavigationTest menguji navigasi, tema, daftar pribadi dan Saved Filters. BinderFileTest memeriksa pemisahan cache dan filter lokal.
+- AdminFlowTest menggunakan API tes pada port 14613 dan akun sementara. Tes ini dilewati bila fixture khusus tidak tersedia. Jangan menjalankannya pada database aplikasi.
+- Pengujian akun kolektor lewat API dan demo Android dilakukan terpisah. Pengujian sinkronisasi lintas perangkat tetap menjadi bagian P3.
