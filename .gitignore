@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Local files left by the previous combined checkout
+/backend/.env
+/backend/node_modules/
