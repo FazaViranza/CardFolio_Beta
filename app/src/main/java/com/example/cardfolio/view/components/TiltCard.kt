@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.view.components
+package com.example.cardfolio.view.components
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateOffsetAsState
@@ -18,8 +18,8 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.integerResource
 import androidx.compose.ui.unit.IntSize
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.model.PokemonCard
+import com.example.cardfolio.R
+import com.example.cardfolio.data.model.PokemonCard
 
 // Half a card of travel reaches full tilt, regardless of screen density or viewer size.
 internal fun Offset.dragTilt(delta: Offset, bounds: IntSize): Offset {
