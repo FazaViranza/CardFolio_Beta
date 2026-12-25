@@ -302,6 +302,8 @@ fun CardfolioApp(dark: Boolean, onThemeChange: (Boolean) -> Unit) {
                             onBack = back,
                             isInCollection = owned,
                             isInWishlist = wanted,
+                            note = binder.notes[card.id].orEmpty(),
+                            onSaveNote = { cardfolioViewModel.updateNote(card.id, it) },
                             onCollectionClick = {
                                 if (owned) cardfolioViewModel.removeFromCollection(card.id)
                                 else cardfolioViewModel.addToCollection(card.id)
