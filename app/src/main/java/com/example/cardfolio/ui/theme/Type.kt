@@ -1,10 +1,10 @@
-package com.example.cardfolio_beta.ui.theme
+package com.example.cardfolio.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import com.example.cardfolio_beta.R
+import com.example.cardfolio.R
 
 @Composable
 fun appTypography() =
