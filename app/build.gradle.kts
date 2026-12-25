@@ -40,6 +40,11 @@ android {
         buildConfig = true
     }
 
+    // Include the host-driven suites only in the dedicated two-device APK.
+    if (providers.gradleProperty("CARDFOLIO_SYNC_PROBE").orNull == "true") {
+        sourceSets.getByName("androidTest").kotlin.srcDir("src/probe/java")
+    }
+
     val cardfolioApiUrl = providers.gradleProperty("CARDFOLIO_API_BASE_URL")
         .orElse("https://cardfolio-api-0132.vercel.app/")
     val endpoint = URI(cardfolioApiUrl.get())
