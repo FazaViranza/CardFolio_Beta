@@ -11,7 +11,22 @@ import retrofit2.http.Query
 
 data class EntryNote(val note: String)
 
+data class Expansion(val code: String, val name: String, val total: Int = 0)
+
 interface CardfolioApi {
+    @GET("api/admin/expansions")
+    suspend fun expansions(): List<Expansion>
+
+    @POST("api/admin/{kind}")
+    suspend fun createRecord(@Path("kind") kind: String, @Body fields: Map<String, @JvmSuppressWildcards Any>): ApiMessage
+
+    @retrofit2.http.PUT("api/admin/{kind}/{id}")
+    suspend fun editRecord(@Path("kind") kind: String, @Path("id") id: String,
+        @Body fields: Map<String, @JvmSuppressWildcards Any>): ApiMessage
+
+    @DELETE("api/admin/{kind}/{id}")
+    suspend fun deleteRecord(@Path("kind") kind: String, @Path("id") id: String): ApiMessage
+
     @PATCH("api/{list}/{cardId}")
     suspend fun updateNote(
         @Path("list") list: String,
