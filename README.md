@@ -16,22 +16,22 @@ Acuan pengembangan adalah **CARDFOLIO-SRS-v0.1** tertanggal 29 November 2026. Ca
 | AUTH | Registrasi, login, validasi input, akses JWT, pembaruan sesi, rotasi refresh token dan logout |
 | CAT | Pencarian nama, ID atau nomor kartu, filter ekspansi, tipe, rarity dan kepemilikan, serta pengurutan terpisah |
 | DET | Nomor, ekspansi, kategori, rarity, gambar, tampilan layar penuh, efek miring saat digeser dan pesan kartu tidak ditemukan |
-| COL | Tambah, tampilkan, cari dan hapus kartu. Lima kartu per baris dengan pengelompokan awal menurut rarity |
-| WIS | Tambah, tampilkan, cari dan hapus kartu. Kartu yang diperoleh otomatis keluar dari wishlist |
+| COL | Tambah, tampilkan, cari, ubah catatan dan hapus kartu. Lima kartu per baris dengan pengelompokan awal menurut rarity |
+| WIS | Tambah, tampilkan, cari, ubah catatan dan hapus kartu. Kartu yang diperoleh otomatis keluar dari wishlist |
 | DASH | Jumlah koleksi dan wishlist, kartu terbaru, progres ekspansi serta pintasan navigasi |
 | PRO | Informasi akun, perubahan nama, statistik dan pilihan tema navy–emas atau terang |
 
-Status di atas mencatat implementasi. Pengujian antarmuka di perangkat, sinkronisasi antarperangkat, dan koneksi ke API produksi melalui HTTPS belum diverifikasi. Lima fitur dengan operasi Create, Read, Update, Delete, Search lengkap belum dapat dinyatakan terpenuhi. Collection dan Wishlist saat ini mengubah keanggotaan kartu melalui tambah dan hapus.
+[Audit CRUDS](AUDIT_CRUDS.md) merinci lima fitur. Kolektor mengelola Collection, Wishlist dan Saved Filters. Admin mengelola kartu dan ekspansi. Saved Filters tersimpan di perangkat. Lihat [naskah demo dan latihan wawancara](docs/PRESENTASI.md).
 
 ## 2. Menjalankan aplikasi
 
 1. Buka repository ini di Android Studio dengan JDK 25 dan Android SDK 37.0. Batas minimum perangkat adalah Android 7.0 (API 24).
 2. Jalankan Gradle Sync lalu pilih varian debug. Katalog bawaan tersedia di repository mobile sehingga build tidak memerlukan checkout API.
 3. Untuk mencoba tanpa server, pilih **Try demo**. Saat pertama kali dibuka, akun demo berisi 10 kartu koleksi dan dua entri wishlist. Perubahan demo tersimpan di perangkat. Gambar yang belum tersimpan di cache memerlukan internet.
-4. Untuk akun terdaftar, jalankan [API dan PostgreSQL](https://github.com/FazaViranza/0132_API_CardFolio#1-menjalankan-api-lokal). Emulator Android Studio menggunakan `http://10.0.2.2:4000/` untuk pengembangan lokal. Pilih **Create account** atau masuk dengan akun terdaftar.
-5. Untuk perangkat fisik, atur `CARDFOLIO_API_BASE_URL` di Gradle properties pengguna ke URL API HTTPS dengan garis miring akhir, lalu build ulang.
+4. Untuk akun terdaftar, pilih **Create account** atau masuk. Build standar menggunakan [API HTTPS](https://cardfolio-api-0132.vercel.app/health) di Vercel dengan PostgreSQL Supabase. Buka Profile untuk menyegarkan koleksi setelah perubahan di perangkat lain.
+5. Untuk server lokal, jalankan [backend](https://github.com/FazaViranza/0132_API_CardFolio) lalu gunakan Gradle property CARDFOLIO_API_BASE_URL=http://10.0.2.2:4000/ pada emulator. Build ulang setelah mengganti URL.
 
-**Perubahan identitas Android pada 25 Desember.** ID aplikasi menjadi `com.example.cardfolio`. Android memperlakukannya sebagai instalasi terpisah. Cache, sesi, preferensi tema, dan data demo dari instalasi sebelumnya tidak berpindah otomatis. Untuk mengambil kembali data akun terdaftar, masuk ke server dan database yang sama.
+**Perubahan identitas Android pada 25 Desember.** ID lokal adalah `com.example.cardfolio` dan ID HTTPS adalah `com.example.cardfolio.cloud`. Android memperlakukannya sebagai instalasi terpisah. Cache, sesi, preferensi tema, dan data demo dari instalasi sebelumnya tidak berpindah otomatis. Untuk mengambil kembali data akun terdaftar, masuk ke server dan database yang sama.
 
 ### Alur penggunaan
 
@@ -45,10 +45,10 @@ Status di atas mencatat implementasi. Pengujian antarmuka di perangkat, sinkroni
 
 - Kotlin, Jetpack Compose, MVVM, Navigation Compose dan Material 3.
 - Retrofit dan OkHttp untuk pertukaran JSON dengan API. Penyimpanan token menggunakan EncryptedSharedPreferences.
-- Cache per akun menggunakan SharedPreferences dengan daftar ID berformat JSON. Aplikasi tidak menggunakan Room.
+- CardListRepository menulis ID koleksi, wishlist dan catatan ke `binder_<id>.json` per akun dengan AtomicFile. Token tersimpan terpisah. Aplikasi tidak menggunakan Room.
 - Coil memuat gambar dari [Limitless](https://limitlesstcg.com/cards). Katalog lokal menggabungkan [Delta Reign](app/src/main/java/com/example/cardfolio/data/catalog/DeltaReignCatalog.kt) dan [data ekspansi](app/src/main/assets/expansions.tsv).
 
-Hasil pengujian lokal Android 17 dengan fixture admin sementara menunjukkan 14/14 unit test dan 9/9 tes instrumentasi lulus. Lihat [audit lima fitur CRUDS](AUDIT_CRUDS.md) untuk alur demonstrasi dan batasan.
+Pada 25 Desember 2026, 14 unit test, 8 tes instrumentasi standar, 1 tes admin dan 4 tahap sinkronisasi lulus. Tes API juga lulus. Dua emulator bertukar data melalui HTTPS saat deployment dan melalui API lokal terisolasi dalam rangkaian P3. Sinkronisasi diuji setelah login atau refresh. HP fisik dan kualitas visual efek 3D belum diverifikasi.
 
 Jika 10.0.2.2 mengalami timeout, gunakan pemetaan ADB berikut untuk build debug. Ulangi pemetaan setelah emulator dimulai ulang.
 
@@ -57,7 +57,11 @@ adb reverse tcp:4000 tcp:4000
 .\gradlew.bat "-PCARDFOLIO_API_BASE_URL=http://127.0.0.1:4000/" :app:installDebug
 ```
 
-AdminFlowTest hanya berjalan dengan API tes terisolasi pada 127.0.0.1 port 14613 melalui adb reverse. Siapkan akun sementara di database tes dengan role admin, email berupa ID uji acak di domain example.org dan kata sandi sementara sesuai ID uji. Berikan ID tersebut melalui android.testInstrumentationRunnerArguments.trial dan gunakan kunci JWT terpisah. Hapus akun sementara setelah tes. Jangan gunakan kredensial aplikasi.
+Untuk P3 lengkap, siapkan dua emulator yang sudah menyala, akun cloud dalam keadaan logout, serta [backend lokal](https://github.com/FazaViranza/0132_API_CardFolio#3-pengujian) dengan PostgreSQL lokal yang boleh membuat database. Sesuaikan lokasi repo dan serial dari adb devices. Skrip memasang APK uji, menjalankan tes API, admin dan pertukaran data A–B–A–B, kemudian menjalankan tes standar. Gradle connectedDebugAndroidTest sendiri hanya menjalankan bagian standar.
+
+```powershell
+.\run-p3.ps1 -ApiDirectory "D:\PAM AKHIR\0132_API_CardFolio" -DeviceA emulator-5554 -DeviceB emulator-5556
+```
 
 Perintah untuk Windows dari root repository mobile
 
@@ -109,6 +113,8 @@ Tidak ditemukan commit pada periode ini dalam riwayat yang diperiksa.
 - **25 Des** — Tema navy–emas [9d665f3](https://github.com/FazaViranza/0132_CardFolio/commit/9d665f343d0c7ad24dd09a790bd59ef7696bf475), metadata katalog [b85d8e8](https://github.com/FazaViranza/0132_CardFolio/commit/b85d8e8d2d6ed293f35e95c5df3f480b4d63d374), Navigation Compose [bf28788](https://github.com/FazaViranza/0132_CardFolio/commit/bf287883959acf8aca2096841591cd83b8efef18) dan kode tes UI [a66f90a](https://github.com/FazaViranza/0132_CardFolio/commit/a66f90a062dae84134bda2ff8ff4aae2780af0e2).
 - **25 Des** — Penamaan final [a8ea92e](https://github.com/FazaViranza/0132_CardFolio/commit/a8ea92e652f8b487f58117ca281669813d2132e2), aset katalog mandiri [99d7462](https://github.com/FazaViranza/0132_CardFolio/commit/99d746267fa7498ab94ab7774be43765cb3f704f), identitas Android [48cb71f](https://github.com/FazaViranza/0132_CardFolio/commit/48cb71f1ff52b5cb3dc35cee63132f640fecd745), penyesuaian tes [422b7dc](https://github.com/FazaViranza/0132_CardFolio/commit/422b7dc8ab95fd2bd0fd1c02cb838b5268c4d073) dan [pemisahan API](https://github.com/FazaViranza/0132_API_CardFolio/commit/693b69be3268ab84d2127154cad4337ec54b976c). Commit pemindahan file pada tanggal ini merupakan migrasi kode yang sudah ada.
 
+- **25 Des** — [API HTTPS default](https://github.com/FazaViranza/0132_CardFolio/commit/a4f4a79), [uji dua emulator](https://github.com/FazaViranza/0132_CardFolio/commit/7347ae6) dan verifikasi 5.447 kartu. Hasil lengkap ada di bagian 3.
+
 ### Pertemuan 16 · 28–30 Desember
 
-Periode belum berlangsung saat rekap dibuat. Rencana pengujian perangkat dan integrasi HTTPS belum dicatat sebagai hasil.
+Periode belum berlangsung saat rekap dibuat. Rencana 28–30 Desember mencakup pemeriksaan perangkat fisik, latihan demo dan pencatatan hasil aktual beserta bukti.
