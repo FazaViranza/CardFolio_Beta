@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.view.components
+package com.example.cardfolio.view.components
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -16,9 +16,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.data.model.*
-import com.example.cardfolio_beta.ui.theme.*
+import com.example.cardfolio.R
+import com.example.cardfolio.data.model.*
+import com.example.cardfolio.ui.theme.*
 
 @Composable
 fun Sky(content: @Composable () -> Unit) {
