@@ -197,6 +197,11 @@ fun ProfileScreen(
                     )
                 }
         }
+        if (user.id != 0L) {
+            OutlinedButton(onClick = refresh, enabled = !binder.busy, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.sync))
+            }
+        }
         if (user.id != 0L && user.role == "admin") {
             Administration(user.id, binder, refresh)
         }
