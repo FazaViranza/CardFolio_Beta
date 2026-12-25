@@ -3,6 +3,8 @@ package com.example.cardfolio.view.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -70,11 +72,14 @@ internal fun CardArt(
         if (bitmap != null) {
             Image(bitmap, contentDescription, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
         } else {
-            CardBack(
-                if (state.failed) contentDescription.take(2).uppercase()
-                else stringResource(R.string.sparkle)
-            )
-            if (state.failed && allowRetry) {
+            CardBack(if (state.failed && !allowRetry) contentDescription.take(2).uppercase() else "")
+            if (!state.failed) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(dimensionResource(R.dimen.space_20)),
+                    color = colorResource(R.color.back_border),
+                    strokeWidth = dimensionResource(R.dimen.space_2),
+                )
+            } else if (allowRetry) {
                 Button(onClick = { state.attempt++ }) {
                     Text(stringResource(R.string.retry_image))
                 }
