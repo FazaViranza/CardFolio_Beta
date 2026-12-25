@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.data.remote
+package com.example.cardfolio.data.remote
 
 import android.content.Context
 import androidx.security.crypto.EncryptedSharedPreferences
