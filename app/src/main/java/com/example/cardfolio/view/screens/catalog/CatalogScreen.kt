@@ -37,6 +37,8 @@ fun CardDetailScreen(
     onBack: () -> Unit,
     isInCollection: Boolean,
     isInWishlist: Boolean,
+    note: String,
+    onSaveNote: (String) -> Unit,
     onCollectionClick: () -> Unit,
     onWishlistClick: () -> Unit,
     modifier: Modifier,
@@ -91,6 +93,42 @@ fun CardDetailScreen(
                 onCollectionClick,
                 !busy,
             )
+            if (isInCollection || isInWishlist) {
+                val title = stringResource(if (isInCollection) R.string.collection_note else R.string.wishlist_note)
+                var editing by remember(card.id, isInCollection) { mutableStateOf(false) }
+                var draft by remember(card.id) { mutableStateOf("") }
+                if (note.isNotEmpty()) {
+                    Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
+                    Text(note, color = Ink)
+                }
+                TextButton(enabled = !busy, onClick = { draft = note; editing = true }) {
+                    Text(title)
+                }
+                if (editing) {
+                    AlertDialog(
+                        onDismissRequest = { editing = false },
+                        title = { Text(title) },
+                        text = {
+                            OutlinedTextField(
+                                value = draft,
+                                onValueChange = { if (it.length <= 200) draft = it },
+                                label = { Text(stringResource(R.string.private_note)) },
+                                supportingText = { Text(stringResource(R.string.note_count, draft.length, 200)) },
+                                maxLines = 4,
+                            )
+                        },
+                        confirmButton = {
+                            TextButton(
+                                enabled = !busy && draft.trim() != note,
+                                onClick = { onSaveNote(draft); editing = false },
+                            ) { Text(stringResource(R.string.save_changes)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { editing = false }) { Text(stringResource(R.string.cancel)) }
+                        },
+                    )
+                }
+            }
             if (!isInCollection) {
                 Spacer(Modifier.height(dimensionResource(R.dimen.space_8)))
                 OutlinedButton(
