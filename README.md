@@ -7,6 +7,18 @@ Pengembangan Aplikasi Mobile 2026 · Universitas Muhammadiyah Yogyakarta
 
 [Repository API](https://github.com/FazaViranza/0132_API_CardFolio) · [Riwayat mobile](https://github.com/FazaViranza/0132_CardFolio/commits/master/) · [Progres mingguan](#4-progres-mingguan)
 
+## Tampilan aplikasi
+
+Mode demo di emulator Android pada 26 Desember 2026. Pilih gambar untuk melihat ukuran penuh.
+
+| Home | Catalog | Detail |
+| --- | --- | --- |
+| <img src="docs/screens/home.png" width="230" alt="Progres ekspansi dan kartu terbaru"> | <img src="docs/screens/catalog.png" width="230" alt="Katalog dan pilihan filter"> | <img src="docs/screens/detail.png" width="230" alt="Detail Mew beserta nomor dan rarity"> |
+
+| Collection | Wishlist | Profile |
+| --- | --- | --- |
+| <img src="docs/screens/collection.png" width="230" alt="Koleksi menurut rarity"> | <img src="docs/screens/wishlist.png" width="230" alt="Kartu yang dicari"> | <img src="docs/screens/profile.png" width="230" alt="Tema dan statistik akun demo"> |
+
 ## 1. Ruang lingkup dan status fitur
 
 Acuan pengembangan adalah **CARDFOLIO-SRS-v0.1** tertanggal 29 November 2026. CardFolio berfokus pada pencatatan koleksi fisik. Katalog bersama memuat 5.447 kartu dari 27 ekspansi berbahasa Inggris, dari Lost Origin sampai Delta Reign. Setiap akun memiliki koleksi dan wishlist sendiri.
@@ -48,7 +60,7 @@ Acuan pengembangan adalah **CARDFOLIO-SRS-v0.1** tertanggal 29 November 2026. Ca
 - CardListRepository menulis ID koleksi, wishlist dan catatan ke `binder_<id>.json` per akun dengan AtomicFile. Token tersimpan terpisah. Aplikasi tidak menggunakan Room.
 - Coil memuat gambar dari [Limitless](https://limitlesstcg.com/cards). Katalog lokal menggabungkan [Delta Reign](app/src/main/java/com/example/cardfolio/data/catalog/DeltaReignCatalog.kt) dan [data ekspansi](app/src/main/assets/expansions.tsv).
 
-Pada 25 Desember 2026, 14 unit test, 8 tes instrumentasi standar, 1 tes admin dan 4 tahap sinkronisasi lulus. Tes API juga lulus. Dua emulator bertukar data melalui HTTPS saat deployment dan melalui API lokal terisolasi dalam rangkaian P3. Sinkronisasi diuji setelah login atau refresh. HP fisik dan kualitas visual efek 3D belum diverifikasi.
+Pada 26 Desember 2026, 15 unit test, 8 tes instrumentasi standar pada masing-masing dari dua emulator, 1 tes admin dan 4 tahap sinkronisasi lulus. Tes API juga lulus. Dua emulator bertukar data melalui HTTPS saat deployment dan melalui API lokal terisolasi dalam rangkaian P3. Sinkronisasi diuji setelah login atau refresh. HP fisik dan kualitas visual efek 3D belum diverifikasi.
 
 Jika 10.0.2.2 mengalami timeout, gunakan pemetaan ADB berikut untuk build debug. Ulangi pemetaan setelah emulator dimulai ulang.
 
@@ -73,7 +85,7 @@ Di Linux atau macOS gunakan `bash gradlew` sebagai pengganti `.\gradlew.bat`. Ja
 
 ## 4. Progres mingguan
 
-Rekap diperbarui 25 Desember 2026. Tanggal commit dikonversi ke WIB. Rentang pertemuan dikelompokkan berdasarkan minggu kalender Senin–Minggu, dengan periode terakhir dibatasi tenggat 30 Desember. Nomor pertemuan merupakan pemetaan kalender, bukan bukti kehadiran.
+Rekap diperbarui 26 Desember 2026. Tanggal commit dikonversi ke WIB. Rentang pertemuan dikelompokkan berdasarkan minggu kalender Senin–Minggu, dengan periode terakhir dibatasi tenggat 30 Desember. Nomor pertemuan merupakan pemetaan kalender, bukan bukti kehadiran.
 
 Sebelum pemisahan repository, terdapat 60 commit di `master`. Perubahan dari branch [feature/full-cardfolio-build](https://github.com/FazaViranza/0132_CardFolio/tree/33178fe2750ed4c4a7a12fb964ba02dbfec50877) juga dicantumkan bila relevan. Minggu tanpa commit tidak diisi dengan pekerjaan dari tanggal lain.
 
@@ -114,6 +126,8 @@ Tidak ditemukan commit pada periode ini dalam riwayat yang diperiksa.
 - **25 Des** — Penamaan final [a8ea92e](https://github.com/FazaViranza/0132_CardFolio/commit/a8ea92e652f8b487f58117ca281669813d2132e2), aset katalog mandiri [99d7462](https://github.com/FazaViranza/0132_CardFolio/commit/99d746267fa7498ab94ab7774be43765cb3f704f), identitas Android [48cb71f](https://github.com/FazaViranza/0132_CardFolio/commit/48cb71f1ff52b5cb3dc35cee63132f640fecd745), penyesuaian tes [422b7dc](https://github.com/FazaViranza/0132_CardFolio/commit/422b7dc8ab95fd2bd0fd1c02cb838b5268c4d073) dan [pemisahan API](https://github.com/FazaViranza/0132_API_CardFolio/commit/693b69be3268ab84d2127154cad4337ec54b976c). Commit pemindahan file pada tanggal ini merupakan migrasi kode yang sudah ada.
 
 - **25 Des** — [API HTTPS default](https://github.com/FazaViranza/0132_CardFolio/commit/a4f4a79), [uji dua emulator](https://github.com/FazaViranza/0132_CardFolio/commit/7347ae6) dan verifikasi 5.447 kartu. Hasil lengkap ada di bagian 3.
+
+- **26 Des** — Menambahkan indikator pemuatan dan cadangan gambar ukuran penuh jika thumbnail gagal. Memeriksa tampilan enam layar demo, menjalankan ulang P3 dan memverifikasi 5.447 ID unik melalui API produksi.
 
 ### Pertemuan 16 · 28–30 Desember
 
