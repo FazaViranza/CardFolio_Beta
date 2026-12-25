@@ -31,6 +31,7 @@ data class ApiCard(
     val category: String,
     val types: List<String> = emptyList(),
     val rarity: String,
+    val note: String? = null,
     @SerializedName("image_url") val imageUrl: String?
 )
 data class ApiMessage(val message: String)
