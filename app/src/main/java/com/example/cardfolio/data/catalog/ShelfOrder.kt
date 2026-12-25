@@ -1,6 +1,6 @@
-package com.example.cardfolio_beta.data.catalog
+package com.example.cardfolio.data.catalog
 
-import com.example.cardfolio_beta.data.model.PokemonCard
+import com.example.cardfolio.data.model.PokemonCard
 
 internal enum class Grouping {
     Rarity,
