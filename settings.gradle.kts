@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CardFolio_Beta"
+rootProject.name = "CardFolio"
 include(":app")
