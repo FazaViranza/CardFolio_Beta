@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta.view.screens.profile
+package com.example.cardfolio.view.screens.profile
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -14,10 +14,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
-import com.example.cardfolio_beta.R
-import com.example.cardfolio_beta.ui.theme.*
-import com.example.cardfolio_beta.view.components.*
-import com.example.cardfolio_beta.viewmodel.*
+import com.example.cardfolio.R
+import com.example.cardfolio.ui.theme.*
+import com.example.cardfolio.view.components.*
+import com.example.cardfolio.viewmodel.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
