@@ -1,4 +1,4 @@
-package com.example.cardfolio_beta
+package com.example.cardfolio
 
 import android.net.Uri
 import android.os.Bundle
@@ -22,18 +22,18 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
-import com.example.cardfolio_beta.data.catalog.ANY_FILTER
-import com.example.cardfolio_beta.ui.theme.*
-import com.example.cardfolio_beta.ui.theme.CardFolio_BetaTheme
-import com.example.cardfolio_beta.view.components.*
-import com.example.cardfolio_beta.view.screens.auth.AuthScreen
-import com.example.cardfolio_beta.view.screens.catalog.CardDetailScreen
-import com.example.cardfolio_beta.view.screens.catalog.CatalogScreen
-import com.example.cardfolio_beta.view.screens.collection.CollectionScreen
-import com.example.cardfolio_beta.view.screens.profile.ProfileScreen
-import com.example.cardfolio_beta.view.screens.wishlist.WishlistScreen
-import com.example.cardfolio_beta.viewmodel.AuthViewModel
-import com.example.cardfolio_beta.viewmodel.CardfolioViewModel
+import com.example.cardfolio.data.catalog.ANY_FILTER
+import com.example.cardfolio.ui.theme.*
+import com.example.cardfolio.ui.theme.CardFolioTheme
+import com.example.cardfolio.view.components.*
+import com.example.cardfolio.view.screens.auth.AuthScreen
+import com.example.cardfolio.view.screens.catalog.CardDetailScreen
+import com.example.cardfolio.view.screens.catalog.CatalogScreen
+import com.example.cardfolio.view.screens.collection.CollectionScreen
+import com.example.cardfolio.view.screens.profile.ProfileScreen
+import com.example.cardfolio.view.screens.wishlist.WishlistScreen
+import com.example.cardfolio.viewmodel.AuthViewModel
+import com.example.cardfolio.viewmodel.CardfolioViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
         configureBars(initialDark)
         setContent {
             var dark by remember { mutableStateOf(initialDark) }
-            CardFolio_BetaTheme(dark) {
+            CardFolioTheme(dark) {
                 Sky {
                     CardfolioApp(dark) { enabled ->
                         preferences.edit().putBoolean("dark", enabled).apply()
