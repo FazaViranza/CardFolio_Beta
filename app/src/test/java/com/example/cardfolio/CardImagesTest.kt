@@ -63,4 +63,13 @@ class CardImagesTest {
         }
         assertEquals(listOf("https://limitlesstcg.nyc3.digitaloceanspaces.com/tpci/DLR/DLR_008_R_EN.png"), shown)
     }
+
+    @Test
+    fun missingThumbnailLoadsMatchingFullCard() = runBlocking {
+        val shown = mutableListOf<String>()
+        loadCardImages(shaymin.thumbnailUrl, null, { it.takeIf { url -> url == shaymin.imageUrl } }) {
+            shown.add(it)
+        }
+        assertEquals(listOf(shaymin.imageUrl), shown)
+    }
 }
